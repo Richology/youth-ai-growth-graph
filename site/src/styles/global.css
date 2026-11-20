@@ -896,7 +896,7 @@ canvas:focus-visible {
   z-index: 25;
   left: clamp(20px, 3vw, 48px);
   bottom: 48px;
-  width: min(330px, calc(100vw - 40px));
+  width: max-content;
   color: var(--text);
 }
 
@@ -1357,3 +1357,14 @@ canvas:focus-visible {
 }
 .app-shell[data-view="star"] .domain-label { font-weight: 600; text-shadow: 0 2px 12px #03060b; }
 .app-shell[data-view="star"] .node-label { color: #d4e2ed; text-shadow: 0 1px 4px #03060b, 0 0 8px #03060b; }
+
+.app-shell[data-view="terrain"] .domain-label {
+  color: #fff8e6;
+  font-size: clamp(12px,1vw,16px);
+  font-weight: 500;
+  text-shadow: 0 1px 4px #211e15, 0 0 6px #211e15;
+}
+@media (max-width: 450px) {
+  .domain-filters { gap: 3px; }
+  .domain-filters button,.app-shell[data-view="terrain"] .domain-filters button { padding-inline: 5px; font-size: 12px; }
+}

@@ -1,0 +1,89 @@
+{
+  "membership": {
+    "AI": {
+      "41195": 15
+    },
+    "BIZ": {
+      "38704": 15
+    },
+    "PRO": {
+      "39819": 15
+    },
+    "SOC": {
+      "40712": 15
+    }
+  },
+  "metrics": {
+    "AI-PRO": {
+      "overlappingColumns": 222,
+      "columnsWithGapAtLeast3px": 143,
+      "longestContinuousGapWidth": 107,
+      "maximumGapHeight": 73,
+      "medianGapHeight": 32
+    },
+    "BIZ-SOC": {
+      "overlappingColumns": 260,
+      "columnsWithGapAtLeast3px": 184,
+      "longestContinuousGapWidth": 142,
+      "maximumGapHeight": 162,
+      "medianGapHeight": 33
+    }
+  },
+  "abutments": [
+    {
+      "x": -2.895,
+      "z": -0.17,
+      "terrainY": 2.499250670991912,
+      "deckY": 2.7664889643369195,
+      "foundationFoot": -0.0860000029206276,
+      "step": 0.2672382933450077
+    },
+    {
+      "x": -2.895,
+      "z": 0,
+      "terrainY": 2.4817898336130035,
+      "deckY": 2.7664889643369195,
+      "foundationFoot": -0.0860000029206276,
+      "step": 0.28469913072391595
+    },
+    {
+      "x": -2.895,
+      "z": 0.17,
+      "terrainY": 2.486020107168872,
+      "deckY": 2.7664889643369195,
+      "foundationFoot": -0.08600000292062761,
+      "step": 0.2804688571680476
+    },
+    {
+      "x": 2.885,
+      "z": -0.17,
+      "terrainY": 2.409799547090666,
+      "deckY": 2.759177062533823,
+      "foundationFoot": -0.2622881487316263,
+      "step": 0.3493775154431571
+    },
+    {
+      "x": 2.885,
+      "z": 0,
+      "terrainY": 2.466880007561726,
+      "deckY": 2.759177062533823,
+      "foundationFoot": -0.2622881487316263,
+      "step": 0.2922970549720971
+    },
+    {
+      "x": 2.885,
+      "z": 0.17,
+      "terrainY": 2.523517582716196,
+      "deckY": 2.759177062533823,
+      "foundationFoot": -0.2622881487316263,
+      "step": 0.23565947981762703
+    }
+  ],
+  "viewport": [
+    1440,
+    792
+  ],
+  "bundle": [
+    "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.BqU1iWSr.js"
+  ]
+}

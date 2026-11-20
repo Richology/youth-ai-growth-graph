@@ -120,7 +120,10 @@ test('each view restores its camera and touch pinch changes zoom', async ({ page
   await page.getByRole('button',{name:'地形',exact:true}).click();
   await page.waitForTimeout(1800);
   await page.getByRole('button',{name:'星图',exact:true}).click();
-  await expect.poll(async()=>Math.abs((await label.boundingBox())!.x-before.x)).toBeLessThan(3);
+  await expect.poll(async()=>{
+    const restored=await label.boundingBox();
+    return restored ? Math.abs(restored.x-before.x) : Infinity;
+  }).toBeLessThan(3);
   const client=await page.context().newCDPSession(page);
   const x=Math.round(box.x+box.width*.6),y=Math.round(box.y+box.height*.5);
   // Zoom changes the separation of landmarks. A single landmark can lie on the

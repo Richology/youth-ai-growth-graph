@@ -1,0 +1,134 @@
+{
+  "browser": "157.0.8103.79",
+  "samples": [
+    {
+      "width": 1440,
+      "height": 900,
+      "isMobile": false,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+      "navigationToDisplayedMs": 1839,
+      "domContentLoadedMs": 46,
+      "sampledFrameCallbacks": 40,
+      "frameTimeMedianMs": 16.7,
+      "frameTimeP95Ms": 16.8,
+      "resourceEntries": 12,
+      "modelAssets": [
+        {
+          "name": "rocky-terrain.jpg",
+          "bytes": 905179
+        },
+        {
+          "name": "cliff-face-height.jpg",
+          "bytes": 264231
+        },
+        {
+          "name": "cliff-face-arm.jpg",
+          "bytes": 793241
+        },
+        {
+          "name": "cliff-face.jpg",
+          "bytes": 3814362
+        },
+        {
+          "name": "rocky-terrain-height.jpg",
+          "bytes": 281182
+        },
+        {
+          "name": "rocky-terrain-arm.jpg",
+          "bytes": 612370
+        },
+        {
+          "name": "nebula-emission-v2.png",
+          "bytes": 2230540
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+      "navigationToDisplayedMs": 1774,
+      "domContentLoadedMs": 36,
+      "sampledFrameCallbacks": 40,
+      "frameTimeMedianMs": 16.7,
+      "frameTimeP95Ms": 16.7,
+      "resourceEntries": 12,
+      "modelAssets": [
+        {
+          "name": "rocky-terrain.jpg",
+          "bytes": 905179
+        },
+        {
+          "name": "cliff-face-height.jpg",
+          "bytes": 264231
+        },
+        {
+          "name": "cliff-face.jpg",
+          "bytes": 3814362
+        },
+        {
+          "name": "cliff-face-arm.jpg",
+          "bytes": 793241
+        },
+        {
+          "name": "rocky-terrain-arm.jpg",
+          "bytes": 612370
+        },
+        {
+          "name": "rocky-terrain-height.jpg",
+          "bytes": 281182
+        },
+        {
+          "name": "nebula-emission-v2.png",
+          "bytes": 2230540
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "isMobile": false,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M6, Unspecified Version)",
+      "navigationToDisplayedMs": 1799,
+      "domContentLoadedMs": 22,
+      "sampledFrameCallbacks": 40,
+      "frameTimeMedianMs": 16.7,
+      "frameTimeP95Ms": 16.7,
+      "resourceEntries": 12,
+      "modelAssets": [
+        {
+          "name": "rocky-terrain.jpg",
+          "bytes": 905179
+        },
+        {
+          "name": "cliff-face-height.jpg",
+          "bytes": 264231
+        },
+        {
+          "name": "cliff-face-arm.jpg",
+          "bytes": 793241
+        },
+        {
+          "name": "rocky-terrain-height.jpg",
+          "bytes": 281182
+        },
+        {
+          "name": "rocky-terrain-arm.jpg",
+          "bytes": 612370
+        },
+        {
+          "name": "nebula-emission-v2.png",
+          "bytes": 2230540
+        },
+        {
+          "name": "cliff-face.jpg",
+          "bytes": 3814362
+        }
+      ],
+      "failedRequests": []
+    }
+  ]
+}

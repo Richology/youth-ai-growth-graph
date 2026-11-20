@@ -1,4 +1,4 @@
-import { underwaterPathGLSL } from './water-optics';
+import { underwaterPathGLSL, WATER_RADIUS_X, WATER_RADIUS_Z } from './water-optics';
 import * as THREE from 'three';
 import { heightAt, random } from './landscape';
 import { FishMotion } from './fish-motion';
@@ -43,7 +43,7 @@ export class MarineLife {
             vec3 transmission=exp(-vec3(.18,.055,.025)*underwaterPath(lifeXZ,lifeDepth,lifeViewLocal));
             outgoingLight=outgoingLight*transmission+vec3(.006,.16,.23)*(1.-transmission);
           }
-          diffuseColor.a*=1.-smoothstep(.85,1.03,pow(pow(abs(lifeXZ.x)/12.6,2.8)+pow(abs(lifeXZ.y)/11.5,2.8),1./2.8));
+          if(length(lifeXZ/vec2(${WATER_RADIUS_X},${WATER_RADIUS_Z}))>1.) discard;
           #include <opaque_fragment>`);
       };
       mat.customProgramCacheKey=()=>`marine-${vegetation}-${swimming}`;

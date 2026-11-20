@@ -1,0 +1,58 @@
+
+Running 19 tests using 1 worker
+
+(node:53450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/fish-motion.spec.ts:5:1 › fish change formation independently while staying submerged and limiting acceleration (898ms)
+  ✓   2 tests/graph.spec.ts:3:1 › terrain field guide leaves room for the accessible browser and footer (9.4s)
+  ✓   3 tests/graph.spec.ts:12:1 › switches views and preserves the selected competency (17.8s)
+  ✓   4 tests/graph.spec.ts:39:1 › allows all domains to be disabled and restored (10.2s)
+  ✓   5 tests/graph.spec.ts:56:1 › adapts node details to a mobile bottom sheet (8.2s)
+  ✓   6 tests/graph.spec.ts:68:1 › detail tabs support arrow keys and retain panel state across views (9.5s)
+  ✓   7 tests/graph.spec.ts:83:1 › detail panel gives long content room and starts each tab at the top (9.2s)
+  ✓   8 tests/graph.spec.ts:98:1 › mobile selected competency stays visible above the details sheet (8.6s)
+  ✓   9 tests/graph.spec.ts:110:1 › each view restores its camera and touch pinch changes zoom (16.0s)
+  ✓  10 tests/marine-geometry.spec.ts:4:1 › marine meshes have finite surface data and upward-facing seabed details (43ms)
+  ✓  11 tests/star-layout.spec.ts:7:1 › star composition remains stable when graph JSON ordering changes (168ms)
+  ✓  12 tests/terrain-geometry.spec.ts:9:1 › terrain visibility keeps overhead nodes visible and blocks views through rock (6ms)
+  ✓  13 tests/terrain-geometry.spec.ts:15:1 › every node landing agrees with the rendered terrain triangles (2.0s)
+  ✓  14 tests/terrain-geometry.spec.ts:35:1 › each domain occupies one mountain separated from the other three by sea (1.5s)
+  ✓  15 tests/water-motion.spec.ts:3:1 › water moves in terrain and stays still with reduced motion (25.5s)
+  ✘  16 tests/water.spec.ts:7:1 › water leaves every competency landing dry while filling the valley (5ms)
+(node:53594) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  17 tests/waterfall.spec.ts:6:1 › cascade clears its rock bed, reaches sea level, and shares the water clock (1.6s)
+  ✓  18 tests/waterfall.spec.ts:23:1 › spring channel joins the waterfall and all impact effects use the water clock (590ms)
+  ✓  19 tests/waterfall.spec.ts:41:1 › the waterfall passes in front of the cliff gallery at railing height (359ms)
+
+
+  1) tests/water.spec.ts:7:1 › water leaves every competency landing dry while filling the valley ──
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.07
+    Received:   0.023837944708819725
+
+       7 | test('water leaves every competency landing dry while filling the valley',()=>{
+       8 |   for(const domain of data.domains) data.nodes.filter(n=>n.domain_id===domain.id).forEach((node,i)=>{
+    >  9 |     expect(terrainSite(domain.id,i,node.terrain_position).y).toBeGreaterThan(WATER_LEVEL+MAX_WAVE_HEIGHT+.1);
+         |                                                              ^
+      10 |   });
+      11 |   expect(waterFloorAt(0,0)).toBeLessThan(WATER_LEVEL-.2);
+      12 |   expect(waterFloorAt(11,0)).toBeLessThan(waterFloorAt(0,0));
+        at forEach (/Users/a11berich/Desktop/Codex_Workspace/itsnot_School_Site/site/tests/water.spec.ts:9:62)
+        at /Users/a11berich/Desktop/Codex_Workspace/itsnot_School_Site/site/tests/water.spec.ts:8:83
+
+    Error Context: ../../../../../../tmp/itsnot-quay-release-regression/water-water-leaves-every-c-c54a2-ry-while-filling-the-valley/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../tmp/itsnot-quay-release-regression/water-water-leaves-every-c-c54a2-ry-while-filling-the-valley/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../tmp/itsnot-quay-release-regression/water-water-leaves-every-c-c54a2-ry-while-filling-the-valley/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/water.spec.ts:7:1 › water leaves every competency landing dry while filling the valley ───
+  18 passed (2.1m)

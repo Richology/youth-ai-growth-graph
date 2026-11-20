@@ -1,0 +1,49 @@
+
+Running 19 tests using 1 worker
+
+(node:61195) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/fish-motion.spec.ts:5:1 › fish change formation independently while staying submerged and limiting acceleration (243ms)
+  ✓   2 tests/graph.spec.ts:3:1 › terrain field guide leaves room for the accessible browser and footer (2.9s)
+  ✓   3 tests/graph.spec.ts:12:1 › switches views and preserves the selected competency (5.9s)
+  ✓   4 tests/graph.spec.ts:39:1 › allows all domains to be disabled and restored (3.2s)
+  ✓   5 tests/graph.spec.ts:56:1 › adapts node details to a mobile bottom sheet (2.8s)
+  ✓   6 tests/graph.spec.ts:68:1 › detail tabs support arrow keys and retain panel state across views (4.3s)
+  ✓   7 tests/graph.spec.ts:83:1 › detail panel gives long content room and starts each tab at the top (3.7s)
+  ✓   8 tests/graph.spec.ts:98:1 › mobile selected competency stays visible above the details sheet (2.5s)
+  ✓   9 tests/graph.spec.ts:110:1 › each view restores its camera and touch pinch changes zoom (8.6s)
+  ✓  10 tests/marine-geometry.spec.ts:4:1 › marine meshes have finite surface data and upward-facing seabed details (17ms)
+  ✓  11 tests/star-layout.spec.ts:7:1 › star composition remains stable when graph JSON ordering changes (84ms)
+  ✓  12 tests/terrain-geometry.spec.ts:9:1 › terrain visibility keeps overhead nodes visible and blocks views through rock (2ms)
+  ✓  13 tests/terrain-geometry.spec.ts:15:1 › every node landing agrees with the rendered terrain triangles (3.3s)
+  ✓  14 tests/terrain-geometry.spec.ts:35:1 › each domain occupies one mountain separated from the other three by sea (2.1s)
+  ✘  15 tests/water-motion.spec.ts:3:1 › water moves in terrain and stays still with reduced motion (32.3s)
+(node:61522) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  16 tests/water.spec.ts:7:1 › water leaves every competency landing dry while filling the valley (48ms)
+  ✓  17 tests/waterfall.spec.ts:6:1 › cascade clears its rock bed, reaches sea level, and shares the water clock (1.8s)
+  ✓  18 tests/waterfall.spec.ts:23:1 › spring channel joins the waterfall and all impact effects use the water clock (625ms)
+  ✓  19 tests/waterfall.spec.ts:41:1 › the waterfall passes in front of the cliff gallery at railing height (420ms)
+
+
+  1) tests/water-motion.spec.ts:3:1 › water moves in terrain and stays still with reduced motion ───
+
+    Test timeout of 30000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../../../../../../tmp/itsnot-stations-final-regression/water-motion-water-moves-i-516cb-s-still-with-reduced-motion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../../../../../../tmp/itsnot-stations-final-regression/water-motion-water-moves-i-516cb-s-still-with-reduced-motion/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../../tmp/itsnot-stations-final-regression/water-motion-water-moves-i-516cb-s-still-with-reduced-motion/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../../tmp/itsnot-stations-final-regression/water-motion-water-moves-i-516cb-s-still-with-reduced-motion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/water-motion.spec.ts:3:1 › water moves in terrain and stays still with reduced motion ────
+  18 passed (1.3m)

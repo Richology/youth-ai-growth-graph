@@ -1,0 +1,31 @@
+{
+  "scripts": [
+    "https://www.itsnot.school/_astro/index.astro_astro_type_script_index_0_lang.CxWFiMBc.js"
+  ],
+  "front": {
+    "width": 1440,
+    "height": 792,
+    "reflectedPixelsDeltaAtLeast3": 30343,
+    "averageMaxChannelChange": 19.941106680288698,
+    "maximum": 128,
+    "bounds": [
+      457,
+      250,
+      1354,
+      523
+    ]
+  },
+  "quarter": {
+    "width": 1440,
+    "height": 792,
+    "reflectedPixelsDeltaAtLeast3": 30282,
+    "averageMaxChannelChange": 23.334390066706295,
+    "maximum": 131,
+    "bounds": [
+      426,
+      207,
+      1266,
+      538
+    ]
+  }
+}

@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { coast, heightAt, random, rockMaterial } from './landscape';
 import { MarineLife } from './marine';
-import { REEF_SPURS, seabedHeight } from './seabed';
+import { ARCH_X, ARCH_Z, REEF_SPURS, seabedHeight } from './seabed';
 import { WATER_RADIUS_X, WATER_RADIUS_Z } from './water-optics';
 
 export const WATER_LEVEL=-.16;
@@ -76,7 +76,7 @@ export class TerrainWater {
           p.y=${WATER_LEVEL.toFixed(3)}+wave*shoreDamping;
           grad*=shoreDamping;
           vDepth=p.y-floorHeight;
-          vWaterNormal=normalize(mat3(modelMatrix)*vec3(-grad.x,1.,-grad.y));
+          vWaterNormal=normalize(cross(mat3(modelMatrix)*vec3(0.,grad.y,1.),mat3(modelMatrix)*vec3(1.,grad.x,0.)));
           vec4 world=modelMatrix*vec4(p,1.);vWorld=world.xyz;
           vMirror=uMirrorMatrix*world;
           vTangentX=normalize(mat3(modelMatrix)*vec3(1.,0.,0.));
@@ -114,7 +114,7 @@ export class TerrainWater {
           if(edge<.005 || vDepth<-.025) discard;
           vec2 detail=vec2(ripples(vLocal+vec2(.025,0.))-ripples(vLocal-vec2(.025,0.)),
             ripples(vLocal+vec2(0.,.025))-ripples(vLocal-vec2(0.,.025)))*5.;
-          vec3 n=normalize(vWaterNormal+vTangentX*detail.x*.14+vTangentZ*detail.y*.11);
+          vec3 n=normalize(vWaterNormal+vTangentX*detail.x*.082+vTangentZ*detail.y*.062);
           vec3 viewDir=normalize(cameraPosition-vWorld);
           float fresnel=.025+.975*pow(1.-abs(dot(viewDir,n)),5.);
           vec2 uv=gl_FragCoord.xy/uResolution;
@@ -142,10 +142,10 @@ export class TerrainWater {
           vec3 transmission=exp(-vec3(.32,.105,.065)*thickness);
           vec3 tint=mix(uShallow,uDeep,1.-exp(-thickness*.15));
           vec3 color=under*transmission+tint*(1.-transmission);
-          vec2 mirrorUV=vMirror.xy/vMirror.w+bend*.018;
+          vec2 mirrorUV=vMirror.xy/vMirror.w+bend*.009;
           vec4 reflected=texture2D(uMirror,clamp(mirrorUV,vec2(.002),vec2(.998)));
           vec3 reflectionColor=reflected.rgb+mix(vec3(.20,.36,.43),vec3(.48,.65,.70),smoothstep(-.22,.40,n.x+n.z))*(1.-reflected.a);
-          color=mix(color,reflectionColor,fresnel);
+          color=mix(color,reflectionColor,fresnel+(1.-fresnel)*reflected.a*.19);
           vec3 halfVector=normalize(viewDir+normalize(vec3(-.4,.8,.3)));
           float glint=pow(max(dot(n,halfVector),0.),160.);
           color+=vec3(1.,.94,.78)*glint*.55;
@@ -161,6 +161,8 @@ export class TerrainWater {
     });
     this.surface=new THREE.Mesh(geometry,material);this.surface.renderOrder=10;
     this.surface.frustumCulled=false;
+    this.group.scale.y=.52;
+    this.group.position.y=WATER_LEVEL*(1-this.group.scale.y);
     this.group.add(this.surface);
     this.addSubmergedRocks();
     this.life=new MarineLife(this.timeUniform,this.captureUniform,this.group.children.filter(child=>child!==this.surface));
@@ -298,6 +300,24 @@ export class TerrainWater {
     material.opacity=1;material.transparent=false;material.flatShading=false;material.userData.loadTexture();
     this.addFoundations(material);
     this.addReefSpurs(material);
+    // A tide-cut opening links two feet of the eastern reef. Its bore faces
+    // partly along the coast, so orbiting separates the opening from the shore.
+    const arch=new THREE.TorusGeometry(.85,.30,12,42,Math.PI);
+    const crest=arch.getAttribute('position'), archColors=[];
+    for(let i=0;i<crest.count;i++){
+      const x=crest.getX(i),y=crest.getY(i),z=crest.getZ(i);
+      const wear=erosion(x*3.5,y*3,z*4)*.14;
+      const along=x*(1.33+wear)+y*.23;
+      const px=ARCH_X+along*.91-z*.41, pz=ARCH_Z+along*.41+z*.91;
+      crest.setXYZ(i,px,seabedHeight(px,pz)-.08+y*(1.83+wear)+wear*.3,pz);
+      const tone=.67+wear*.62;
+      archColors.push(tone,tone*.94,tone*.79);
+    }
+    arch.setAttribute('color',new THREE.Float32BufferAttribute(archColors,3));
+    arch.computeVertexNormals();
+    const windowRock=new THREE.Mesh(arch,material);
+    windowRock.name='tide-cut-reef-arch';
+    windowRock.castShadow=windowRock.receiveShadow=true;this.group.add(windowRock);
     const variants:THREE.InstancedMesh[]=[];
     for(let variant=0;variant<6;variant++) {
       // Weathered block faces retain rounded edges and small concave fractures,
@@ -337,7 +357,7 @@ export class TerrainWater {
       } else {
         const island=islands[i%4],angle=random(seed)*Math.PI*2,ring=.9+random(seed+1)*.75;
         const x=island[0]+Math.cos(angle)*island[2]*ring,z=island[1]+Math.sin(angle)*island[3]*ring;
-        const floor=waterFloorAt(x,z);if(floor>-.3) continue;
+        const floor=waterFloorAt(x,z);if(floor>-.3 || Math.hypot(x/(WATER_RADIUS_X-.8),z/(WATER_RADIUS_Z-.8))>.99) continue;
         const emerged=i%9===0 && floor>-1.4;
         h=emerged?(WATER_LEVEL-floor)*.65+.15:.12+random(seed+8)*.38;
         width=emerged?.35+random(seed+2)*.45:.15+random(seed+2)*.45;
@@ -379,7 +399,7 @@ export class TerrainWater {
         // Fine sand fills the channels between the separately modelled rock shelves.
         float sand=weights.y*smoothstep(.18,.7,weights.y);
         outgoingLight=mix(outgoingLight,outgoingLight*vec3(1.10,1.06,1.),sand*.5);
-        diffuseColor.a*=1.-smoothstep(.85,1.03,pow(pow(abs(vRockPosition.x)/12.6,2.8)+pow(abs(vRockPosition.z)/11.5,2.8),1./2.8));
+        diffuseColor.a*=1.-smoothstep(.82,1.03,pow(pow(abs(vRockPosition.x)/12.6,2.8)+pow(abs(vRockPosition.z)/11.5,2.8),1./2.8));
         #include <opaque_fragment>
       `);
     };
@@ -422,7 +442,7 @@ export class TerrainWater {
     const captureScale=Math.min(1,1440/this.size.x,1600/this.size.y);
     const w=Math.max(1,Math.floor(this.size.x*captureScale)),h=Math.max(1,Math.floor(this.size.y*captureScale));
     if(this.target.width!==w || this.target.height!==h) this.target.setSize(w,h);
-    const rw=Math.min(1024,w),rh=Math.max(1,Math.round(h*rw/w));
+    const rw=Math.min(1440,w),rh=Math.max(1,Math.round(h*rw/w));
     if(this.reflection.width!==rw || this.reflection.height!==rh) this.reflection.setSize(rw,rh);
     this.surface.material.uniforms.uResolution.value.copy(this.size);
     const perspective=camera as THREE.PerspectiveCamera;

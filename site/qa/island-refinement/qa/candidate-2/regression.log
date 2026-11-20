@@ -1,0 +1,83 @@
+
+Running 18 tests using 1 worker
+
+(node:22311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/fish-motion.spec.ts:5:1 › fish change formation independently while staying submerged and limiting acceleration (273ms)
+  ✓   2 tests/graph.spec.ts:3:1 › terrain field guide leaves room for the accessible browser and footer (3.1s)
+  ✘   3 tests/graph.spec.ts:12:1 › switches views and preserves the selected competency (6.3s)
+(node:22484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   4 tests/graph.spec.ts:39:1 › allows all domains to be disabled and restored (3.2s)
+  ✘   5 tests/graph.spec.ts:56:1 › adapts node details to a mobile bottom sheet (30.0s)
+(node:22643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 tests/graph.spec.ts:68:1 › detail tabs support arrow keys and retain panel state across views (3.4s)
+  ✓   7 tests/graph.spec.ts:83:1 › detail panel gives long content room and starts each tab at the top (2.9s)
+  ✓   8 tests/graph.spec.ts:98:1 › mobile selected competency stays visible above the details sheet (2.3s)
+  ✓   9 tests/graph.spec.ts:110:1 › each view restores its camera and touch pinch changes zoom (8.6s)
+  ✓  10 tests/marine-geometry.spec.ts:4:1 › marine meshes have finite surface data and upward-facing seabed details (15ms)
+  ✓  11 tests/star-layout.spec.ts:7:1 › star composition remains stable when graph JSON ordering changes (83ms)
+  ✓  12 tests/terrain-geometry.spec.ts:9:1 › terrain visibility keeps overhead nodes visible and blocks views through rock (1ms)
+  ✓  13 tests/terrain-geometry.spec.ts:15:1 › every node landing agrees with the rendered terrain triangles (619ms)
+  ✓  14 tests/water-motion.spec.ts:3:1 › water moves in terrain and stays still with reduced motion (10.7s)
+  ✓  15 tests/water.spec.ts:7:1 › water leaves every competency landing dry while filling the valley (6ms)
+  ✓  16 tests/waterfall.spec.ts:6:1 › cascade clears its rock bed, reaches sea level, and shares the water clock (479ms)
+  ✓  17 tests/waterfall.spec.ts:23:1 › spring channel joins the waterfall and all impact effects use the water clock (180ms)
+  ✓  18 tests/waterfall.spec.ts:41:1 › the waterfall passes in front of the cliff gallery at railing height (110ms)
+
+
+  1) tests/graph.spec.ts:12:1 › switches views and preserves the selected competency ───────────────
+
+    Error: browserContext.close: ENOENT: no such file or directory, open '/Users/a11berich/Desktop/Codex_Workspace/itsnot_School_Site/site/test-results/.playwright-artifacts-0/traces/15ae009f7de2f6784187-83110f5671a2956ec3b8-recording2.network'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/graph-switches-views-and-preserves-the-selected-competency/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/graph-switches-views-and-preserves-the-selected-competency/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/graph-switches-views-and-preserves-the-selected-competency/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/graph-switches-views-and-preserves-the-selected-competency/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/graph.spec.ts:56:1 › adapts node details to a mobile bottom sheet ───────────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.boundingBox: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for locator('#node-details')
+
+
+      58 |   await page.goto("/?view=terrain&node=AI-BND-001");
+      59 |   await expect(page.locator("#graph-loading")).toBeHidden();
+    > 60 |   const box = await page.locator("#node-details").boundingBox();
+         |                                                   ^
+      61 |   expect(box).not.toBeNull();
+      62 |   expect(box!.x).toBeLessThan(12);
+      63 |   expect(box!.width).toBeGreaterThan(360);
+        at /Users/a11berich/Desktop/Codex_Workspace/itsnot_School_Site/site/tests/graph.spec.ts:60:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/graph-adapts-node-details-to-a-mobile-bottom-sheet/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/graph-adapts-node-details-to-a-mobile-bottom-sheet/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/graph-adapts-node-details-to-a-mobile-bottom-sheet/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/graph-adapts-node-details-to-a-mobile-bottom-sheet/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/graph.spec.ts:12:1 › switches views and preserves the selected competency ────────────────
+    tests/graph.spec.ts:56:1 › adapts node details to a mobile bottom sheet ────────────────────────
+  16 passed (1.2m)

@@ -1,0 +1,44 @@
+{
+  "size": [
+    1600,
+    892
+  ],
+  "impactCenter": {
+    "x": 1059.489888458198,
+    "y": 498.241982496703
+  },
+  "bundle": [
+    "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.DdKBTfEZ.js"
+  ],
+  "sheet": {
+    "total": 2193,
+    "visibleBox": [
+      1057,
+      480,
+      1076,
+      506
+    ],
+    "withinContactRegion": 306
+  },
+  "impact": {
+    "total": 1705,
+    "visibleBox": [
+      1042,
+      482,
+      1077,
+      514
+    ],
+    "withinContactRegion": 654
+  },
+  "spray": {
+    "total": 1641,
+    "visibleBox": [
+      1042,
+      480,
+      1077,
+      507
+    ],
+    "withinContactRegion": 218
+  },
+  "region": "Ellipse around projected physical contact, radius 18 px horizontally and 18/.95 px vertically"
+}

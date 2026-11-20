@@ -1,0 +1,250 @@
+{
+  "round": "final",
+  "base": "http://127.0.0.1:4387",
+  "browser": "157.0.8103.79",
+  "cases": [
+    {
+      "name": "desktop-default",
+      "pass": true,
+      "info": {
+        "labels": []
+      }
+    },
+    {
+      "name": "orbit-and-zoom",
+      "pass": true,
+      "info": {
+        "before": [
+          [
+            678.5177612304688,
+            365.95623779296875
+          ],
+          [
+            1032.9034423828125,
+            395.2533874511719
+          ],
+          [
+            645.20068359375,
+            510.13360595703125
+          ],
+          [
+            1064.2467041015625,
+            524.8563232421875
+          ]
+        ],
+        "orbit": [
+          [
+            638.5194091796875,
+            378.26947021484375
+          ],
+          [
+            996.4552612304688,
+            382.21124267578125
+          ],
+          [
+            684.2893676757812,
+            534.4505615234375
+          ],
+          [
+            1097.4521484375,
+            504.47491455078125
+          ]
+        ],
+        "zoom": [
+          [
+            532.0587158203125,
+            327.1967468261719
+          ],
+          [
+            997.966796875,
+            335.4374084472656
+          ],
+          [
+            556.89990234375,
+            530.9443359375
+          ],
+          [
+            1138.2650146484375,
+            489.67572021484375
+          ]
+        ],
+        "reset": [
+          [
+            678.401123046875,
+            365.93389892578125
+          ],
+          [
+            1032.9150390625,
+            395.2063293457031
+          ],
+          [
+            645.156005859375,
+            510.1797790527344
+          ],
+          [
+            1064.392822265625,
+            524.849609375
+          ]
+        ]
+      }
+    },
+    {
+      "name": "hover-click-filter-and-restore",
+      "pass": true,
+      "info": {
+        "picked": "识别 AI 能力边界",
+        "stage": {
+          "x": 0,
+          "y": 66,
+          "width": 1440,
+          "height": 792
+        }
+      }
+    },
+    {
+      "name": "graph-keyboard-detail-relations",
+      "pass": true,
+      "info": {
+        "original": "识别 AI 能力边界",
+        "announcement": "该能力当前没有已记录的前置能力"
+      }
+    },
+    {
+      "name": "index-search-and-no-match",
+      "pass": true
+    },
+    {
+      "name": "mobile-first-paint-and-touch",
+      "pass": true,
+      "info": {
+        "before": [
+          [
+            90.46039581298828,
+            457.2196044921875
+          ],
+          [
+            240.72650146484375,
+            468.277099609375
+          ],
+          [
+            81.76639556884766,
+            509.14971923828125
+          ],
+          [
+            252.64234924316406,
+            513.466796875
+          ]
+        ],
+        "after": [
+          [
+            8,
+            355.62176513671875
+          ],
+          [
+            303.48345947265625,
+            372.4796142578125
+          ],
+          [
+            8,
+            437.47100830078125
+          ],
+          [
+            331,
+            441.70196533203125
+          ]
+        ],
+        "reset": [
+          [
+            89.75199890136719,
+            456.424072265625
+          ],
+          [
+            241.46078491210938,
+            467.568603515625
+          ],
+          [
+            80.68963623046875,
+            508.80792236328125
+          ],
+          [
+            253.70518493652344,
+            513.1659545898438
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mobile-deep-link-sheet",
+      "pass": true,
+      "info": {
+        "panel": {
+          "x": 8,
+          "y": 363.375,
+          "width": 374,
+          "height": 472.625
+        }
+      }
+    },
+    {
+      "name": "unsupported-webgl-invalid-link",
+      "pass": true
+    },
+    {
+      "name": "data-failure-retry",
+      "pass": true
+    },
+    {
+      "name": "texture-retry-once",
+      "pass": true,
+      "info": {
+        "textureAttempts": 2,
+        "textureResponses": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "tablet-rotate-and-resize",
+      "pass": true,
+      "info": {
+        "dimensions": [
+          "1024x768",
+          "768x1024"
+        ]
+      }
+    }
+  ],
+  "appErrors": [],
+  "consoleErrors": [
+    {
+      "phase": "fallback",
+      "url": "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.DinY80fM.js",
+      "error": "THREE.WebGLRenderer: Error creating WebGL context."
+    },
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/data/graph.json",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.DinY80fM.js",
+      "error": "Error: Graph request failed: 503\n    at Md (http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.DinY80fM.js:4194:35538)"
+    },
+    {
+      "phase": "deliberate-single-texture-failure",
+      "url": "http://127.0.0.1:4387/assets/rocky-terrain.jpg",
+      "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+    }
+  ],
+  "httpFailures": [
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/data/graph.json",
+      "status": 503
+    }
+  ],
+  "servedBundles": {
+    "/_astro/index.astro_astro_type_script_index_0_lang.DinY80fM.js": "866b5b81d65ee1a77d0de697f23282777db54945bf244608960e5be6f45fa934"
+  }
+}

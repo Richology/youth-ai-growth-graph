@@ -1,0 +1,48 @@
+{
+  "url": "http://127.0.0.1:4387/",
+  "round": "candidate-2",
+  "browser": "157.0.8103.79",
+  "errors": [],
+  "bundle": [
+    "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.NKvO7W-q.js",
+    "2f39412b6597622d7ac1a9a9706aeda3fe1aa641b79edab2279ef78a90895440"
+  ],
+  "topology": {
+    "membership": {
+      "AI": {
+        "1": 15
+      },
+      "BIZ": {
+        "2": 15
+      },
+      "PRO": {
+        "3": 15
+      },
+      "SOC": {
+        "4": 15
+      }
+    },
+    "locations": 60,
+    "major": [
+      {
+        "id": 1,
+        "area": 36.67
+      },
+      {
+        "id": 2,
+        "area": 42.74
+      },
+      {
+        "id": 3,
+        "area": 35.07
+      },
+      {
+        "id": 4,
+        "area": 33.46
+      }
+    ],
+    "meshVertices": 51520,
+    "level": -0.16,
+    "step": 0.055
+  }
+}

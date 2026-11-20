@@ -1,0 +1,212 @@
+{
+  "round": "round-2",
+  "base": "http://127.0.0.1:4387",
+  "browser": "157.0.8103.79",
+  "cases": [
+    {
+      "name": "desktop-default",
+      "pass": true,
+      "info": {
+        "labels": []
+      }
+    },
+    {
+      "name": "orbit-and-zoom",
+      "pass": true,
+      "info": {
+        "before": [
+          [
+            667.8521118164062,
+            386.4500732421875
+          ],
+          [
+            1019.7049560546875,
+            404.4505310058594
+          ],
+          [
+            655.7799072265625,
+            493.9590148925781
+          ],
+          [
+            1076.993408203125,
+            494.956787109375
+          ]
+        ],
+        "orbit": [
+          [
+            631.828369140625,
+            393.34295654296875
+          ],
+          [
+            981.3571166992188,
+            396.51617431640625
+          ],
+          [
+            701.0037231445312,
+            510.0533752441406
+          ],
+          [
+            1102.2042236328125,
+            482.44451904296875
+          ]
+        ],
+        "zoom": [
+          [
+            563.974853515625,
+            366.6321716308594
+          ],
+          [
+            1015.0037231445312,
+            373.06719970703125
+          ],
+          [
+            634.4381103515625,
+            522.8560791015625
+          ],
+          [
+            1191.7855224609375,
+            483.23004150390625
+          ]
+        ],
+        "reset": [
+          [
+            667.7147827148438,
+            386.4235534667969
+          ],
+          [
+            1019.707275390625,
+            404.4081726074219
+          ],
+          [
+            655.7412719726562,
+            493.9927062988281
+          ],
+          [
+            1077.15869140625,
+            494.94586181640625
+          ]
+        ]
+      }
+    },
+    {
+      "name": "hover-click-filter-and-restore",
+      "pass": true,
+      "info": {
+        "picked": "识别 AI 能力边界",
+        "stage": {
+          "x": 0,
+          "y": 66,
+          "width": 1440,
+          "height": 792
+        }
+      }
+    },
+    {
+      "name": "graph-keyboard-detail-relations",
+      "pass": true,
+      "info": {
+        "original": "识别 AI 能力边界",
+        "announcement": "该能力当前没有已记录的前置能力"
+      }
+    },
+    {
+      "name": "index-search-and-no-match",
+      "pass": true
+    },
+    {
+      "name": "mobile-first-paint-and-touch",
+      "pass": true,
+      "info": {
+        "before": [
+          [
+            86.04670715332031,
+            465.76861572265625
+          ],
+          [
+            235.37139892578125,
+            472.894775390625
+          ],
+          [
+            86.15530395507812,
+            501.9847106933594
+          ],
+          [
+            257.9300842285156,
+            502.0227355957031
+          ]
+        ],
+        "after": [
+          [
+            10.785594940185547,
+            394.71868896484375
+          ],
+          [
+            302.38018798828125,
+            407.6826171875
+          ],
+          [
+            8,
+            444.00103759765625
+          ],
+          [
+            331,
+            442.69940185546875
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mobile-deep-link-sheet",
+      "pass": true,
+      "info": {
+        "panel": {
+          "x": 8,
+          "y": 363.375,
+          "width": 374,
+          "height": 472.625
+        }
+      }
+    },
+    {
+      "name": "unsupported-webgl-invalid-link",
+      "pass": true
+    },
+    {
+      "name": "data-failure-retry",
+      "pass": true
+    }
+  ],
+  "appErrors": [],
+  "consoleErrors": [
+    {
+      "phase": "desktop",
+      "error": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    },
+    {
+      "phase": "desktop",
+      "error": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    },
+    {
+      "phase": "fallback",
+      "error": "THREE.WebGLRenderer: Error creating WebGL context."
+    },
+    {
+      "phase": "deliberate-data-failure",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "phase": "deliberate-data-failure",
+      "error": "Error: Graph request failed: 503\n    at Od (http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.BPoF71O7.js:4161:34904)"
+    }
+  ],
+  "httpFailures": [
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/data/graph.json",
+      "status": 503
+    }
+  ],
+  "servedBundles": {
+    "/_astro/index.astro_astro_type_script_index_0_lang.BPoF71O7.js": "2926b03eb7894e1ad4210e65e57dae06d81970feedcc126dfd6611e8e5664486"
+  }
+}

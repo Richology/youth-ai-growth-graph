@@ -1,0 +1,18 @@
+{
+  "ai-ropeway-station": {
+    "zCentre": -2.48,
+    "zRange": [
+      -2.9665000438690186,
+      -1.993499994277954
+    ],
+    "maxLongitudinalReach": 0.4865000438690186
+  },
+  "career-ropeway-station": {
+    "zCentre": 3.06,
+    "zRange": [
+      2.573499917984009,
+      3.5464999675750732
+    ],
+    "maxLongitudinalReach": 0.48650008201599126
+  }
+}

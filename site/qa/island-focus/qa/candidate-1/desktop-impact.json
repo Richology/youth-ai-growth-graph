@@ -1,0 +1,47 @@
+{
+  "size": [
+    1440,
+    792
+  ],
+  "impactCenter": {
+    "x": 912.5891221296057,
+    "y": 392.360072456144
+  },
+  "bridgeIntradosY": 372.7924930278342,
+  "bridgeWaterY": 495.29119363796406,
+  "centreClearance": 19.567579428309784,
+  "apertureContainsContact": true,
+  "bundle": [
+    "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.BxGW7BZe.js"
+  ],
+  "sheet": {
+    "total": 3716,
+    "insideAperture": 689,
+    "visibleBox": [
+      894,
+      366,
+      927,
+      396
+    ]
+  },
+  "impact": {
+    "total": 816,
+    "insideAperture": 811,
+    "visibleBox": [
+      870,
+      377,
+      937,
+      410
+    ]
+  },
+  "spray": {
+    "total": 644,
+    "insideAperture": 621,
+    "visibleBox": [
+      864,
+      364,
+      935,
+      394
+    ]
+  }
+}

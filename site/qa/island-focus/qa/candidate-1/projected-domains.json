@@ -1,0 +1,39 @@
+{
+  "membership": {
+    "AI": {
+      "40876": 15
+    },
+    "BIZ": {
+      "37743": 15
+    },
+    "PRO": {
+      "39819": 15
+    },
+    "SOC": {
+      "40712": 15
+    }
+  },
+  "metrics": {
+    "AI-PRO": {
+      "overlappingColumns": 222,
+      "columnsWithGapAtLeast3px": 218,
+      "longestContinuousGapWidth": 154,
+      "maximumGapHeight": 78,
+      "medianGapHeight": 42
+    },
+    "BIZ-SOC": {
+      "overlappingColumns": 258,
+      "columnsWithGapAtLeast3px": 219,
+      "longestContinuousGapWidth": 167,
+      "maximumGapHeight": 174,
+      "medianGapHeight": 43
+    }
+  },
+  "viewport": [
+    1440,
+    792
+  ],
+  "bundle": [
+    "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.BxGW7BZe.js"
+  ]
+}

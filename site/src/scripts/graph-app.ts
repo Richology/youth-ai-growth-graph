@@ -196,10 +196,10 @@ function selectNode(nodeId: string | null, pushHistory = false) {
 
 function setView(view: ViewMode, immediate = false) {
   activeView = view;
-  graphRenderer.setView(view, immediate);
   stage.dataset.view = view;
   app.dataset.view = view;
   terrainNote.hidden = view !== "terrain";
+  graphRenderer.setView(view, immediate);
   $$<HTMLButtonElement>("[data-view-button]").forEach((button) => {
     const active = button.dataset.viewButton === view;
     button.setAttribute("aria-pressed", String(active));

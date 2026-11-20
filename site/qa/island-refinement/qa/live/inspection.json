@@ -1,0 +1,49 @@
+{
+  "url": "https://www.itsnot.school/?view=terrain",
+  "round": "live",
+  "browser": "157.0.8103.79",
+  "errors": [],
+  "bundle": [
+    "https://www.itsnot.school/_astro/index.astro_astro_type_script_index_0_lang.CxWFiMBc.js",
+    "df5d3cc416a7ec81c0ba30763d093cf256ae887c3747b9df84a237635ebf29be"
+  ],
+  "topology": {
+    "membership": {
+      "AI": {
+        "1": 15
+      },
+      "BIZ": {
+        "2": 15
+      },
+      "PRO": {
+        "4": 15
+      },
+      "SOC": {
+        "6": 14,
+        "7": 1
+      }
+    },
+    "locations": 60,
+    "major": [
+      {
+        "id": 1,
+        "area": 32.28
+      },
+      {
+        "id": 2,
+        "area": 29.26
+      },
+      {
+        "id": 4,
+        "area": 28.4
+      },
+      {
+        "id": 6,
+        "area": 25.78
+      }
+    ],
+    "meshVertices": 51520,
+    "level": -0.16,
+    "step": 0.055
+  }
+}

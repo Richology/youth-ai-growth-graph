@@ -16,8 +16,11 @@ export function seabedHeight(x:number,z:number) {
 export const REEF_SPURS=[[-7.5,6.8,.85,1.7],[-5.6,7.4,1.05,2.0],[-3.5,7.0,.65,1.4],
       [-1.4,6.4,.8,1.8],[1.1,7.4,1.12,1.5],[3.5,7.2,1.0,2.0],[6.1,6.9,.75,1.8],
       [-7.8,3.2,.65,1.6],[7.9,3.4,.75,1.7],[-.2,1.4,.6,1.3],
-      [-6.9,9.0,.7,.9],[-4.1,9.1,.55,1.0],[-.8,9.1,.72,1.1],[4.7,9.0,.65,1.0],
-      [7.3,8.6,.7,1.3],[-2.,3.8,.65,1.6],[1.6,4.8,.8,1.6]];
+      [-5.8,8.05,.7,.9],[-4.1,9.1,.55,1.0],[-.8,8.7,.72,1.1],[5.45,8.55,.46,.72],
+      [6.1,7.95,.7,1.3],[-2.,3.8,.65,1.6],[1.6,4.8,.8,1.6]];
+
+// The seaward opening sits in clear water between the two reef spurs.
+export const ARCH_X=3.65, ARCH_Z=8.86;
 
 /** Conservative clearance over the rounded reef buttresses, including a fish body. */
 export function reefClearanceAt(x:number,z:number) {
@@ -27,6 +30,12 @@ export function reefClearanceAt(x:number,z:number) {
     if(distance>1.7)continue;
     const top=Math.min(-1.65,seabedHeight(cx,cz)-.18+rise)+.6;
     clearance=Math.max(clearance,top-Math.max(0,distance-1)*2.5);
+  }
+  const dx=x-ARCH_X,dz=z-ARCH_Z;
+  const along=dx*.91+dz*.41,across=-dx*.41+dz*.91;
+  if(Math.abs(across)<.70 && Math.abs(along)<1.65){
+    const crown=2.08*Math.sqrt(Math.max(0,1-(along/1.7)**2));
+    clearance=Math.max(clearance,seabedHeight(x,z)+crown+.24);
   }
   return clearance;
 }

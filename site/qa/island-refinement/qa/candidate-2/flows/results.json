@@ -1,0 +1,177 @@
+{
+  "round": "island-candidate-2",
+  "base": "http://127.0.0.1:4387",
+  "browser": "157.0.8103.79",
+  "cases": [
+    {
+      "name": "desktop-default",
+      "pass": true,
+      "info": {
+        "labels": []
+      }
+    },
+    {
+      "name": "orbit-and-zoom",
+      "pass": false,
+      "error": "Error: expect(received).toBeLessThan(expected)\n\nExpected: < 9\nReceived:   9.893182990636111"
+    },
+    {
+      "name": "hover-click-filter-and-restore",
+      "pass": true,
+      "info": {
+        "picked": "识别 AI 能力边界",
+        "stage": {
+          "x": 0,
+          "y": 66,
+          "width": 1440,
+          "height": 792
+        }
+      }
+    },
+    {
+      "name": "graph-keyboard-detail-relations",
+      "pass": true,
+      "info": {
+        "original": "识别 AI 能力边界",
+        "announcement": "该能力当前没有已记录的前置能力"
+      }
+    },
+    {
+      "name": "index-search-and-no-match",
+      "pass": true
+    },
+    {
+      "name": "mobile-first-paint-and-touch",
+      "pass": true,
+      "info": {
+        "before": [
+          [
+            84.86624145507812,
+            458.61846923828125
+          ],
+          [
+            236.24615478515625,
+            466.9937744140625
+          ],
+          [
+            85.98677062988281,
+            510.4311218261719
+          ],
+          [
+            258.1101379394531,
+            510.8500671386719
+          ]
+        ],
+        "after": [
+          [
+            8,
+            352.6675720214844
+          ],
+          [
+            293.7787780761719,
+            369.3837890625
+          ],
+          [
+            8,
+            434.78765869140625
+          ],
+          [
+            331,
+            433.9849853515625
+          ]
+        ],
+        "reset": [
+          [
+            83.9307861328125,
+            457.66168212890625
+          ],
+          [
+            237.0670928955078,
+            466.13275146484375
+          ],
+          [
+            84.72744750976562,
+            510.0304870605469
+          ],
+          [
+            259.4585266113281,
+            510.4521484375
+          ]
+        ]
+      }
+    },
+    {
+      "name": "mobile-deep-link-sheet",
+      "pass": true,
+      "info": {
+        "panel": {
+          "x": 8,
+          "y": 363.375,
+          "width": 374,
+          "height": 472.625
+        }
+      }
+    },
+    {
+      "name": "unsupported-webgl-invalid-link",
+      "pass": true
+    },
+    {
+      "name": "data-failure-retry",
+      "pass": true
+    },
+    {
+      "name": "texture-retry-once",
+      "pass": true,
+      "info": {
+        "textureAttempts": 2,
+        "textureResponses": [
+          200
+        ]
+      }
+    },
+    {
+      "name": "tablet-rotate-and-resize",
+      "pass": true,
+      "info": {
+        "dimensions": [
+          "1024x768",
+          "768x1024"
+        ]
+      }
+    }
+  ],
+  "appErrors": [],
+  "consoleErrors": [
+    {
+      "phase": "fallback",
+      "url": "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.NKvO7W-q.js",
+      "error": "THREE.WebGLRenderer: Error creating WebGL context."
+    },
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/data/graph.json",
+      "error": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.NKvO7W-q.js",
+      "error": "Error: Graph request failed: 503\n    at Md (http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.NKvO7W-q.js:4185:35534)"
+    },
+    {
+      "phase": "deliberate-single-texture-failure",
+      "url": "http://127.0.0.1:4387/assets/rocky-terrain.jpg",
+      "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+    }
+  ],
+  "httpFailures": [
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/data/graph.json",
+      "status": 503
+    }
+  ],
+  "servedBundles": {
+    "/_astro/index.astro_astro_type_script_index_0_lang.NKvO7W-q.js": "2f39412b6597622d7ac1a9a9706aeda3fe1aa641b79edab2279ef78a90895440"
+  }
+}

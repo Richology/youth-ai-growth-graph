@@ -1,0 +1,11 @@
+{
+  "previous": "mEhCCond",
+  "final": "27m6VCwv",
+  "cropShiftPixels": [
+    2,
+    0
+  ],
+  "thresholdMinChannel": 190,
+  "baselineLightGapPixels": 99,
+  "stillLightInFinal": 0
+}

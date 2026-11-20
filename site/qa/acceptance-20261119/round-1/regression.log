@@ -1,0 +1,60 @@
+
+Running 17 tests using 1 worker
+
+(node:18668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/17] tests/fish-motion.spec.ts:5:1 › fish change formation independently while staying submerged and limiting acceleration
+[2/17] tests/graph.spec.ts:3:1 › terrain field guide leaves room for the accessible browser and footer
+[3/17] tests/graph.spec.ts:12:1 › switches views and preserves the selected competency
+[4/17] tests/graph.spec.ts:39:1 › allows all domains to be disabled and restored
+[5/17] tests/graph.spec.ts:56:1 › adapts node details to a mobile bottom sheet
+[6/17] tests/graph.spec.ts:68:1 › detail tabs support arrow keys and retain panel state across views
+[7/17] tests/graph.spec.ts:83:1 › detail panel gives long content room and starts each tab at the top
+[8/17] tests/graph.spec.ts:98:1 › mobile selected competency stays visible above the details sheet
+[9/17] tests/graph.spec.ts:110:1 › each view restores its camera and touch pinch changes zoom
+  1) tests/graph.spec.ts:110:1 › each view restores its camera and touch pinch changes zoom ────────
+
+    TypeError: Cannot read properties of null (reading 'x')
+
+      121 |   await page.waitForTimeout(1800);
+      122 |   await page.getByRole('button',{name:'星图',exact:true}).click();
+    > 123 |   await expect.poll(async()=>Math.abs((await label.boundingBox())!.x-before.x)).toBeLessThan(3);
+          |                                                                    ^
+      124 |   const client=await page.context().newCDPSession(page);
+      125 |   const x=Math.round(box.x+box.width*.6),y=Math.round(box.y+box.height*.5);
+      126 |   // Zoom changes the separation of landmarks. A single landmark can lie on the
+        at /Users/a11berich/Desktop/Codex_Workspace/itsnot_School_Site/site/tests/graph.spec.ts:123:68
+        at /Users/a11berich/Desktop/Codex_Workspace/itsnot_School_Site/site/tests/graph.spec.ts:123:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/graph-each-view-restores-i-35cc4-nd-touch-pinch-changes-zoom/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/graph-each-view-restores-i-35cc4-nd-touch-pinch-changes-zoom/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/graph-each-view-restores-i-35cc4-nd-touch-pinch-changes-zoom/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/graph-each-view-restores-i-35cc4-nd-touch-pinch-changes-zoom/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:18782) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[10/17] tests/marine-geometry.spec.ts:4:1 › marine meshes have finite surface data and upward-facing seabed details
+[11/17] tests/star-layout.spec.ts:7:1 › star composition remains stable when graph JSON ordering changes
+[12/17] tests/terrain-geometry.spec.ts:9:1 › terrain visibility keeps overhead nodes visible and blocks views through rock
+[13/17] tests/terrain-geometry.spec.ts:15:1 › every node landing agrees with the rendered terrain triangles
+[14/17] tests/water-motion.spec.ts:3:1 › water moves in terrain and stays still with reduced motion
+[15/17] tests/water.spec.ts:7:1 › water leaves every competency landing dry while filling the valley
+[16/17] tests/waterfall.spec.ts:6:1 › cascade clears its rock bed, reaches sea level, and shares the water clock
+[17/17] tests/waterfall.spec.ts:23:1 › spring channel joins the waterfall and all impact effects use the water clock
+  1 failed
+    tests/graph.spec.ts:110:1 › each view restores its camera and touch pinch changes zoom ─────────
+  16 passed (40.6s)

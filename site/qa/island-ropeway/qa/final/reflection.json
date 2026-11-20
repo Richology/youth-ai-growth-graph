@@ -1,0 +1,31 @@
+{
+  "scripts": [
+    "http://127.0.0.1:4387/_astro/index.astro_astro_type_script_index_0_lang.BxgsdloF.js"
+  ],
+  "front": {
+    "width": 1440,
+    "height": 792,
+    "reflectedPixelsDeltaAtLeast3": 53096,
+    "averageMaxChannelChange": 24.191426849480187,
+    "maximum": 104,
+    "bounds": [
+      401,
+      353,
+      1390,
+      658
+    ]
+  },
+  "quarter": {
+    "width": 1440,
+    "height": 792,
+    "reflectedPixelsDeltaAtLeast3": 51892,
+    "averageMaxChannelChange": 22.742002620827872,
+    "maximum": 94,
+    "bounds": [
+      411,
+      322,
+      1269,
+      732
+    ]
+  }
+}

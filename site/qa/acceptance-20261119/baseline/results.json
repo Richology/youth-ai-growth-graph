@@ -1,0 +1,356 @@
+{
+  "round": "baseline",
+  "base": "http://127.0.0.1:4387",
+  "browser": "157.0.8103.79",
+  "cases": [
+    {
+      "name": "desktop-default",
+      "pass": true,
+      "info": {
+        "labels": [
+          "识别 AI 能力边界",
+          "发现真实问题",
+          "推进专业沟通",
+          "拆解项目目标",
+          "理解利益相关者",
+          "协同完成共同任务"
+        ]
+      }
+    },
+    {
+      "name": "orbit-and-zoom",
+      "pass": true,
+      "info": {
+        "before": [
+          [
+            656.7716674804688,
+            264.5390625
+          ],
+          [
+            1026.6856689453125,
+            297.1759338378906
+          ],
+          [
+            649.3761596679688,
+            402.5207214355469
+          ],
+          [
+            1074.4609375,
+            438.0567932128906
+          ]
+        ],
+        "orbit": [
+          [
+            621.7597045898438,
+            282.04345703125
+          ],
+          [
+            986.6588745117188,
+            278.57269287109375
+          ],
+          [
+            692.8417358398438,
+            433.4572448730469
+          ],
+          [
+            1103.662109375,
+            413.08221435546875
+          ]
+        ],
+        "zoom": [
+          [
+            607.6324462890625,
+            217.87757873535156
+          ],
+          [
+            1082.75732421875,
+            215.18417358398438
+          ],
+          [
+            699.0186767578125,
+            413.796875
+          ],
+          [
+            1277.133056640625,
+            385.4961242675781
+          ]
+        ],
+        "reset": [
+          [
+            656.79541015625,
+            264.40093994140625
+          ],
+          [
+            1026.470458984375,
+            297.22119140625
+          ],
+          [
+            649.3943481445312,
+            403.01251220703125
+          ],
+          [
+            1073.916748046875,
+            438.76263427734375
+          ]
+        ]
+      }
+    },
+    {
+      "name": "graph-keyboard-detail-relations",
+      "pass": true,
+      "info": {
+        "original": "识别 AI 能力边界",
+        "announcement": "该能力当前没有已记录的前置能力"
+      }
+    },
+    {
+      "name": "index-search-and-no-match",
+      "pass": true
+    },
+    {
+      "name": "mobile-first-paint-and-touch",
+      "pass": false,
+      "error": "TimeoutError: locator.tap: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#reset-view')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"reset-view\" class=\"reset-view\" aria-label=\"重置图谱视角\">…</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <details id=\"accessible-index\" class=\"accessible-index\">…</details> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <details id=\"accessible-index\" class=\"accessible-index\">…</details> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    37 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <details id=\"accessible-index\" class=\"accessible-index\">…</details> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "name": "mobile-deep-link-sheet",
+      "pass": true,
+      "info": {
+        "panel": {
+          "x": 8,
+          "y": 363.375,
+          "width": 374,
+          "height": 472.625
+        }
+      }
+    },
+    {
+      "name": "unsupported-webgl-invalid-link",
+      "pass": true
+    },
+    {
+      "name": "data-failure-retry",
+      "pass": true
+    }
+  ],
+  "appErrors": [
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    },
+    {
+      "phase": "fallback",
+      "error": "Cannot read properties of undefined (reading 'material')"
+    }
+  ],
+  "httpFailures": [
+    {
+      "phase": "deliberate-data-failure",
+      "url": "http://127.0.0.1:4387/data/graph.json",
+      "status": 503
+    }
+  ],
+  "servedBundles": {
+    "/_astro/index.astro_astro_type_script_index_0_lang.CI42sopt.js": "2c6e86a0808be3a6dcb1d825ecb194e6cfd89c583293886a3b83614b22139bd5"
+  }
+}

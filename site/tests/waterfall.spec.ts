@@ -37,3 +37,14 @@ test('spring channel joins the waterfall and all impact effects use the water cl
     }
   }
 });
+
+test('the waterfall passes in front of the cliff gallery at railing height',async()=>{
+  const { waterfallGallery }=await import('../src/lib/strait');
+  const fall=buildWaterfall({value:0}).children[0];
+  const gallery=waterfallGallery();
+  const ray=new THREE.Raycaster(new THREE.Vector3(.44,2.077,4),new THREE.Vector3(0,0,-1));
+  const water=ray.intersectObject(fall)[0], railing=ray.intersectObject(gallery)[0];
+  expect(water).toBeDefined();
+  expect(railing).toBeDefined();
+  expect(water.distance+.12).toBeLessThan(railing.distance);
+});

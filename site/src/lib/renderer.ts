@@ -1,8 +1,9 @@
 import * as THREE from "three";
+import { ridgePine, masonrySpan, waterfallGallery, boatwrightCove, easternFerry, westernRopeway } from "./strait";
 import { nebulaCloud } from "./nebula";
 import { coastalDetails } from "./coastal-details";
 import { buildWaterfall } from "./waterfall";
-import { TerrainWater } from "./water";
+import { TerrainWater, WATER_LEVEL } from "./water";
 import { heightAt, landscapeGeometry, populateLandscape, buildBridge, rockMaterial, makePavilion, terrainSite, buildFootpath, terrainOccludes } from "./landscape";
 import { starLayout, STAR_CENTERS } from "./star-layout";
 import type { DomainScreenPosition, GraphData, GraphDomain, GraphEdge, GraphNode, ViewMode } from "./types";
@@ -84,8 +85,10 @@ export class GraphRenderer {
   private readonly starLightMap = stellarTexture();
   private readonly terrainLightMap = radianceTexture();
   private readonly starDecor = new THREE.Group();
+  private readonly ropeway = westernRopeway();
+  private readonly ferry = easternFerry(WATER_LEVEL);
   private readonly terrainDecor = new THREE.Group();
-  private readonly water = new TerrainWater(()=>this.invalidate());
+  private readonly water: TerrainWater;
   private lastFrameTime=0;
   private lastWaterFrame=0;
   private readonly terrain: THREE.Mesh;
@@ -103,7 +106,19 @@ export class GraphRenderer {
   private reducedMotion = false;
   private pointers = new Map<number, {x:number;y:number}>();
   private pinchDistance = 0;
-  private cameras = { star: { x:-.08,y:-.16,zoom:18.5 }, terrain: { x:.55,y:-.12,zoom:25 } };
+  private zoomRay = new THREE.Vector2();
+  private terrainPan = new THREE.Vector2();
+  private zoomAt(clientX:number, clientY:number, zoom:number) {
+    if(this.view==='terrain') {
+      const rect=this.canvas.getBoundingClientRect(), projection=this.camera.projectionMatrix.elements;
+      this.zoomRay.set(
+        (2*(clientX-rect.left)/rect.width-1+projection[8])/projection[0],
+        (1-2*(clientY-rect.top)/rect.height+projection[9])/projection[5]
+      );
+    }
+    this.targetZoom=clamp(zoom,this.view==='terrain'?8.5:11.5,42);
+  }
+  private cameras = { star: { x:-.08,y:-.16,zoom:18.5 }, terrain: { x:.435,y:-.072,zoom:26 } };
   private dirtyFrames = 120;
   private focusFrames = 0;
   private invalidate() { this.dirtyFrames = 90; if (!this.frame && this.active) this.animate(); }
@@ -118,6 +133,7 @@ export class GraphRenderer {
     data.domains.forEach((domain) => this.enabledDomains.add(domain.id));
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    this.water = new TerrainWater(()=>this.invalidate());
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -147,7 +163,7 @@ export class GraphRenderer {
     );
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(27, 22), new THREE.ShadowMaterial({ opacity: .055, depthWrite: false }));
     ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -5.8;
+    ground.position.y = -3.2;
     ground.receiveShadow = true;
     this.terrainDecor.add(ground);
     this.terrain.visible = false;
@@ -264,7 +280,8 @@ export class GraphRenderer {
     populateLandscape(this.terrainDecor, [...this.nodes.values()].map(v => v.terrain),this.terrain.material as THREE.MeshStandardMaterial);
     this.terrainDecor.add(buildWaterfall(this.water.timeUniform));
     this.terrainDecor.add(coastalDetails(this.water.timeUniform,[...this.nodes.values()].map(v=>v.terrain),()=>this.invalidate(),this.water.captureUniform));
-    const bridges = [[[-2.5,-2.7],[2.4,-2.1]],[[-2.2,4],[2.3,5.3]]];
+    this.terrainDecor.add(this.ropeway.group,this.ferry.group, masonrySpan(), waterfallGallery(), boatwrightCove(), ridgePine());
+    const bridges = [[[-3.55,-4.78],[-.17,-4.52]]];
     for (const domain of this.data.domains) {
       const members=[...this.nodes.values()].filter(v=>v.node.domain_id===domain.id);
       const subdomains=[...new Set(members.map(v=>v.node.subdomain_id))];
@@ -286,7 +303,7 @@ export class GraphRenderer {
       if(this.pointers.has(event.pointerId)) this.pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
       if(this.pointers.size===2) {
         const [a,b]=[...this.pointers.values()], distance=Math.hypot(a.x-b.x,a.y-b.y);
-        this.targetZoom=clamp(this.targetZoom*this.pinchDistance/Math.max(distance,1),11.5,42);
+        this.zoomAt((a.x+b.x)/2,(a.y+b.y)/2,this.targetZoom*this.pinchDistance/Math.max(distance,1));
         this.pinchDistance=distance;this.dragged=true;return;
       }
       if (this.dragging) {
@@ -308,7 +325,7 @@ export class GraphRenderer {
     this.canvas.addEventListener("pointerup", finishPointer);
     this.canvas.addEventListener("pointercancel", () => { this.dragging = false; this.pointers.clear(); });
     this.canvas.addEventListener("pointerleave", () => { if (!this.dragging) { this.hoveredId = null; this.callbacks.onHover(null); } });
-    this.canvas.addEventListener("wheel", (event) => { event.preventDefault(); this.invalidate(); this.targetZoom = clamp(this.targetZoom + event.deltaY * 0.011, 11.5, 42); }, { passive: false });
+    this.canvas.addEventListener("wheel", (event) => { event.preventDefault(); this.invalidate(); this.zoomAt(event.clientX,event.clientY,this.targetZoom + event.deltaY * 0.011); }, { passive: false });
     new ResizeObserver(() => this.resize()).observe(this.canvas);
     document.addEventListener("visibilitychange", () => { this.active = !document.hidden; if (this.active && !this.frame) this.animate(); });
   }
@@ -341,12 +358,25 @@ export class GraphRenderer {
     if(!moving && waterMoving && now-this.lastWaterFrame<33) return;
     const delta=this.lastFrameTime ? (now-this.lastFrameTime)/1000 : 0;
     this.lastFrameTime=now;this.lastWaterFrame=now;
-    if(waterMoving) this.water.advance(delta);
+    if(waterMoving) {
+      this.water.advance(delta);
+      const time=this.water.timeUniform.value;
+      this.ropeway.update(time);
+      this.ferry.boat.position.z=.46+.37*Math.sin(time*.19);
+      this.ferry.boat.position.y=WATER_LEVEL+.018*Math.sin(time*1.3);
+      this.ferry.boat.rotation.z=.023*Math.sin(time*1.1);
+    }
     if(!moving) {this.water.render(this.renderer,this.scene,this.camera);return;}
     const ease = this.reducedMotion ? 1 : 0.085;
     this.world.rotation.x += (this.targetRotation.x - this.world.rotation.x) * ease;
     this.world.rotation.y += (this.targetRotation.y - this.world.rotation.y) * ease;
-    this.camera.position.z += (this.targetZoom - this.camera.position.z) * ease;
+    const dolly=(this.targetZoom-this.camera.position.z)*ease;
+    this.camera.position.z+=dolly;
+    if(this.view==='terrain') {
+      this.terrainPan.addScaledVector(this.zoomRay,dolly);
+      this.world.position.x+=this.zoomRay.x*dolly;
+      this.world.position.y+=this.zoomRay.y*dolly;
+    }
     if (this.transitionProgress < 1) this.transitionProgress = Math.min(1, this.transitionProgress + (this.reducedMotion ? 1 : 0.035));
     for (const visual of this.nodes.values()) visual.mesh.position.lerp(this.view === "star" ? visual.star : visual.terrain, this.reducedMotion ? 1 : 0.11);
     this.updateEdges();
@@ -433,7 +463,7 @@ export class GraphRenderer {
       if (this.view === "star") material.color.lerp(new THREE.Color("#ffffff"), .76);
       visual.mesh.scale.lerp(new THREE.Vector3(targetScale, targetScale, targetScale), this.reducedMotion ? 1 : 0.14);
       const glow=visual.mesh.children.find(c=>c instanceof THREE.Sprite) as THREE.Sprite;
-      glow.scale.setScalar(this.view === 'star' ? 3.5 : 1.6);
+      glow.scale.setScalar(this.view === 'star' ? 3.5 : 1.1);
       glow.material.map = this.view === 'star' ? this.starLightMap : this.terrainLightMap;
       (glow.material as THREE.SpriteMaterial).opacity=(active ? (this.view === 'star' ? .95 : .44) : (this.view === 'star' ? .16 : .24)) * depth;
       if (this.view === 'star') visual.halo.quaternion.copy(this.world.quaternion).invert().multiply(this.camera.quaternion);
@@ -480,9 +510,10 @@ export class GraphRenderer {
       keyIds.add(this.selectedId);
       for(const {edge} of this.edges) { if(edge.source===this.selectedId) keyIds.add(edge.target); if(edge.target===this.selectedId) keyIds.add(edge.source); }
     }
-    if (!this.selectedId || (this.view === "terrain" && window.innerWidth >= 768)) {
+    if (!this.selectedId && (this.view === 'star' || this.enabledDomains.size < this.data.domains.length)) {
       for(const domain of this.data.domains) [...this.nodes.values()].filter(v=>v.node.domain_id===domain.id).sort((a,b)=>b.node.metrics.total_incident-a.node.metrics.total_incident).slice(0,window.innerWidth<768?1:this.view==='star'?3:2).forEach(v=>keyIds.add(v.node.id));
     }
+    if(this.hoveredId) keyIds.add(this.hoveredId);
     const localCamera=this.world.worldToLocal(this.camera.position.clone());
     for(const visual of this.nodes.values()) {
       const point=visual.mesh.position.clone().applyMatrix4(this.world.matrixWorld).project(this.camera);
@@ -498,19 +529,26 @@ export class GraphRenderer {
   resize() {
     const rect = this.canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
+    this.zoomRay.set(0,0);
     this.renderer.setSize(rect.width, rect.height, false);
     this.camera.aspect = rect.width / rect.height;
     this.camera.updateProjectionMatrix();
     const desktop = window.innerWidth >= 768;
     this.world.position.x = desktop ? (this.view === 'terrain' ? 2.7 : 1.9) : 0;
-    this.world.position.y = this.view === 'terrain' ? 2.5 : .35;
+    this.world.position.y = this.view === 'terrain' ? (desktop ? -.20 : 1.8) : .35;
+    this.camera.clearViewOffset();
     this.world.scale.setScalar(desktop ? Math.min(1,Math.max(.60,(rect.width-260)/1000)) : (this.view === 'star' ? .92 : .86));
     if(desktop && this.view==='terrain') {
       const intro=document.querySelector('.intro-panel')!.getBoundingClientRect();
       const left=Math.min(intro.right-rect.left+24,rect.width*.4);
-      const unit=2*Math.tan(THREE.MathUtils.degToRad(20))*this.targetZoom/rect.height;
+      const unit=2*Math.tan(THREE.MathUtils.degToRad(20))*26/rect.height;
       this.world.scale.setScalar(Math.min(1,Math.max(.35,Math.min((rect.width-left-24)*unit/27,(rect.height-110)*unit/18))));
-      this.world.position.x=(left-24)*.5*unit;
+      this.world.position.x=0;
+      this.camera.setViewOffset(rect.width,rect.height,-(left-24)*.5,0,rect.width,rect.height);
+    }
+    if(this.view==="terrain") {
+      this.world.position.x+=this.terrainPan.x;
+      this.world.position.y+=this.terrainPan.y;
     }
     this.focusFrames=this.selectedId?70:0;
     // Narrow viewports need a wider field of view to retain the whole landscape.
@@ -527,6 +565,10 @@ export class GraphRenderer {
     this.targetRotation = { x:this.cameras[view].x, y:this.cameras[view].y };
     this.targetZoom = this.cameras[view].zoom;
     this.resize();
+    if (immediate) {
+      this.world.rotation.set(this.targetRotation.x,this.targetRotation.y,0);
+      this.camera.position.z=this.targetZoom;
+    }
     if (immediate) for (const visual of this.nodes.values()) visual.mesh.position.copy(view === "star" ? visual.star : visual.terrain);
   }
 
@@ -540,7 +582,9 @@ export class GraphRenderer {
 
   resetView() {
     this.invalidate();
-    this.targetRotation = this.view === "star" ? { x: -0.08, y: -0.16 } : { x: .55, y: -.12 };
-    this.targetZoom = this.view === "star" ? 18.5 : 25;
+    this.targetRotation = this.view === "star" ? { x: -0.08, y: -0.16 } : { x: .435, y: -.072 };
+    this.targetZoom = this.view === "star" ? 18.5 : 26;
+    if(this.view==="terrain") this.terrainPan.set(0,0);
+    this.resize();
   }
 }
