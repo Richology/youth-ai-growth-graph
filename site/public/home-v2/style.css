@@ -380,3 +380,36 @@ dialog p{margin:0 0 14px}
 .graph-link{color:inherit;text-underline-offset:4px;white-space:nowrap}
 .graph-link:hover{color:var(--red)}
 .graph-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+.q1-answer{display:contents}
+
+/* Wide-screen exam layout. Mobile rules above stay intact. */
+@media(min-width:1000px){
+ body{background:#dedbd2}
+ .hero{width:calc(100% - 96px);max-width:1200px;min-height:max(720px,calc(100svh - 64px));margin:32px auto;box-shadow:0 14px 46px #29251a26,0 1px 3px #29251a26;border:1px solid #c9c5b9}
+ .hero-in{max-width:none;padding:32px 60px 24px 92px;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(280px,.85fr);grid-template-rows:auto auto auto auto auto 1fr auto;column-gap:55px;align-items:start}
+ .seal{left:18px;width:34px;top:22px;bottom:22px;border-color:#918b7b;gap:50px}.seal span,.seal b{font-size:10px;letter-spacing:.45em}
+ .exam-top{grid-column:1/-1;grid-row:1;font-size:12px;padding-bottom:15px;border-bottom:1px solid #b6b0a0}
+ .exam-head{grid-column:1/-1;grid-row:2;margin-top:23px;gap:4px}.exam-year{font-size:14px;letter-spacing:.25em}.exam-kind{font-size:27px}.exam-brand{font-size:10px;letter-spacing:.16em}
+ .title{grid-column:1;grid-row:3;align-self:end;margin:30px 0 0;text-align:left;font-size:clamp(58px,5.5vw,78px);line-height:1.27;letter-spacing:-.04em}.title .ln{overflow:visible;padding-bottom:.04em}
+ .title-wave{grid-column:1;grid-row:4;width:90%;height:18px;margin:0;max-width:440px}
+ .exam-meta{grid-column:1;grid-row:5;margin:14px 0 0;text-align:left;font-size:13px;letter-spacing:.08em}.exam-meta u{font-size:24px}
+ .notice{grid-column:2;grid-row:3/7;margin:32px 0 0;align-self:center;padding:28px 23px 26px;border:3px double #5e584a;font-size:14px;line-height:2.15;background:#f0eee52e}.notice strong{text-align:left;font-size:18px;margin-bottom:17px;padding-bottom:13px;border-bottom:1px solid #b6b0a0;letter-spacing:.2em}.notice ol{display:grid;gap:14px}.notice li{padding-left:22px;position:relative}.notice li:before{position:absolute;left:0}
+ .score{grid-column:1;grid-row:6;align-self:start;margin:27px 0 25px;padding:0;gap:20px}.score-note{font-size:27px;margin-bottom:8px}.score-box{grid-template-columns:repeat(2,70px);font-size:11px}.score-box i{height:49px;font-size:25px}.score-mk{width:96px}
+ .hero-in>.page-no{grid-column:1/-1;grid-row:7;align-self:end;width:100%;border-top:1px solid #b6b0a0;padding-top:13px;font-size:10px;margin:0}.page-no .turn{font-size:11px}
+ .tear{background:#dedbd2}.js .sheet{inset:26px max(48px,calc((100vw - 1200px)/2));box-shadow:0 8px 30px #29251a25}.sheet>.face{max-width:1200px;margin:auto}.js .sheet>.half{height:100%}
+ .face{min-height:760px}.q1{max-width:none;min-height:760px;padding:35px 56px 23px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);grid-template-rows:auto auto 1fr auto auto auto;gap:20px 48px}
+ .qh{grid-column:1/-1;grid-row:1;font-size:14px;padding-bottom:13px}.q1>.q1-t:first-of-type{grid-column:1/-1;grid-row:2;font-size:27px;max-width:32em;margin-bottom:4px}.q1-figs{grid-column:1;grid-row:3/6;grid-template-columns:1fr 1fr;grid-template-rows:minmax(150px,1fr) 104px;gap:9px;height:100%;max-height:370px;align-self:center}.q1-figs .f1{grid-column:1/-1;grid-row:1}.q1-figs figcaption{font-size:10px}.q1-figs img{filter:grayscale(1) contrast(1.08);object-position:center}
+ .q1>.q1-t:nth-of-type(2){grid-column:2;grid-row:3;align-self:end;font-size:25px}.q1-opts{grid-column:2;grid-row:4;font-size:18px}.q1-opts li{padding:10px 2px;gap:17px}.q1-opts b{width:25px;height:25px;font-size:12px}.q1-note{grid-column:2;grid-row:5;justify-self:end;font-size:25px}.q1>.page-no{grid-column:1/-1;grid-row:6;width:100%;font-size:10px;border-top:1px solid #b6b0a0;padding-top:12px}
+ .wrap{max-width:1280px;padding-left:70px;padding-right:70px}.sec{padding:110px 0}.h{font-size:72px;line-height:1.2;max-width:13em}.ch-head{margin-bottom:44px}.ch-sub{font-size:21px}.under-in{max-width:1280px;padding-left:88px;padding-right:88px;column-gap:72px}.lockup{font-size:110px}.lockup-mk{width:440px}.def{font-size:20px}.u-kind{font-size:30px}.u-points li{font-size:18px}
+ .who-photo{max-height:540px}.who .num{font-size:160px}.firsts-list b{font-size:24px}.big{font-size:160px}.span{grid-template-columns:310px minmax(0,1fr)}.works-h{font-size:66px;margin-top:90px}.finale-mk{width:min(58vw,720px)}.finale-t{font-size:56px}.finale-in{padding-top:65px;padding-bottom:85px}.finale{min-height:850px}
+ .card{max-width:1200px;width:calc(100% - 96px);margin:50px auto;padding-bottom:45px;box-shadow:0 14px 46px #29251a26}.card-in{max-width:none;padding:40px 65px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:0 60px}.card-top,.card-note{grid-column:1/-1}.card-top h2{font-size:42px}.card-h{grid-column:1;grid-row:3;font-size:33px;margin-top:33px}.omr{grid-column:1;grid-row:4;margin-top:23px}.msg{grid-column:2;grid-row:3/5;margin-top:36px;padding-left:35px;border-left:1px dashed #a39b88;align-self:stretch;display:flex;flex-direction:column;justify-content:center}.msg-t{font-size:30px;min-height:4.5em}.msg-act{gap:12px}.msg-act .btn{min-width:0;font-size:14px}.plane-anchor{height:50px;margin-bottom:0}
+ .bar{max-width:540px;bottom:22px}.foot{padding-left:70px;padding-right:70px}
+}
+@media(min-width:1000px) and (max-height:780px){
+ .hero{margin:20px auto;min-height:660px}.hero-in{padding-top:24px;padding-bottom:20px}.exam-head{margin-top:15px}.exam-kind{font-size:23px}.title{font-size:62px;margin-top:22px}.notice{margin-top:20px;padding:22px;font-size:13px}.score{margin-top:19px;margin-bottom:18px}.js .sheet{inset:18px max(48px,calc((100vw - 1200px)/2))}.q1{padding-top:24px;gap:13px 40px}.q1>.q1-t:first-of-type{font-size:23px}.q1-figs{max-height:300px;grid-template-rows:minmax(130px,1fr) 82px}.q1-opts li{padding:7px 2px}
+}
+
+@media(min-width:1000px){
+ .q1{grid-template-rows:auto auto 1fr auto}.q1-figs{grid-row:3;max-height:400px}.q1-answer{display:flex;flex-direction:column;gap:18px;grid-column:2;grid-row:3;align-self:center}.q1-answer .q1-t{font-size:25px}.q1-answer .q1-opts{font-size:18px}.q1-answer .q1-note{align-self:flex-end;margin-top:5px}.q1>.page-no{grid-row:4}
+}
