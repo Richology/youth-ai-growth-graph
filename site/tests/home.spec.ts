@@ -153,7 +153,7 @@ test('work details show verified credits and category-specific ways to try the w
   await expect(page.locator('#film video')).toBeVisible();
 });
 
-test('work details fade in while the cover is still expanding', async ({ page }) => {
+test('work details and gallery crossfade continuously during expansion and return', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/works');
   await expect(page.locator('.work-viewer')).toHaveAttribute('data-ready', 'true');
@@ -163,12 +163,17 @@ test('work details fade in while the cover is still expanding', async ({ page })
     anchor.click();
     const flight = document.querySelector<HTMLElement>('.work-viewer-flight')!;
     const details = document.querySelector<HTMLElement>('.work-viewer .work-details-body')!;
-    void details.offsetHeight;
-    const animations = [...flight.getAnimations(), ...details.getAnimations()];
+    const scrim = document.querySelector<HTMLElement>('.work-viewer-scrim')!;
+    const animations = [...flight.getAnimations(), ...details.getAnimations(), ...scrim.getAnimations()];
     animations.forEach(animation => animation.pause());
     const frames = [0, 130, 260, 390].map(time => {
       animations.forEach(animation => { animation.currentTime = time; });
-      return { width: flight.getBoundingClientRect().width, opacity: Number(getComputedStyle(details).opacity) };
+      return {
+        width: flight.getBoundingClientRect().width,
+        opacity: Number(getComputedStyle(details).opacity),
+        scrim: Number(getComputedStyle(scrim).opacity),
+        source: getComputedStyle(anchor.querySelector('.portfolio-image')!).visibility,
+      };
     });
     animations.forEach(animation => animation.play());
     return frames;
@@ -179,7 +184,32 @@ test('work details fade in while the cover is still expanding', async ({ page })
   expect(samples[1].opacity).toBeGreaterThan(samples[0].opacity);
   expect(samples[2].opacity).toBeGreaterThan(samples[1].opacity);
   expect(samples[3].opacity).toBeLessThan(1);
+  expect(samples[0].scrim).toBe(0);
+  expect(samples[2].scrim).toBeGreaterThan(samples[1].scrim);
+  expect(samples.every(frame => frame.source === 'visible')).toBe(true);
   await expect(page.getByRole('dialog')).toHaveAttribute('data-phase', 'open');
+
+  const back = page.getByRole('button', { name: '返回查看更多作品' });
+  const returning = await back.evaluate((button: HTMLButtonElement) => {
+    const viewer = button.closest('dialog')!;
+    button.click();
+    const flight = viewer.querySelector<HTMLElement>('.work-viewer-flight')!;
+    const scrim = viewer.querySelector<HTMLElement>('.work-viewer-scrim')!;
+    const animations = viewer.getAnimations({ subtree: true });
+    animations.forEach(animation => animation.pause());
+    const frames = [0, 180, 405].map(time => {
+      animations.forEach(animation => { animation.currentTime = time; });
+      return { flight: Number(getComputedStyle(flight).opacity), scrim: Number(getComputedStyle(scrim).opacity) };
+    });
+    animations.forEach(animation => animation.play());
+    return frames;
+  });
+  expect(returning[0]).toEqual({ flight: 0, scrim: 1 });
+  expect(returning[1].flight).toBeGreaterThan(returning[0].flight);
+  expect(returning[2].flight).toBeLessThan(returning[1].flight);
+  expect(returning[2].scrim).toBeLessThan(returning[1].scrim);
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(card).toBeFocused();
 });
 
 test('mobile fullscreen viewer opens and closes all seven cards on the same page', async ({ page }) => {

@@ -4,6 +4,7 @@ import works from '../data/works.json';
 import '../styles/work-viewer.css';
 ---
 <dialog class="work-viewer" aria-labelledby="work-viewer-title">
+  <div class="work-viewer-scrim" aria-hidden="true"></div>
   <header class="work-viewer-header">
     <button type="button" class="work-back" autofocus><span aria-hidden="true">←</span> 返回查看更多作品</button>
   </header>
@@ -45,57 +46,50 @@ import '../styles/work-viewer.css';
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const openingDuration = 540;
+  const closingDuration = 430;
+  const coverEasing = 'cubic-bezier(.38, .04, .2, 1)';
+  const fadeEasing = 'cubic-bezier(.42, 0, .22, 1)';
 
   document.addEventListener('astro:page-load', () => {
     const dialog = document.querySelector<HTMLDialogElement>('.work-viewer');
     if (!dialog || !dialog.showModal || dialog.dataset.ready) return;
     const viewer = dialog;
     viewer.dataset.ready = 'true';
-    viewer.style.setProperty('--work-opening-duration', `${openingDuration}ms`);
 
+    const scrim = viewer.querySelector<HTMLElement>('.work-viewer-scrim')!;
     const content = viewer.querySelector<HTMLElement>('.work-viewer-content')!;
+    const header = viewer.querySelector<HTMLElement>('.work-viewer-header')!;
     const back = viewer.querySelector<HTMLButtonElement>('.work-back')!;
     const flight = viewer.querySelector<HTMLElement>('.work-viewer-flight')!;
     const flightImage = flight.querySelector('img')!;
+    const canAnimate = typeof flight.animate === 'function';
     let origin: HTMLAnchorElement | undefined;
-    let motion: Animation | undefined;
+    let openingLayers: Animation[] = [];
+    let coverAnimations: Animation[] = [];
 
-    async function animateCover(from: DOMRect, to: DOMRect, returning: boolean, fadeIn = false) {
-      flight.getAnimations().forEach(animation => animation.cancel());
-      motion = undefined;
-      if (reducedMotion.matches || !flight.animate || !to.width || !to.height) {
-        flight.hidden = true;
-        return true;
-      }
+    function fade(element: HTMLElement, keyframes: Keyframe[], duration: number) {
+      return element.animate(keyframes, { duration, easing: fadeEasing, fill: 'both' });
+    }
+
+    async function animateCover(from: DOMRect, to: DOMRect, returning: boolean, initialOpacity: number) {
+      coverAnimations.forEach(animation => animation.cancel());
       const frame = (rect: DOMRect, radius: number) => ({
         left: `${rect.left}px`, top: `${rect.top}px`,
         width: `${rect.width}px`, height: `${rect.height}px`,
         borderRadius: `${radius}px`,
       });
       flight.hidden = false;
-      const run = flight.animate([frame(from, returning ? 0 : 10), frame(to, returning ? 10 : 0)], {
-        duration: returning ? 430 : openingDuration,
-        easing: 'cubic-bezier(.38, .04, .2, 1)',
+      const duration = returning ? closingDuration : openingDuration;
+      const move = flight.animate([frame(from, returning ? 0 : 10), frame(to, returning ? 10 : 0)], {
+        duration,
+        easing: coverEasing,
         fill: 'both',
       });
       const fadeFrames = returning
-        ? [{ opacity: 0 }, { opacity: 1 }]
+        ? [{ opacity: initialOpacity }, { opacity: .68, offset: .45 }, { opacity: 0 }]
         : [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .37 }, { opacity: 0, offset: 1 }];
-      const fade = !returning || fadeIn
-        ? flight.animate(fadeFrames, {
-          duration: returning ? 180 : openingDuration,
-          easing: 'cubic-bezier(.42, 0, .22, 1)',
-          fill: 'both',
-        })
-        : undefined;
-      motion = run;
-      await run.finished.catch(() => {});
-      if (motion !== run) return false;
-      flight.hidden = true;
-      motion = undefined;
-      run.cancel();
-      fade?.cancel();
-      return true;
+      coverAnimations = [move, fade(flight, fadeFrames, duration)];
+      await move.finished.catch(() => {});
     }
 
     async function openWork(card: HTMLAnchorElement, template: HTMLTemplateElement) {
@@ -107,11 +101,25 @@ import '../styles/work-viewer.css';
       viewer.dataset.phase = 'opening';
       viewer.showModal();
       viewer.scrollTop = 0;
-      card.dataset.viewing = 'true';
       const hero = content.querySelector<HTMLElement>('.work-screen-hero')!;
-      if (await animateCover(from, hero.getBoundingClientRect(), false)) {
-        viewer.dataset.phase = 'open';
+      const to = hero.getBoundingClientRect();
+      if (!reducedMotion.matches && canAnimate && from.width && to.width) {
+        const details = content.querySelector<HTMLElement>('.work-details-body')!;
+        openingLayers = [
+          fade(scrim, [{ opacity: 0 }, { opacity: 1 }], openingDuration),
+          fade(header, [{ opacity: 0 }, { opacity: 1 }], openingDuration),
+          fade(hero, [{ opacity: 0 }, { opacity: 0, offset: .18 }, { opacity: 1 }], openingDuration),
+          fade(details, [{ opacity: 0 }, { opacity: 1 }], openingDuration),
+        ];
+        await animateCover(from, to, false, 1);
       }
+      if (viewer.dataset.phase !== 'opening') return;
+      viewer.dataset.phase = 'open';
+      flight.hidden = true;
+      openingLayers.forEach(animation => animation.cancel());
+      coverAnimations.forEach(animation => animation.cancel());
+      openingLayers = [];
+      coverAnimations = [];
     }
 
     async function returnToGallery() {
@@ -123,11 +131,25 @@ import '../styles/work-viewer.css';
         ? (scrolled ? viewer : hero).getBoundingClientRect()
         : flight.getBoundingClientRect();
       const to = card.querySelector('.portfolio-image')!.getBoundingClientRect();
+      const initialOpacity = flight.hidden ? 0 : Number(getComputedStyle(flight).opacity);
       viewer.dataset.phase = 'closing';
       content.querySelectorAll<HTMLMediaElement>('video, audio').forEach(player => player.pause());
-      await animateCover(from, to, true, scrolled);
-      delete card.dataset.viewing;
+      const closingLayers: Animation[] = [];
+      if (!reducedMotion.matches && canAnimate && to.width) {
+        openingLayers.forEach(animation => animation.pause());
+        closingLayers.push(
+          fade(scrim, [{ opacity: getComputedStyle(scrim).opacity }, { opacity: 0 }], closingDuration),
+          fade(header, [{ opacity: getComputedStyle(header).opacity }, { opacity: 0 }], closingDuration),
+          fade(content, [{ opacity: 1 }, { opacity: 0, offset: .78 }, { opacity: 0 }], closingDuration),
+        );
+        await animateCover(from, to, true, initialOpacity);
+      }
       viewer.close();
+      flight.hidden = true;
+      flightImage.removeAttribute('src');
+      [...openingLayers, ...closingLayers, ...coverAnimations].forEach(animation => animation.cancel());
+      openingLayers = [];
+      coverAnimations = [];
       content.replaceChildren();
       origin = undefined;
       card.focus({ preventScroll: true });

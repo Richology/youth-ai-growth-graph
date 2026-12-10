@@ -129,8 +129,6 @@ work-gallery .work-count {
   box-shadow: 0 12px 28px #153a3c14;
 }
 
-.portfolio-card[data-viewing] .portfolio-image { visibility: hidden; }
-
 .portfolio-card[data-work] .portfolio-image { aspect-ratio: 2.05; }
 .portfolio-card[data-work] .portfolio-image img { transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
 .portfolio-card[data-work]:hover .portfolio-image img { transform: scale(1.035); }
@@ -177,8 +175,14 @@ html:has(.work-viewer[open]) { overflow: hidden; }
   color: #fff;
 }
 
-.work-viewer::backdrop { background: #102830a6; transition: background 280ms; }
-.work-viewer[data-phase=closing]::backdrop { background: transparent; }
+.work-viewer::backdrop { background: transparent; }
+
+.work-viewer-scrim {
+  position: fixed;
+  inset: 0;
+  background: #102830a6;
+  pointer-events: none;
+}
 
 .work-viewer-header {
   position: fixed;
@@ -205,32 +209,7 @@ html:has(.work-viewer[open]) { overflow: hidden; }
 .work-back:hover { background: #1d4651; }
 .work-back:focus-visible { outline-color: #dcf1e9; }
 
-.work-viewer-content,
-.work-viewer-header { transition: opacity 150ms ease; }
-
-.work-viewer[data-phase=closing] .work-viewer-header,
-.work-viewer[data-phase=closing] .work-viewer-content { opacity: 0; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .work-viewer[data-phase=opening] .work-screen-hero {
-    animation: work-hero-arrive var(--work-opening-duration) cubic-bezier(.42, 0, .22, 1) both;
-  }
-
-  .work-viewer[data-phase=opening] .work-details-body,
-  .work-viewer[data-phase=opening] .work-viewer-header {
-    animation: work-details-arrive var(--work-opening-duration) cubic-bezier(.38, .06, .25, 1) both;
-  }
-}
-
-@keyframes work-hero-arrive {
-  0%, 26% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes work-details-arrive {
-  from { opacity: .12; }
-  to { opacity: 1; }
-}
+.work-viewer-content { position: relative; }
 
 .work-screen-hero {
   position: relative;
@@ -312,7 +291,6 @@ html:has(.work-viewer[open]) { overflow: hidden; }
   left: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #102830;
 }
 
 .work-viewer-flight img { width: 100%; height: 100%; object-fit: cover; }
@@ -324,8 +302,4 @@ html:has(.work-viewer[open]) { overflow: hidden; }
   .work-credit h2 { margin-bottom: 6px; }
   .work-external .button { justify-content: center; width: 100%; }
   .work-viewer-header { left: max(16px, env(safe-area-inset-left)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .work-viewer-content, .work-viewer-header, .work-viewer::backdrop { transition: none; }
 }

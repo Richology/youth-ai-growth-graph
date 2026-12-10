@@ -45,20 +45,20 @@
   }
 
   ::view-transition-old(site-content) {
-    animation: 170ms ease-in both content-submerge;
+    animation: 440ms cubic-bezier(.36, 0, .2, 1) both content-submerge;
   }
 
   ::view-transition-new(site-content) {
-    animation: 310ms 130ms cubic-bezier(.18, .73, .29, 1) both content-resurface;
+    animation: 440ms cubic-bezier(.36, 0, .2, 1) both content-resurface;
   }
 }
 
 @keyframes content-submerge {
   from { opacity: 1; transform: translateY(0); filter: blur(0); }
-  to { opacity: 0; transform: translateY(17px); filter: blur(5px); }
+  to { opacity: 0; transform: translateY(13px); filter: blur(2px); }
 }
 
 @keyframes content-resurface {
-  from { opacity: 0; transform: translateY(19px); filter: blur(6px); }
+  from { opacity: 0; transform: translateY(13px); filter: blur(2px); }
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
