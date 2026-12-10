@@ -1,8 +1,42 @@
 ---
-interface Props { work: { slug:string; number:string; title:string; category:string; description:string; cover:string; coverNote:string; }; }
-const { work } = Astro.props;
+import RevealCard from './RevealCard.astro';
+import WorkMedia from './WorkMedia.astro';
+import type works from '../data/works.json';
+
+interface Props { work: (typeof works)[number]; featured?: boolean; id?: string }
+const { work, featured = false, id } = Astro.props;
 ---
-<article class="portfolio-card" data-category={work.category}>
-  <a class="portfolio-image" href={`/works/${work.slug}`}><img src={work.cover} alt={`${work.title}封面`} width="1440" height="810" loading="lazy" /><span class="portfolio-category">{work.category}</span></a>
-  <div class="portfolio-card-body"><span class="section-label">作品 {work.number}</span><h2><a href={`/works/${work.slug}`}>{work.title} <span aria-hidden="true">↗</span></a></h2><p>{work.description}</p><div class="portfolio-card-bottom"><span>{work.coverNote}</span><a href={`/works/${work.slug}`} aria-label={`查看${work.title}`}>查看作品 <span aria-hidden="true">→</span></a></div></div>
-</article>
+<RevealCard class={`portfolio-card ${featured ? 'feature-reveal' : ''}`} id={id} category={work.category} closeLabel={`收起${work.title}`}>
+  <Fragment slot="summary">
+    <span class="portfolio-art">
+      <span class="portfolio-art-inner">
+        <span class="portfolio-image">
+          <img
+            src={work.cover}
+            alt={`${work.title} · ${work.coverNote}`}
+            width="1440"
+            height="810"
+            loading={featured ? 'eager' : 'lazy'}
+            fetchpriority={featured ? 'high' : 'auto'}
+          />
+          <span class="portfolio-category">{work.category}</span>
+        </span>
+      </span>
+    </span>
+    <span class="portfolio-card-heading">
+      <span class="work-title-group">
+        <span class="portfolio-title">{work.title}</span>
+        <span class="portfolio-note">{work.coverNote}</span>
+      </span>
+      <span class="reveal-action">
+        <span class="reveal-label-open">展开<span class="sr-only">{work.title}</span></span>
+        <span class="reveal-label-close">收起<span class="sr-only">{work.title}</span></span>
+        <span class="reveal-icon" aria-hidden="true"></span>
+      </span>
+    </span>
+  </Fragment>
+  <div class="work-reveal">
+    <p>{work.description}</p>
+    <WorkMedia work={work} />
+  </div>
+</RevealCard>

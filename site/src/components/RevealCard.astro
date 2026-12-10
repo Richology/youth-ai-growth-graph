@@ -1,0 +1,88 @@
+---
+import '../styles/reveal.css';
+
+interface Props {
+  class?: string;
+  id?: string;
+  category?: string;
+  closeLabel: string;
+}
+const { class: className, id, category, closeLabel } = Astro.props;
+---
+<details class:list={['reveal-card', className]} id={id} data-category={category}>
+  <summary class="reveal-summary"><slot name="summary" /></summary>
+  <div class="reveal-panel">
+    <div class="reveal-content">
+      <slot />
+      <button class="reveal-close" type="button" data-close-card hidden>
+        {closeLabel} <span aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </div>
+</details>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDetailsElement>('.reveal-card').forEach(card => {
+    const summary = card.querySelector<HTMLElement>(':scope > summary')!;
+    const panel = card.querySelector<HTMLElement>(':scope > .reveal-panel')!;
+    const content = panel.querySelector<HTMLElement>(':scope > .reveal-content')!;
+    const close = content.querySelector<HTMLButtonElement>(':scope > [data-close-card]')!;
+    let expanded = card.open;
+    let motion: Animation | undefined;
+
+    function toggle(next: boolean) {
+      const height = card.open ? panel.getBoundingClientRect().height : 0;
+      motion?.cancel();
+      expanded = next;
+      card.dataset.expanded = String(next);
+      panel.inert = !next;
+
+      if (next) {
+        card.open = true;
+      } else {
+        panel.querySelectorAll<HTMLMediaElement>('video, audio').forEach(media => media.pause());
+      }
+
+      if (reduceMotion.matches || !panel.animate) {
+        card.open = next;
+        return;
+      }
+
+      motion = panel.animate(
+        [{ height: `${height}px` }, { height: `${next ? content.offsetHeight : 0}px` }],
+        { duration: next ? 390 : 300, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+      );
+      motion.onfinish = () => {
+        card.open = next;
+        motion = undefined;
+      };
+    }
+
+    function closeCard() {
+      summary.focus({ preventScroll: true });
+      const bounds = summary.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > innerHeight) {
+        summary.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      }
+      toggle(false);
+    }
+
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      toggle(!expanded);
+    });
+
+    close.hidden = false;
+    close.addEventListener('click', closeCard);
+
+    card.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !expanded) return;
+      // Let native video controls handle their own Escape key.
+      if (event.target instanceof HTMLVideoElement) return;
+      event.stopPropagation();
+      closeCard();
+    });
+  });
+</script>

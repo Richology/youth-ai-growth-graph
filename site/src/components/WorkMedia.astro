@@ -1,0 +1,22 @@
+---
+import type works from '../data/works.json';
+
+interface Props { work: (typeof works)[number] }
+const { work } = Astro.props;
+---
+{work.category === 'AI短剧' ? (
+  <div class="work-player">
+    <video controls playsinline preload="none" poster={work.cover} aria-label={`播放${work.title}短剧`}>
+      <source src={work.url} type="video/mp4" />
+      <a href={work.url}>打开视频</a>
+    </video>
+    <div class="work-media-caption"><span>约 1 分 30 秒</span><a class="text-link" href={work.url} download>下载短剧 ↓</a></div>
+  </div>
+) : (
+  <div class="work-media-caption">
+    <a class="button" href={work.url} target="_blank" rel="noopener noreferrer">
+      {work.action} <span aria-hidden="true">↗</span>
+    </a>
+    <span>{work.category === '播客' ? '在小宇宙打开' : '在新标签页打开'}</span>
+  </div>
+)}

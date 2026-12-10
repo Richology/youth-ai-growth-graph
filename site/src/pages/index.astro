@@ -1,14 +1,55 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import RevealCard from '../components/RevealCard.astro';
+import WorkCard from '../components/WorkCard.astro';
+import WorkGallery from '../components/WorkGallery.astro';
+import ProgramCards from '../components/ProgramCards.astro';
+import StoryCard from '../components/StoryCard.astro';
 import works from '../data/works.json';
-const featured = works[0];
+import { growthStories } from '../data/growth-stories';
 ---
 <SiteLayout title="把想做的作品，真的做出来">
   <section class="home-hero" aria-labelledby="hero-title">
-    <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true"></span>用 AI 做真实项目的青少年创造者计划</p><h1 id="hero-title">把你想做的作品，<br />真的<span class="underline">做出来。</span></h1><p class="hero-description">带着想法或半成品来。自己动手做一版，<br class="desktop-break" />找真实用户试用，再根据反馈改一版。</p><div class="hero-actions"><a class="button" href="/programs">探索参与计划 <span aria-hidden="true">↗</span></a><a class="text-link" href="/works">先看学员作品 <span aria-hidden="true">→</span></a></div><p class="hero-note">游戏、工具、影像、播客。做什么，从自己的兴趣出发。</p></div>
-    <article class="featured-work"><div class="feature-label"><span>学员作品 / SELECTED WORK</span><span>{featured.number} / 07</span></div><a class="work-image" href={`/works/${featured.slug}`} aria-label={`查看${featured.title}`}><img src={featured.cover} alt={`${featured.title} AI 宣传封面，非实机截图`} width="1440" height="810" fetchpriority="high" /><span class="open-work" aria-hidden="true">查看作品 ↗</span></a><div class="work-details"><div class="work-title"><h2>{featured.title}</h2><span>{featured.category}</span></div><p>穿越地牢，驾驶飞船奔赴未知星球。</p><div class="work-links"><a href={`/works/${featured.slug}`}>看作品 <span aria-hidden="true">↗</span></a><a href="/works">浏览全部 7 项作品 <span aria-hidden="true">→</span></a></div><p class="cover-credit">AI 生成宣传插画 · 非实机截图</p></div></article>
+    <div class="hero-copy">
+      <p class="eyebrow"><span aria-hidden="true"></span>用 AI 做真实项目的青少年创造者计划</p>
+      <h1 id="hero-title">把你想做的作品，<br />真的<span class="underline">做出来。</span></h1>
+      <p class="hero-description">带着想法或半成品来。自己动手做一版，<br class="desktop-break" />找真实用户试用，再根据反馈改一版。</p>
+      <div class="hero-actions">
+        <a class="button" href="#participation">探索参与计划 <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href="#home-works">先看学员作品 <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-note">游戏、工具、影像、播客。做什么，从自己的兴趣出发。</p>
+    </div>
+    <WorkCard work={works[0]} featured />
   </section>
-  <section class="programs" aria-labelledby="program-title"><div class="section-heading"><div><p class="section-label">FIND YOUR WAY IN</p><h2 id="program-title">两种参与方式</h2></div><a class="text-link" href="/programs">比较两种参与方式 <span aria-hidden="true">↗</span></a></div><div class="program-grid"><article class="program-card group-card"><div class="card-top"><span class="program-number">01 / 一起开始</span><span class="tag">六周小组</span></div><h3>Awakening<span>一起把第一版做出来。</span></h3><p>同伴共创 · 每周线上周会</p><div class="card-bottom"><a class="card-link" href="/programs/awakening">看本期介绍与申请 <span aria-hidden="true">↗</span></a><span class="cohort">第 000 期 <b>¥199</b></span></div></article><article class="program-card mentor-card"><div class="card-top"><span class="program-number">02 / 持续深入</span><span class="tag">1 对 1</span></div><h3>导师计划<span>沿着自己的目标往前走。</span></h3><p>围绕个人目标持续推进 · 私下深度反馈</p><div class="card-bottom"><a class="card-link" href="/programs/mentor">看导师计划与申请诊断 <span aria-hidden="true">↗</span></a><span class="mentor-mark" aria-hidden="true">1:1</span></div></article></div></section>
-  <nav class="explore-grid" aria-label="继续探索"><a href="/works"><div><h2>学员作品</h2><span aria-hidden="true">↗</span></div><p>体验 7 个游戏、工具、影像与声音作品</p><span class="explore-index">01 / WORKS</span></a><a href="/stories"><div><h2>成长案例</h2><span aria-hidden="true">↗</span></div><p>沿着每位学员的路线，看见做过的事和学会的事</p><span class="explore-index">02 / STORIES</span></a><a href="/approach"><div><h2>我们怎么做</h2><span aria-hidden="true">↗</span></div><p>了解协作方式、导师支持和日常</p><span class="explore-index">03 / APPROACH</span></a></nav>
-  <aside class="graph-strip"><p><span aria-hidden="true">✳</span> 好奇这些项目背后，长出了什么能力？</p><a href="/graph?view=terrain">探索成长图谱 <span aria-hidden="true">↗</span></a></aside>
+
+  <section class="programs" id="participation" aria-labelledby="program-title">
+    <div class="section-heading"><h2 id="program-title">两种参与方式</h2></div>
+    <ProgramCards />
+  </section>
+
+  <section class="home-catalog" id="home-works" aria-label="学员作品">
+    <RevealCard class="catalog-reveal" closeLabel="收起作品集">
+      <Fragment slot="summary">
+        <span class="catalog-heading">
+          <span><span class="catalog-title">学员作品</span><span class="catalog-subtitle">7 项游戏、工具、影像与声音作品</span></span>
+          <span class="reveal-action">
+            <span class="reveal-label-open">展开作品集</span><span class="reveal-label-close">收起作品集</span>
+            <span class="reveal-icon" aria-hidden="true"></span>
+          </span>
+        </span>
+      </Fragment>
+      <div class="catalog-gallery"><WorkGallery /></div>
+    </RevealCard>
+  </section>
+
+  <section class="home-catalog" aria-labelledby="home-stories-title">
+    <div class="section-heading"><h2 id="home-stories-title">成长案例</h2></div>
+    <StoryCard story={growthStories[0]} compact />
+  </section>
+
+  <aside class="graph-strip">
+    <p><span aria-hidden="true">✳</span> 好奇这些项目背后，长出了什么能力？</p>
+    <a href="/graph?view=terrain">探索成长图谱 <span aria-hidden="true">↗</span></a>
+  </aside>
 </SiteLayout>

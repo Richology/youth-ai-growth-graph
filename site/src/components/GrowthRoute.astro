@@ -1,0 +1,116 @@
+---
+import type { GrowthStory } from '../data/growth-stories';
+import '../styles/stories.css';
+
+interface Props { story: GrowthStory; inline?: boolean }
+const { story, inline = false } = Astro.props;
+const prefix = inline ? `${story.slug}-` : '';
+const mapId = `${prefix}route-map`;
+const mapTitleId = `${prefix}map-title`;
+const recordsTitleId = `${prefix}records-title`;
+const recordId = (id: string) => `${prefix}${id}`;
+const stationNumber = (index: number) => String(index + 1).padStart(2, '0');
+---
+<div class:list={['growth-route', { 'growth-route-inline': inline }]} data-inline-route={inline || undefined}>
+  <nav class="journey-map" id={mapId} aria-labelledby={mapTitleId}>
+    <div class="map-contours" aria-hidden="true"></div>
+    <header class="map-header">
+      <h2 id={mapTitleId}>{story.mapTitle}</h2>
+      <p>选择一个站点，查看成长记录。</p>
+    </header>
+    <ol class="map-stations">
+      {story.milestones.map((milestone, index) => (
+        <li class="map-station">
+          {index < story.milestones.length - 1 && (
+            <svg class="map-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 0 66 C 46 66 47 34 100 34" vector-effect="non-scaling-stroke" />
+            </svg>
+          )}
+          <a class="station-link" href={`#${recordId(milestone.id)}`} data-station>
+            <span class="station-pin" aria-hidden="true">{stationNumber(index)}</span>
+            <span class="station-name">{milestone.label}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="map-footer">{story.milestones.length} 个里程碑 · 按项目环节排列</p>
+  </nav>
+
+  <section class="journey-records" aria-labelledby={recordsTitleId}>
+    <h2 id={recordsTitleId}>里程碑记录</h2>
+    <ol class="journey-timeline">
+      {story.milestones.map((milestone, index) => (
+        <li>
+          <article class="journey-record" id={recordId(milestone.id)} tabindex="-1" aria-labelledby={`${recordId(milestone.id)}-title`}>
+            <span class="record-number" aria-hidden="true">{stationNumber(index)}</span>
+            <div class="record-copy">
+              <p class="record-meta">{milestone.project}{milestone.date && <span> · {milestone.date}</span>}</p>
+              <h3 id={`${recordId(milestone.id)}-title`}>{milestone.title}</h3>
+              <p>{milestone.description}</p>
+              <p class="record-growth"><strong>成长记录</strong>{milestone.growth}</p>
+              {milestone.link && (
+                <a class="text-link" href={milestone.link.url} target="_blank" rel="noopener noreferrer">
+                  {milestone.link.label} <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+            <figure class="record-evidence">
+              {'image' in milestone.evidence ? (
+                <img
+                  src={milestone.evidence.image}
+                  width={milestone.evidence.width}
+                  height={milestone.evidence.height}
+                  loading="lazy"
+                  alt={milestone.evidence.caption}
+                />
+              ) : (
+                <div class="record-log">
+                  <p>Codex <span>／</span> {milestone.project}</p>
+                  <blockquote lang="en">{milestone.evidence.quote}</blockquote>
+                  <div><span>已上线 · {milestone.evidence.version}</span><code>{milestone.evidence.commit}</code></div>
+                </div>
+              )}
+              <figcaption>{milestone.evidence.caption}</figcaption>
+            </figure>
+          </article>
+        </li>
+      ))}
+    </ol>
+    {!inline && <div class="journey-actions">
+      <a class="text-link" href="/stories">← 返回成长案例</a>
+      <a class="text-link" href={`#${mapId}`}>回到{story.mapTitle} ↑</a>
+    </div>}
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-inline-route]').forEach(route => {
+    const links = route.querySelectorAll<HTMLAnchorElement>('[data-station]');
+    const records = route.querySelectorAll<HTMLElement>('.journey-timeline > li');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function show(index: number, selectedByUser = false) {
+      links.forEach((link, position) => {
+        if (position === index) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      records.forEach((record, position) => { record.hidden = position !== index; });
+      if (!selectedByUser) return;
+      const article = records[index].querySelector('article')!;
+      article.focus({ preventScroll: true });
+      if (!prefersReduced.matches) {
+        article.animate([{ opacity: .4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+      }
+      if (article.getBoundingClientRect().top > innerHeight - 100) {
+        article.scrollIntoView({ block: 'start', behavior: prefersReduced.matches ? 'instant' : 'smooth' });
+      }
+    }
+
+    show(0);
+    links.forEach((link, index) => link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      show(index, true);
+    }));
+  });
+</script>

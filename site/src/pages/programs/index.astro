@@ -1,8 +1,11 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProgramCards from '../../components/ProgramCards.astro';
 ---
 <SiteLayout title="参与计划">
-  <header class="page-heading"><p class="section-label">FIND YOUR WAY IN / 参与计划</p><h1>选一种适合你的开始。</h1><p>和同伴一起做第一版，或围绕自己的项目持续深入。<br />两种节奏，同样从真实的想法出发。</p></header>
-  <div class="plan-compare"><article class="plan-panel group-card"><span class="tag">六周小组</span><h2>Awakening</h2><p class="plan-subtitle">一起把第一版做出来。</p><ul><li>同伴共创，分享各自正在做的事</li><li>每周线上周会，交流进展与卡点</li><li>六周的节奏，给一个想法留出空间</li></ul><p class="plan-price"><b>¥199</b><span>第 000 期 · 六周</span></p><a class="button" href="/programs/awakening">了解六周小组 ↗</a></article><article class="plan-panel"><span class="tag">1 对 1</span><h2>导师计划</h2><p class="plan-subtitle">沿着自己的目标往前走。</p><ul><li>围绕个人目标持续推进项目</li><li>每周一对一，学生先汇报、导师给反馈</li><li>从工具、协作到作品上线，一起把方向</li></ul><p class="plan-price"><b>持续推进</b><span>按个人项目与目标沟通</span></p><a class="button" href="/programs/mentor">了解导师计划 ↗</a></article></div>
-  <section class="content-section"><div class="section-heading"><h2>怎么选？</h2><a class="text-link" href="/contact">先聊聊 →</a></div><div class="two-columns"><article class="text-panel"><h3>想和同伴一起开始</h3><p>如果你想在一个固定周期里和同伴交流，给自己的想法做一版，可以先了解六周小组。</p></article><article class="text-panel"><h3>有自己的目标，想持续往前走</h3><p>如果你有正在做的项目，或者希望围绕个人兴趣长期投入，可以了解一对一导师计划。</p></article></div></section>
+  <header class="page-heading">
+    <h1>选一种适合你的开始。</h1>
+    <p>和同伴一起做第一版，或围绕自己的项目持续深入。</p>
+  </header>
+  <ProgramCards />
 </SiteLayout>

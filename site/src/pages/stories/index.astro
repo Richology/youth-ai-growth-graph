@@ -1,27 +1,14 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import StoryCard from '../../components/StoryCard.astro';
 import { growthStories } from '../../data/growth-stories';
-import '../../styles/stories.css';
 ---
 <SiteLayout title="成长案例" description="沿着每位学员的成长路线，查看做过的项目和他们留下的里程碑。">
   <header class="page-heading">
     <h1>成长案例</h1>
     <p>每位学员都有自己的路线。沿着里程碑，看看他们做了什么，又学会了什么。</p>
   </header>
-
   <section class="growth-directory" aria-label="学员成长路线">
-    {growthStories.map(story => (
-      <a class="growth-cover" href={`/stories/${story.slug}`}>
-        <div class="growth-cover-image">
-          <img src={story.cover} alt={story.coverAlt} width="1500" height="942" fetchpriority="high" />
-          <span>{story.mapTitle} · {story.milestones.length} 个里程碑</span>
-        </div>
-        <div class="growth-cover-copy">
-          <h2>{story.name}</h2>
-          <p>{story.intro}</p>
-          <span class="growth-cover-action">查看 {story.name} 的成长路线 <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-    ))}
+    {growthStories.map(story => <StoryCard story={story} />)}
   </section>
 </SiteLayout>

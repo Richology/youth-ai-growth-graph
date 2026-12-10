@@ -1,0 +1,38 @@
+---
+import WorkCard from './WorkCard.astro';
+import works from '../data/works.json';
+const categories = ['全部', '游戏', '工具', 'AI短剧', '播客'];
+---
+<work-gallery>
+  <div class="portfolio-toolbar">
+    <div class="work-filters" role="group" aria-label="按作品类型筛选">
+      {categories.map((category, index) => (
+        <button type="button" data-filter={category} aria-pressed={index === 0}>
+          {category}<span>{category === '全部' ? works.length : works.filter(work => work.category === category).length}</span>
+        </button>
+      ))}
+    </div>
+    <p class="work-count" role="status">共 {works.length} 项作品</p>
+  </div>
+  <section class="portfolio-grid" aria-label="作品列表">
+    {works.map(work => <WorkCard work={work} />)}
+  </section>
+</work-gallery>
+
+<script>
+  document.querySelectorAll('work-gallery').forEach(gallery => {
+    const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = gallery.querySelectorAll<HTMLElement>('.portfolio-card');
+    const count = gallery.querySelector<HTMLElement>('.work-count')!;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      let visible = 0;
+      cards.forEach(card => {
+        card.hidden = button.dataset.filter !== '全部' && card.dataset.category !== button.dataset.filter;
+        if (card.hidden) card.querySelector('video')?.pause();
+        else visible++;
+      });
+      count.textContent = `共 ${visible} 项作品`;
+    }));
+  });
+</script>
