@@ -38,7 +38,7 @@ export const growthStories: GrowthStory[] = [
     slug: 'lucas',
     name: 'Lucas',
     intro: '从一款 30 关的滑雪游戏，到一版更好跟的路线教程。',
-    overview: 'Lucas 喜欢滑雪。12 岁时，他做出了 3D 滑雪游戏 RidgeLine。他也在另一个滑雪项目 SlopeHop 里修改了路线规划教程。沿着雪道，看看这些项目留下的成长记录。',
+    overview: 'Lucas 喜欢滑雪。12 岁时，他做出了 3D 滑雪游戏 RidgeLine。他也在另一个滑雪项目 SlopeHop 里修改了路线规划教程。',
     mapTitle: '雪道地图',
     cover: `${assets}/ridgeline.jpg`,
     coverAlt: 'RidgeLine 游戏实机画面，橙衣滑雪者面对雪山和雪屋',

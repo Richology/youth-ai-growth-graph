@@ -312,6 +312,10 @@
   margin-top: 14px;
 }
 
+.record-evidence {
+  margin: 0;
+}
+
 .record-evidence img {
   display: block;
   width: 100%;
