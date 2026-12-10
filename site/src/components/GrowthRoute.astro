@@ -84,33 +84,37 @@ const stationNumber = (index: number) => String(index + 1).padStart(2, '0');
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-inline-route]').forEach(route => {
-    const links = route.querySelectorAll<HTMLAnchorElement>('[data-station]');
-    const records = route.querySelectorAll<HTMLElement>('.journey-timeline > li');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-inline-route]').forEach(route => {
+      if (route.dataset.enhanced) return;
+      route.dataset.enhanced = 'true';
+      const links = route.querySelectorAll<HTMLAnchorElement>('[data-station]');
+      const records = route.querySelectorAll<HTMLElement>('.journey-timeline > li');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    function show(index: number, selectedByUser = false) {
-      links.forEach((link, position) => {
-        if (position === index) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-      records.forEach((record, position) => { record.hidden = position !== index; });
-      if (!selectedByUser) return;
-      const article = records[index].querySelector('article')!;
-      article.focus({ preventScroll: true });
-      if (!prefersReduced.matches) {
-        article.animate([{ opacity: .4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+      function show(index: number, selectedByUser = false) {
+        links.forEach((link, position) => {
+          if (position === index) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+        records.forEach((record, position) => { record.hidden = position !== index; });
+        if (!selectedByUser) return;
+        const article = records[index].querySelector('article')!;
+        article.focus({ preventScroll: true });
+        if (!prefersReduced.matches) {
+          article.animate([{ opacity: .4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'ease-out' });
+        }
+        if (article.getBoundingClientRect().top > innerHeight - 100) {
+          article.scrollIntoView({ block: 'start', behavior: prefersReduced.matches ? 'instant' : 'smooth' });
+        }
       }
-      if (article.getBoundingClientRect().top > innerHeight - 100) {
-        article.scrollIntoView({ block: 'start', behavior: prefersReduced.matches ? 'instant' : 'smooth' });
-      }
-    }
 
-    show(0);
-    links.forEach((link, index) => link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      show(index, true);
-    }));
+      show(0);
+      links.forEach((link, index) => link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(index, true);
+      }));
+    });
   });
 </script>

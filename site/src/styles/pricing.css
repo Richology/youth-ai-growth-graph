@@ -1,0 +1,196 @@
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  margin-bottom: 30px;
+}
+
+.pricing-card {
+  --pricing-pad: clamp(16px, 2.2vw, 30px);
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--paper);
+  scroll-margin-top: 20px;
+}
+
+.pricing-mentor {
+  border-color: #a6c3ba;
+  background: #eaf2ee;
+}
+
+.pricing-top, .pricing-benefits {
+  padding: var(--pricing-pad);
+}
+
+.pricing-card h3 {
+  font-size: clamp(19px, 2.1vw, 27px);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+
+.pricing-audience {
+  min-height: 2.9em;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pricing-billing {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 15px 0 4px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.pricing-switch {
+  display: inline-flex;
+  gap: 3px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid #a6c3ba;
+  border-radius: 99px;
+  background: #f7faf8;
+}
+
+.pricing-switch label { position: relative; cursor: pointer; }
+.pricing-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.pricing-switch span {
+  display: block;
+  border-radius: 99px;
+  padding: 5px 12px;
+}
+
+.pricing-switch input:checked + span { background: var(--teal); color: #fff; }
+.pricing-switch input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+.pricing-amount p {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: 58px;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.8vw, 23px);
+  font-variant-numeric: tabular-nums;
+}
+
+.pricing-amount strong {
+  font-size: clamp(31px, 4vw, 56px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.06em;
+}
+
+.pricing-unit {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pricing-card [data-billing=annual],
+.pricing-mentor:has([value=annual]:checked) [data-billing=monthly] { display: none; }
+.pricing-mentor:has([value=annual]:checked) .pricing-amount [data-billing=annual] { display: flex; }
+.pricing-mentor:has([value=annual]:checked) .pricing-benefits [data-billing=annual] { display: block; }
+
+.pricing-apply { margin-top: 10px; }
+.pricing-apply .reveal-summary { border-radius: 8px; }
+
+.pricing-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 7px 12px;
+  border: 1px solid #b7cbc4;
+  border-radius: 8px;
+  background: #f7faf8;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.pricing-cta:hover { border-color: var(--teal); }
+.pricing-cta .reveal-icon { width: 25px; height: 25px; }
+.pricing-mentor .pricing-cta { border-color: var(--teal); background: var(--teal); color: white; }
+.pricing-mentor .pricing-cta .reveal-icon { border-color: #c3ded6; }
+
+.pricing-apply .plan-contact {
+  margin-top: 12px;
+  grid-template-columns: 1fr;
+  padding: 12px;
+}
+
+.pricing-apply .plan-contact img { width: 125px; }
+.pricing-apply .reveal-close { margin-top: 9px; }
+
+.pricing-benefits { border-top: 1px solid var(--line); }
+
+.pricing-benefits h4 {
+  margin: 0 0 9px;
+  color: var(--teal);
+  font-size: 13px;
+}
+
+.pricing-benefits ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.pricing-benefits li {
+  position: relative;
+  padding-left: 19px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pricing-benefits li::before {
+  position: absolute;
+  top: .35em;
+  left: 1px;
+  width: 5px;
+  height: 9px;
+  border-right: 1.5px solid var(--teal);
+  border-bottom: 1.5px solid var(--teal);
+  transform: rotate(40deg);
+  content: "";
+}
+
+.pricing-annual {
+  margin-top: 15px;
+  padding-top: 13px;
+  border-top: 1px solid #b9d0c7;
+}
+
+@media (max-width: 800px) {
+  .pricing-grid { grid-template-columns: minmax(0, 1fr); }
+  .pricing-audience { min-height: 0; }
+  .pricing-amount p { min-height: 0; }
+  .pricing-apply .plan-contact { grid-template-columns: minmax(0, 1fr) auto; }
+  .pricing-apply .plan-contact img { width: 96px; }
+}
+
+.plan-contact h4 { margin: 0; font-size: 15px; }
+.plan-contact p { margin: 5px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.plan-contact {
+  display: grid;
+  align-items: center;
+  gap: 15px;
+  border-radius: 9px;
+  padding: 14px;
+  background: #f3f7f3;
+}
+
+.plan-contact img {
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.plan-contact .text-link {
+  margin-top: 8px;
+  font-size: 12px;
+}

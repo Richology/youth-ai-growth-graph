@@ -20,19 +20,22 @@ const categories = ['全部', '游戏', '工具', 'AI短剧', '播客'];
 </work-gallery>
 
 <script>
-  document.querySelectorAll('work-gallery').forEach(gallery => {
-    const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const cards = gallery.querySelectorAll<HTMLElement>('.portfolio-card');
-    const count = gallery.querySelector<HTMLElement>('.work-count')!;
-    buttons.forEach(button => button.addEventListener('click', () => {
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      let visible = 0;
-      cards.forEach(card => {
-        card.hidden = button.dataset.filter !== '全部' && card.dataset.category !== button.dataset.filter;
-        if (card.hidden) card.querySelector('video')?.pause();
-        else visible++;
-      });
-      count.textContent = `共 ${visible} 项作品`;
-    }));
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('work-gallery').forEach(gallery => {
+      if (gallery.dataset.enhanced) return;
+      gallery.dataset.enhanced = 'true';
+      const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-filter]');
+      const cards = gallery.querySelectorAll<HTMLElement>('.portfolio-card');
+      const count = gallery.querySelector<HTMLElement>('.work-count')!;
+      buttons.forEach(button => button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        let visible = 0;
+        cards.forEach(card => {
+          card.hidden = button.dataset.filter !== '全部' && card.dataset.category !== button.dataset.filter;
+          if (!card.hidden) visible++;
+        });
+        count.textContent = `共 ${visible} 项作品`;
+      }));
+    });
   });
 </script>

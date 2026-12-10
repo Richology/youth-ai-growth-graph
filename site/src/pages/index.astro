@@ -1,4 +1,5 @@
 ---
+import WorkViewer from '../components/WorkViewer.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import RevealCard from '../components/RevealCard.astro';
 import WorkCard from '../components/WorkCard.astro';
@@ -24,7 +25,7 @@ import { growthStories } from '../data/growth-stories';
   </section>
 
   <section class="programs" id="participation" aria-labelledby="program-title">
-    <div class="section-heading"><h2 id="program-title">两种参与方式</h2></div>
+    <div class="section-heading"><h2 id="program-title">选一条适合你的成长路线</h2></div>
     <ProgramCards />
   </section>
 
@@ -52,4 +53,5 @@ import { growthStories } from '../data/growth-stories';
     <p><span aria-hidden="true">✳</span> 好奇这些项目背后，长出了什么能力？</p>
     <a href="/graph?view=terrain">探索成长图谱 <span aria-hidden="true">↗</span></a>
   </aside>
+  <WorkViewer slot="overlay" />
 </SiteLayout>

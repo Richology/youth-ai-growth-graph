@@ -1,67 +1,90 @@
 ---
 import RevealCard from './RevealCard.astro';
+import '../styles/pricing.css';
 
 const plans = [
   {
+    id: 'diagnosis',
+    name: '成长诊断',
+    audience: '想知道该从哪里开始的家庭。',
+    price: '49',
+    period: '单次',
+    context: '30 分钟线上沟通',
+    action: '预约成长诊断',
+    contact: '扫码联系安瑟，备注「成长诊断」。可以先说说孩子的兴趣或遇到的卡点。',
+    includes: ['两份问卷，了解兴趣与现状', '和导师做 30 分钟线上沟通'],
+  },
+  {
     id: 'awakening',
-    type: '六周小组',
-    name: 'Awakening',
-    headline: '一起把第一版做出来。',
-    summary: '同伴共创 · 每周线上周会',
-    price: '第 000 期 · ¥199',
-    steps: [
-      ['从一个想法开始', '带着自己的兴趣或半成品来，选一个能开始动手的项目。'],
-      ['每周和同伴见面', '线上分享这一版做了什么、卡在哪里，听听同伴的想法。'],
-      ['六周里做出一版', '把反馈用到下一版，让想法成为别人可以打开或体验的作品。'],
-    ],
-    contact: '扫码咨询本期时间和申请方式，备注「Awakening 六周小组」。',
+    name: 'Awakening 六周小组',
+    audience: '有一个想法，想和同伴一起做出第一版。',
+    price: '199',
+    period: '六周',
+    context: '第 000 期',
+    action: '咨询本期小组',
+    contact: '扫码联系安瑟，备注「Awakening 六周小组」，了解本期时间与申请方式。',
+    includes: ['围绕自己的兴趣做一个项目', '每周一次线上周会', '同伴交流进展，互相给反馈', '把反馈用到下一版作品里'],
   },
   {
     id: 'one-to-one',
-    type: '1 对 1',
-    name: '导师计划',
-    headline: '沿着自己的目标往前走。',
-    summary: '围绕个人项目 · 一对一反馈',
-    steps: [
-      ['定下自己的项目', '和导师一起把兴趣变成一个可动手的目标，拆出能推进的第一步。'],
-      ['每周一对一', '先说进展、展示当前版本，再和导师一起讨论卡点与下一步。'],
-      ['发布并继续改版', '用真实项目需要的工具，把作品交给别人使用，再根据反馈往前改。'],
-    ],
-    contact: '扫码咨询成长诊断，备注「导师计划」。',
+    name: '一对一导师计划',
+    audience: '想围绕自己的项目，持续做下去。',
+    price: '4,980',
+    period: '月',
+    annual: {
+      price: '59,760',
+      includes: ['固定时段，全年锁定', '每月一本实体书', '年度作品集与项目路演'],
+    },
+    action: '咨询导师计划',
+    contact: '扫码联系安瑟，备注「导师计划」，沟通目标和参与时间。',
+    includes: ['每周一次 1 对 1，每次 90 分钟', '随时留言提问，24 小时内回复', '个人成长档案与路线图', '每月一份成长报告'],
   },
 ];
 ---
-<div class="program-grid inline-programs">
+<div class="pricing-grid">
   {plans.map(plan => (
-    <RevealCard class={`program-card ${plan.id === 'awakening' ? 'group-card' : 'mentor-card'}`} id={plan.id} closeLabel={`收起 ${plan.name}`}>
-      <Fragment slot="summary">
-        <span class="card-top">
-          <span class="tag">{plan.type}</span>
-          {plan.price && <span class="cohort">{plan.price}</span>}
-        </span>
+    <article class:list={['pricing-card', { 'pricing-mentor': plan.annual }]} id={plan.id}>
+      <div class="pricing-top">
         <h3>{plan.name}</h3>
-        <span class="program-headline">{plan.headline}</span>
-        <span class="card-bottom">
-          <span class="program-summary">{plan.summary}</span>
-          <span class="reveal-action">
-            <span class="reveal-label-open">看计划</span><span class="reveal-label-close">收起</span>
-            <span class="reveal-icon" aria-hidden="true"></span>
-          </span>
-        </span>
-      </Fragment>
-      <div class="plan-reveal">
-        <dl class="plan-steps">
-          {plan.steps.map(([title, description]) => <div><dt>{title}</dt><dd>{description}</dd></div>)}
-        </dl>
-        <div class="plan-contact">
-          <div>
-            <h4>联系导师安瑟</h4>
-            <p>{plan.contact}</p>
-            {plan.id === 'one-to-one' && <a class="text-link" href="/mentor">打开试卷版介绍 <span aria-hidden="true">↗</span></a>}
-          </div>
-          <img src="/home-v2/img/anse/wechat.jpg" alt="导师安瑟的微信二维码" width="1083" height="1464" loading="lazy" />
+        <p class="pricing-audience">{plan.audience}</p>
+        <div class="pricing-billing">
+          {plan.annual ? (
+            <fieldset class="pricing-switch" aria-label="导师计划付费周期">
+              <label><input type="radio" name="mentor-billing" value="monthly" checked /><span>月付</span></label>
+              <label><input type="radio" name="mentor-billing" value="annual" /><span>年付</span></label>
+            </fieldset>
+          ) : <span>{plan.context}</span>}
         </div>
+        <div class="pricing-amount" aria-live="polite">
+          <p data-billing="monthly"><span>¥</span><strong>{plan.price}</strong><span class="pricing-unit">/ {plan.period}</span></p>
+          {plan.annual && <p data-billing="annual"><span>¥</span><strong>{plan.annual.price}</strong><span class="pricing-unit">/ 年</span></p>}
+        </div>
+        <RevealCard class="pricing-apply" closeLabel="收起咨询方式">
+          <Fragment slot="summary">
+            <span class="pricing-cta">
+              <span class="reveal-label-open">{plan.action}</span><span class="reveal-label-close">收起咨询方式</span>
+              <span class="reveal-icon" aria-hidden="true"></span>
+            </span>
+          </Fragment>
+          <div class="plan-contact">
+            <div>
+              <h4>联系导师安瑟</h4><p>{plan.contact}</p>
+              {plan.annual && <a class="text-link" href="/mentor">打开试卷版介绍 <span aria-hidden="true">↗</span></a>}
+            </div>
+            <img src="/home-v2/img/anse/wechat.jpg" alt="导师安瑟的微信二维码" width="1083" height="1464" loading="lazy" />
+          </div>
+        </RevealCard>
       </div>
-    </RevealCard>
+      <div class="pricing-benefits">
+        <h4>包含什么</h4>
+        <ul>{plan.includes.map(included => <li>{included}</li>)}</ul>
+        {plan.annual && (
+          <div class="pricing-annual" data-billing="annual">
+            <h4>年付还包含</h4>
+            <ul>{plan.annual.includes.map(included => <li>{included}</li>)}</ul>
+          </div>
+        )}
+      </div>
+    </article>
   ))}
 </div>

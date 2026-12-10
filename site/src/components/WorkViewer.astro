@@ -1,0 +1,127 @@
+---
+import WorkMedia from './WorkMedia.astro';
+import works from '../data/works.json';
+import '../styles/work-viewer.css';
+---
+<dialog class="work-viewer" aria-labelledby="work-viewer-title">
+  <header class="work-viewer-header">
+    <button type="button" class="work-back" autofocus><span aria-hidden="true">←</span> 返回查看更多作品</button>
+  </header>
+  <div class="work-viewer-content"></div>
+  <div class="work-viewer-flight" aria-hidden="true" hidden><img alt="" /></div>
+</dialog>
+
+{works.map(work => (
+  <template data-work-screen={work.slug}>
+    <article class:list={['work-screen', { 'work-screen-film': work.category === 'AI短剧' }]}>
+      <img class="work-screen-cover" src={work.cover} alt="" width="1440" height="810" />
+      <div class="work-screen-body">
+        {work.category === 'AI短剧' && <WorkMedia work={work} />}
+        <div class="work-screen-copy">
+          <p class="work-screen-category">{work.category}</p>
+          <h2 id="work-viewer-title">{work.title}</h2>
+          <p class="work-screen-description">{work.description}</p>
+          {work.category !== 'AI短剧' && <WorkMedia work={work} />}
+          {work.category !== 'AI短剧' && <p class="work-screen-note">{work.coverNote}</p>}
+        </div>
+      </div>
+    </article>
+  </template>
+))}
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('.work-viewer');
+    if (!dialog || !dialog.showModal || dialog.dataset.ready) return;
+    const viewer = dialog;
+    viewer.dataset.ready = 'true';
+
+    const content = viewer.querySelector<HTMLElement>('.work-viewer-content')!;
+    const back = viewer.querySelector<HTMLButtonElement>('.work-back')!;
+    const flight = viewer.querySelector<HTMLElement>('.work-viewer-flight')!;
+    const flightImage = flight.querySelector('img')!;
+    let origin: HTMLAnchorElement | undefined;
+    let motion: Animation | undefined;
+
+    async function animateCover(from: DOMRect, to: DOMRect, returning: boolean) {
+      flight.getAnimations().forEach(animation => animation.cancel());
+      motion = undefined;
+      if (reducedMotion.matches || !flight.animate || !to.width || !to.height) {
+        flight.hidden = true;
+        return true;
+      }
+      const frame = (rect: DOMRect, radius: number) => ({
+        left: `${rect.left}px`, top: `${rect.top}px`,
+        width: `${rect.width}px`, height: `${rect.height}px`,
+        borderRadius: `${radius}px`,
+      });
+      flight.hidden = false;
+      const run = flight.animate([frame(from, returning ? 0 : 10), frame(to, returning ? 10 : 0)], {
+        duration: returning ? 360 : 430,
+        easing: 'cubic-bezier(.22, .78, .23, 1)',
+        fill: 'both',
+      });
+      motion = run;
+      await run.finished.catch(() => {});
+      if (motion !== run) return false;
+      if (!returning) {
+        viewer.dataset.phase = 'open';
+        const blend = flight.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' });
+        await blend.finished.catch(() => {});
+        blend.cancel();
+        if (motion !== run) return false;
+      }
+      flight.hidden = true;
+      motion = undefined;
+      run.cancel();
+      return true;
+    }
+
+    async function openWork(card: HTMLAnchorElement, template: HTMLTemplateElement) {
+      const image = card.querySelector('img')!;
+      const from = card.querySelector('.portfolio-image')!.getBoundingClientRect();
+      origin = card;
+      flightImage.src = image.currentSrc || image.src;
+      content.replaceChildren(template.content.cloneNode(true));
+      viewer.dataset.phase = 'opening';
+      viewer.showModal();
+      viewer.scrollTop = 0;
+      card.dataset.viewing = 'true';
+      if (await animateCover(from, viewer.getBoundingClientRect(), false)) {
+        viewer.dataset.phase = 'open';
+      }
+    }
+
+    async function returnToGallery() {
+      if (!origin || viewer.dataset.phase === 'closing') return;
+      const card = origin;
+      const from = flight.hidden ? viewer.getBoundingClientRect() : flight.getBoundingClientRect();
+      const to = card.querySelector('.portfolio-image')!.getBoundingClientRect();
+      viewer.dataset.phase = 'closing';
+      content.querySelector('video')?.pause();
+      await animateCover(from, to, true);
+      delete card.dataset.viewing;
+      viewer.close();
+      content.replaceChildren();
+      origin = undefined;
+      card.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-work]').forEach(card => {
+      card.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const template = document.querySelector<HTMLTemplateElement>(`template[data-work-screen="${card.dataset.work}"]`);
+        if (!template) return;
+        event.preventDefault();
+        if (!viewer.open) void openWork(card, template);
+      });
+    });
+    back.addEventListener('click', returnToGallery);
+    viewer.addEventListener('cancel', event => {
+      event.preventDefault();
+      void returnToGallery();
+    });
+  });
+</script>
