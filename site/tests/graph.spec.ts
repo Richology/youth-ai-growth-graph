@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test('terrain field guide leaves room for the accessible browser and footer', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/graph');
   await expect(page.locator('#graph-loading')).toBeHidden();
   const note=(await page.locator('#terrain-note').boundingBox())!;
   const browser=(await page.getByText('使用文本方式浏览能力', { exact: true }).boundingBox())!;
@@ -10,7 +10,7 @@ test('terrain field guide leaves room for the accessible browser and footer', as
 });
 
 test("switches views and preserves the selected competency", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/graph");
   await expect(page.locator("#graph-loading")).toBeHidden();
   await expect(page.locator('#app-shell')).toHaveAttribute('data-view', 'terrain');
   await page.getByRole('button', { name: '星图', exact: true }).click();
@@ -38,7 +38,7 @@ test("switches views and preserves the selected competency", async ({ page }) =>
 
 test("allows all domains to be disabled and restored", async ({ page }) => {
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto("/");
+  await page.goto("/graph");
   await expect(page.locator("#graph-loading")).toBeHidden();
   const filters = page.locator("[data-domain-filter]");
   await expect(filters).toHaveCount(4);
@@ -55,7 +55,7 @@ test("allows all domains to be disabled and restored", async ({ page }) => {
 
 test("adapts node details to a mobile bottom sheet", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/?view=terrain&node=AI-BND-001");
+  await page.goto("/graph?view=terrain&node=AI-BND-001");
   await expect(page.locator("#graph-loading")).toBeHidden();
   const box = await page.locator("#node-details").boundingBox();
   expect(box).not.toBeNull();
@@ -66,7 +66,7 @@ test("adapts node details to a mobile bottom sheet", async ({ page }) => {
 });
 
 test('detail tabs support arrow keys and retain panel state across views', async ({ page }) => {
-  await page.goto('/?node=AI-BND-001');
+  await page.goto('/graph?node=AI-BND-001');
   await expect(page.locator('#graph-loading')).toBeHidden();
   const tabs=page.getByRole('tab');
   await tabs.nth(0).focus();
@@ -82,7 +82,7 @@ test('detail tabs support arrow keys and retain panel state across views', async
 
 test('detail panel gives long content room and starts each tab at the top', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/?view=terrain&node=AI-JUD-001');
+  await page.goto('/graph?view=terrain&node=AI-JUD-001');
   const content = page.locator('.detail-scroll');
   await expect(content).toBeVisible();
   expect((await content.boundingBox())!.height).toBeGreaterThan(300);
@@ -97,7 +97,7 @@ test('detail panel gives long content room and starts each tab at the top', asyn
 
 test('mobile selected competency stays visible above the details sheet', async ({ page }) => {
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/?view=terrain&node=AI-BND-001');
+  await page.goto('/graph?view=terrain&node=AI-BND-001');
   await expect(page.locator('#graph-loading')).toBeHidden();
   const label=page.locator('[data-node-label="AI-BND-001"]');
   await expect(label).toBeVisible();
@@ -108,7 +108,7 @@ test('mobile selected competency stays visible above the details sheet', async (
 });
 
 test('each view restores its camera and touch pinch changes zoom', async ({ page }) => {
-  await page.goto('/?view=star');
+  await page.goto('/graph?view=star');
   await expect(page.locator('#graph-loading')).toBeHidden();
   const label=page.locator('[data-node-label="AI-BND-001"]');
   const canvas=page.locator('#graph-canvas');

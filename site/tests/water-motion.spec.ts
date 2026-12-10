@@ -3,7 +3,7 @@ import { test,expect } from '@playwright/test';
 test('water moves in terrain and stays still with reduced motion',async({page})=>{
   await page.setViewportSize({width:900,height:700});
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/?view=terrain');
+  await page.goto('/graph?view=terrain');
   await expect(page.locator('#graph-loading')).toBeHidden();
   const canvas=page.locator('#graph-canvas');
   // Texture decoding and GPU uploads can finish after the loading overlay.

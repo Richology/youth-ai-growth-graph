@@ -1,4 +1,384 @@
----
-import GrowthGraph from "./graph.astro";
----
-<GrowthGraph />
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>It's Not School · 青少年创造者计划</title>
+<meta name="description" content="It's Not School，青少年创造者计划，12–18 岁。一位职业导师，一对一，陪孩子把他自己想做的东西做出来。">
+<meta name="theme-color" content="#FBFAF5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="/home-v2/style.css">
+</head>
+<body>
+
+<canvas id="ink" aria-hidden="true"></canvas>
+
+<main>
+
+<!-- ============ 1 · 卷头 ============ -->
+<section class="paper hero" id="top">
+  <aside class="seal" aria-hidden="true"><span>学校<i></i>姓名<i></i>考号<i></i></span><b>密　封　线　内　不　要　答　题</b></aside>
+  <div class="hero-in">
+    <header class="exam-top" data-hero>
+      <span class="secret">绝密 ★ 启用前</span>
+      <a class="graph-link" href="/graph?view=terrain">成长图谱 ↗</a>
+    </header>
+    <div class="exam-head" data-hero>
+      <p class="exam-year">2026 年青少年创造者计划统一考试</p>
+      <p class="exam-kind">综合卷</p>
+      <p class="exam-brand">It's Not School · itsnot.school</p>
+    </div>
+    <h1 class="title">
+      <span class="ln"><span>这张卷子，</span></span>
+      <span class="ln"><span>学校不考。</span></span>
+    </h1>
+    <svg class="title-wave" viewBox="0 0 300 20" aria-hidden="true"><path pathLength="1" d="M4 9c40-6 70 8 110 2s80-8 120-1 40 4 60-1"/></svg>
+    <p class="exam-meta" data-hero>考试时间：<u>不限</u>　　满分：<u>不设</u></p>
+
+    <div class="notice" data-hero>
+      <strong>注意事项</strong>
+      <ol>
+        <li>本卷没有标准答案，也没有满分。</li>
+        <li>可以查资料、用 AI、随时问导师。</li>
+        <li>导师不代答，作品由考生本人完成。</li>
+      </ol>
+    </div>
+
+    <div class="score">
+      <div class="score-box" data-hero>
+        <span>得分</span><span>阅卷人</span>
+        <i><span class="mk score-mk" data-brush="not" data-delay="1.1" role="img" aria-label="NOT"></span></i><i class="hand red">安瑟</i>
+      </div>
+      <p class="hand red score-note" data-write data-wdelay="2.4">← 不打分</p>
+    </div>
+
+    <p class="page-no" data-hero><span>第 1 页（共 2 页）</span><span class="turn">第一题在下面 <b>↓</b></span></p>
+  </div>
+</section>
+
+<!-- ============ 2 · 第一题 → 撕开 → 3 · 定义 ============ -->
+<section class="tear" id="tear">
+  <!-- 试卷底下的那一页 -->
+  <div class="under dark">
+    <div class="under-in">
+      <p class="u-url" data-u>itsnot.school</p>
+      <h2 class="lockup" data-u aria-label="It's Not School">
+        <span aria-hidden="true">It's</span>
+        <span class="mk lockup-mk" data-brush="not" data-manual aria-hidden="true"></span>
+        <span aria-hidden="true">School.</span>
+      </h2>
+      <p class="u-kind" data-u>青少年创造者计划<i>12–18 岁</i></p>
+      <p class="def" data-u>一位职业导师，一对一，陪孩子把他自己想做的东西做出来。</p>
+      <ol class="u-points" data-u>
+        <li><b>01</b>工程师在用的工具</li>
+        <li><b>02</b>像真实企业那样协作</li>
+        <li><b>03</b>一对一的职业导师</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 试卷：第一题。JS 接管后切成上下两半，沿横线撕开 -->
+  <div class="sheet">
+    <div class="face paper" id="q1face">
+      <div class="q1">
+        <header class="qh"><span>一、单项选择题</span><small>共 1 题</small></header>
+        <p class="q1-t">1. 一个 12 岁的孩子，做了一款 30 关的 3D 滑雪游戏，已经上线。</p>
+        <div class="q1-figs">
+          <figure class="f1"><img src="/home-v2/img/ridgeline.jpg" alt="RidgeLine 游戏画面：滑雪者滑向雪屋" width="1500" height="942"><figcaption>图 1　游戏画面</figcaption></figure>
+          <figure><img src="/home-v2/img/skier.jpg" alt="滑雪者角色的 3D 骨骼绑定界面"><figcaption>图 2　角色</figcaption></figure>
+          <figure><img src="/home-v2/img/hackathon.jpg" alt="黑客松提交页面，状态为已提交"><figcaption>图 3　参赛</figcaption></figure>
+        </div>
+        <p class="q1-t">他上的是哪一门课？</p>
+        <ol class="q1-opts">
+          <li><b>A</b>编程课</li>
+          <li><b>B</b>AI 工具课</li>
+          <li><b>C</b>夏令营</li>
+          <li class="pick"><b>D</b>以上都不是</li>
+        </ol>
+        <p class="hand red q1-note">那是什么？撕开看 ↓</p>
+        <p class="page-no"><span>第 2 页（共 2 页）</span><span>背面无试题</span></p>
+      </div>
+    </div>
+    <svg class="dash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+    <div class="flecks" aria-hidden="true"></div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="tearFuzz" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="tearFeather" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.35 1.1" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="G" yChannelSelector="R"/></filter>
+</svg>
+
+<!-- ============ 4 · 工具 ============ -->
+<section class="dark sec" id="tools">
+  <div class="wrap">
+    <header class="ch-head">
+      <p class="eyebrow" data-reveal><b>01</b></p>
+      <h2 class="h" data-lines><span class="ln"><span>工程师在用的工具</span></span></h2>
+      <p class="ch-sub" data-reveal>没有青少年版。</p>
+    </header>
+
+    <ul class="stack" id="stack" aria-label="孩子在这里会用到的工具">
+      <li style="--c:#D97757"><i class="lg" style="--m:url(img/logos/claude.svg)"></i><b>Claude Code</b><span>写代码</span></li>
+      <li style="--c:#FFFFFF"><i class="lg" style="--m:url(img/logos/openai.svg)"></i><b>Codex</b><span>写代码</span></li>
+      <li style="--c:#FFFFFF"><i class="lg" style="--m:url(img/logos/github.svg)"></i><b>GitHub</b><span>发布</span></li>
+      <li style="--c:#A259FF"><i class="lg img"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0Z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z"/></svg></i><b>Figma</b><span>设计</span></li>
+      <li style="--c:#00C4CC"><i class="lg" style="--m:url(img/logos/canva.svg)"></i><b>Canva</b><span>设计</span></li>
+      <li style="--c:#E87D0D"><i class="lg" style="--m:url(img/logos/blender.svg)"></i><b>Blender</b><span>3D</span></li>
+      <li style="--c:#F8CF00"><i class="lg img"><img src="/home-v2/img/logos/tripo-icon.png" alt=""></i><b>Tripo</b><span>3D</span></li>
+      <li style="--c:#7C5CFF"><i class="lg img"><img src="/home-v2/img/logos/aholo.png" alt=""></i><b>Aholo Lux3D</b><span>3D</span></li>
+    </ul>
+
+    <div class="term" data-term>
+      <div class="term-bar"><i></i><i></i><i></i><span>Codex · Lucas，12 岁</span></div>
+      <div class="term-body">
+        <p class="term-in"><b>›</b> <span data-type>pls push and commit the new tutorial</span><em class="caret"></em></p>
+        <p class="term-meta" data-term-out>Worked for 20s</p>
+        <p class="term-out" data-term-out>The latest tutorial is already committed and pushed: commit <code>0ce58e7</code> (Update Site source). It's live as version 66 at <code>slopehop.scriptlabs.ca</code>.</p>
+        <p class="term-ok" data-term-out>✓ live · v66</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · 职业化 ============ -->
+<section class="dark sec" id="pro">
+  <div class="wrap">
+    <header class="ch-head">
+      <p class="eyebrow" data-reveal><b>02</b></p>
+      <h2 class="h" data-lines><span class="ln"><span>像真实企业那样协作</span></span></h2>
+      <p class="ch-sub" data-reveal>不是上课，是共事。</p>
+    </header>
+
+    <!-- 两件事，各自循环播放，没有先后 -->
+    <div class="duo">
+      <article class="dcard" id="dMail" data-reveal>
+        <svg class="scene" viewBox="0 0 300 162" role="img" aria-label="零散的想法排成有标题、有一二三的一封邮件，然后发出去">
+          <g id="mDoc"><rect id="mSheet" class="zo zb" x="98" y="12" width="104" height="138" rx="9"/><rect class="zfh frag" x="112" y="30" width="46" height="8" rx="4"/><circle class="zfh frag" cx="116" cy="60" r="4.5"/><rect class="zf frag" x="128" y="56" width="60" height="8" rx="4"/><rect class="zfd frag" x="128" y="69" width="38" height="6" rx="3"/><circle class="zfh frag" cx="116" cy="90" r="4.5"/><rect class="zf frag" x="128" y="86" width="48" height="8" rx="4"/><rect class="zfd frag" x="128" y="99" width="56" height="6" rx="3"/><circle class="zfh frag" cx="116" cy="120" r="4.5"/><rect class="zf frag" x="128" y="116" width="58" height="8" rx="4"/><rect class="zfd frag" x="128" y="129" width="30" height="6" rx="3"/></g>
+          <g id="mEnv"><path id="mTrail" class="zo zh" d="M104 70h-22M108 82h-34M104 94h-18"/><rect class="zo zb" x="118" y="58" width="64" height="46" rx="7"/><path class="zo" d="M120 62l30 24 30-24"/></g>
+          <circle id="mPing" class="zo zh ring" cx="262" cy="40" r="6"/>
+        </svg>
+        <h3>写邮件</h3>
+        <ul class="pts"><li>结构化表达</li><li>主动同步进度</li></ul>
+      </article>
+      <article class="dcard" id="dMeet" data-reveal>
+        <svg class="scene" viewBox="0 0 300 162" role="img" aria-label="学生先把这一周做的事一条条汇报，导师再把弯弯绕绕的路线拉成一个方向">
+          <circle id="tSr" class="zo ring" cx="40" cy="48" r="20"/><circle id="tMr" class="zo zh ring" cx="260" cy="48" r="20"/>
+          <circle class="zo zb" cx="40" cy="48" r="20"/><circle class="zf" cx="40" cy="43" r="6"/><path class="zf" d="M29 60c1-7 5-10 11-10s10 3 11 10z"/><text x="40" y="88" text-anchor="middle">学生</text>
+          <circle class="zo zb zh" cx="260" cy="48" r="20"/><circle class="zfh" cx="260" cy="43" r="6"/><path class="zfh" d="M249 60c1-7 5-10 11-10s10 3 11 10z"/><text x="260" y="88" text-anchor="middle">导师</text>
+          <g class="tc"><rect class="zo zb" x="112" y="16" width="76" height="16" rx="6"/><rect class="zfd" x="120" y="22" width="38" height="4" rx="2"/><circle class="zfh tck" cx="178" cy="24" r="3.4"/></g><g class="tc"><rect class="zo zb" x="112" y="38" width="76" height="16" rx="6"/><rect class="zfd" x="120" y="44" width="38" height="4" rx="2"/><circle class="zfh tck" cx="178" cy="46" r="3.4"/></g><g class="tc"><rect class="zo zb" x="112" y="60" width="76" height="16" rx="6"/><rect class="zfd" x="120" y="66" width="38" height="4" rx="2"/><circle class="zfh tck" cx="178" cy="68" r="3.4"/></g>
+          <path id="tWave" class="zo zd" pathLength="1" d="M34 134C62 106 84 158 112 134S150 108 176 136 232 154 262 120"/>
+          <path id="tLine" class="zo zh" pathLength="1" d="M34 134L254 112"/>
+          <path id="tHead" class="zo zh" d="M243 102l13 10-11 12"/>
+        </svg>
+        <h3>每周 1V1</h3>
+        <ul class="pts"><li>学生先汇报</li><li>导师后把方向</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · 导师 ============ -->
+<section class="dark sec" id="mentor">
+  <div class="wrap">
+    <header class="ch-head">
+      <p class="eyebrow" data-reveal><b>03</b></p>
+      <h2 class="h" data-lines><span class="ln"><span>一对一的职业导师</span></span></h2>
+      <p class="ch-sub" data-reveal>从第一天到作品上线，是同一个人。</p>
+    </header>
+
+    <div class="who">
+      <figure class="who-photo" data-photo>
+        <img src="/home-v2/img/anse/a11berich-unlocked-portrait.webp" alt="安瑟站在 A11BERICH 品牌肖像墙前，双臂交叉" width="1122" height="1402">
+        <figcaption><b>安瑟</b><span>A11BERICH</span></figcaption>
+      </figure>
+      <div class="who-txt">
+        <p class="who-stat" data-reveal><span class="num" data-count="15">15</span><span>年<br>互联网增长运营<br>与管理经验</span></p>
+        <p class="hand red quote" data-write>我不教孩子用哪个工具，我教他怎么把一件事做完。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 履历：六个职位一屏列完；高亮自己一行行走，点哪行停在哪行 -->
+  <div class="wrap">
+    <ol class="cv" id="cv" aria-label="安瑟的过往任职">
+      <li class="on"><i class="chip dk"><img class="round" src="/home-v2/img/logos/richology.jpg" alt="Richology"></i><div><h3>创始人 · 青少年 AI 商业化导师</h3><p class="cv-co">Richology · 独立创业<span>当前</span></p><p class="cv-desc"><span>把 AI 工具、产品思维、商业表达和项目制学习结合，帮学生从会用 AI 走向能用 AI 创造作品。</span></p></div></li>
+      <li><i class="chip dk"><img src="/home-v2/img/logos/huohua.png" alt="火花思维"></i><div><h3>C 端用户产品和运营负责人</h3><p class="cv-co">火花思维<span>美股独角兽</span></p><p class="cv-desc"><span>带领几十人团队，用产品、内容和数据驱动全渠道用户的规模化增长。</span></p></div></li>
+      <li><i class="chip dk"><img src="/home-v2/img/logos/distinct.png" alt="卓正医疗"></i><div><h3>资深用户运营总监</h3><p class="cv-co">卓正医疗<span>港股上市</span></p><p class="cv-desc"><span>高端私立医疗连锁，负责全科业务增长和高净值用户运营体系。</span></p></div></li>
+      <li><i class="chip lt"><img src="/home-v2/img/logos/supermonkey.png" alt="SUPERMONKEY"></i><div><h3>高级增长运营经理</h3><p class="cv-co">超级猩猩<span>运动社交</span></p><p class="cv-desc"><span>带领团队负责用户增长与社群运营策略。</span></p></div></li>
+      <li><i class="chip lt"><img src="/home-v2/img/logos/guokr.png" alt="果壳"></i><div><h3>产品运营负责人</h3><p class="cv-co">果壳网<span>头部科普公司</span></p><p class="cv-desc"><span>负责知识付费产品「在行」与「分答」的产品运营。</span></p></div></li>
+      <li><i class="chip lt"><img src="/home-v2/img/logos/changyou.png" alt="畅游"></i><div><h3>渠道运营专家</h3><p class="cv-co">搜狐畅游<span>NASDAQ 上市</span></p><p class="cv-desc"><span>负责全球安卓应用商店的核心渠道运营和收入增长。</span></p></div></li>
+    </ol>
+
+    <div class="shots">
+      <figure data-shot style="--r:-2.5deg"><img src="/home-v2/img/anse/lesson1.webp" alt="安瑟在课堂上俯身看一位学生手里的作品" loading="lazy" width="1600" height="1067"></figure>
+      <figure data-shot style="--r:2deg"><img src="/home-v2/img/anse/lesson24.webp" alt="路演现场，安瑟和获得季军的学生在台上合影" loading="lazy" width="1280" height="859"></figure>
+      <figure data-shot style="--r:-1.5deg"><img src="/home-v2/img/anse/selfpic-optimized.webp" alt="安瑟坐在草原上的一个草垛上" loading="lazy" width="960" height="960"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · firsts ============ -->
+<section class="dark sec" id="firsts">
+  <div class="wrap firsts">
+    <div class="firsts-head">
+      <p class="eyebrow" data-reveal><b>04</b></p>
+      <h2 class="h" data-lines><span class="ln"><span>解锁这些你的第一次</span></span></h2>
+      <p class="firsts-count" aria-hidden="true"><span id="fc">5</span><small>/ 5 个第一次</small></p>
+    </div>
+    <ol class="firsts-list">
+      <li data-first><i class="fi"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="fo" x="6" y="9" width="36" height="30" rx="5"/><path class="fo" d="M6 18h36"/><g class="fa"><path d="M19 33l11-11M22 22h8v8"/></g></svg></i><b>第一次把想法做成一个能打开的网址</b><span class="mk tick" data-brush="tick" data-manual></span></li>
+      <li data-first><i class="fi"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="fo" d="M7 27v9a3 3 0 0 0 3 3h28a3 3 0 0 0 3-3v-9"/><g class="fa"><path d="M24 30V9M16 17l8-8 8 8"/></g></svg></i><b>第一次把作品交给评委</b><span class="mk tick" data-brush="tick" data-manual></span></li>
+      <li data-first><i class="fi"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="fo" d="M8 20v8h6l13 9V11l-13 9z"/><g class="fa"><path d="M33 18q4 6 0 12"/></g><g class="fa"><path d="M38 13q8 11 0 22"/></g></svg></i><b>第一次公开发布</b><span class="mk tick" data-brush="tick" data-manual></span></li>
+      <li data-first><i class="fi"><svg viewBox="0 0 48 48" aria-hidden="true"><rect class="fo" x="6" y="12" width="36" height="26" rx="5"/><path class="fo" d="M8 15l16 12 16-12"/><g class="fa"><circle class="ff" cx="40" cy="12" r="5.5"/></g></svg></i><b>第一次写邮件把卡点说清楚</b><span class="mk tick" data-brush="tick" data-manual></span></li>
+      <li data-first><i class="fi"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="fo" cx="19" cy="20" r="7"/><path class="fo" d="M6 41c0-8 5-12 13-12s13 4 13 12"/><g class="fa"><path class="ff" d="M30 5h11a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-4 4v-4h-2a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/></g></svg></i><b>第一次有不认识的人来用</b><span class="mk tick" data-brush="tick" data-manual></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 8 · 一周 / 一月 / 一年 + 产出 ============ -->
+<section class="dark sec time" id="time">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>05</b></p>
+    <div class="spans">
+      <article class="span" data-span>
+        <h3 class="big">一周</h3>
+        <div class="scn"><svg class="scene" id="scWeek" viewBox="0 0 320 130" role="img" aria-label="一周七天：大部分时间自己往前做，其中一到两天和导师 1V1，卡住的那天写邮件"><path id="wkHead" class="zo zh" d="M14 14v92"/><text x="32.0" y="124" text-anchor="middle">一</text><rect class="zfd" x="19.0" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="0" x="19.0" y="62" width="26" height="38" rx="8"/><text x="74.7" y="124" text-anchor="middle">二</text><rect class="zfd" x="61.7" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="1" x="61.7" y="44" width="26" height="56" rx="8"/><text x="117.3" y="124" text-anchor="middle">三</text><circle class="zo zd dashed" cx="117.3" cy="65" r="17"/><g class="wk-meet" data-d="2"><circle class="zfh" cx="117.3" cy="65" r="18"/><text class="zw" x="117.3" y="69" text-anchor="middle">1V1</text></g><text x="160.0" y="124" text-anchor="middle">四</text><rect class="zfd" x="147.0" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="3" x="147.0" y="52" width="26" height="48" rx="8"/><text x="202.7" y="124" text-anchor="middle">五</text><rect class="zfd" x="189.7" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="4" x="189.7" y="74" width="26" height="26" rx="8"/><g id="wkMail" data-d="4"><rect class="zo zb" x="189.7" y="46" width="26" height="19" rx="4"/><path class="zo" d="M191.7 49l11 8 11-8"/><circle class="zfh" cx="215.7" cy="46" r="5"/></g><text x="245.4" y="124" text-anchor="middle">六</text><circle class="zo zd dashed" cx="245.4" cy="65" r="17"/><g class="wk-meet" data-d="5"><circle class="zfh" cx="245.4" cy="65" r="18"/><text class="zw" x="245.4" y="69" text-anchor="middle">1V1</text></g><text x="288.0" y="124" text-anchor="middle">日</text><rect class="zfd" x="275.0" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="6" x="275.0" y="30" width="26" height="70" rx="8"/></svg></div>
+        <ul class="pts"><li>自己往前做</li><li>1V1 见面</li><li>卡住写邮件</li></ul>
+      </article>
+      <article class="span" data-span>
+        <h3 class="big">一月</h3>
+        <div class="scn"><svg class="scene" id="scMonth" viewBox="0 0 320 130" role="img" aria-label="四周过去，一个能打开的第一版、一份成长报告、一张下月路线图"><rect class="zo zb" x="16" y="14" width="140" height="82" rx="9"/><path class="zo" d="M16 30h140"/><circle class="zfd" cx="27" cy="22" r="2.6"/><circle class="zfd" cx="36" cy="22" r="2.6"/><circle class="zfd" cx="45" cy="22" r="2.6"/><rect class="zfd mo-blk" x="28" y="39" width="116" height="16" rx="5"/><rect class="zfd mo-blk" x="28" y="62" width="54" height="24" rx="5"/><rect class="zfh mo-blk" x="90" y="62" width="54" height="24" rx="5"/><g id="moV1"><rect class="zfh" x="126" y="3" width="40" height="22" rx="11" stroke="var(--bg)" stroke-width="3"/><text class="zw" x="146" y="18" text-anchor="middle">v1</text></g><rect class="zfd" x="16" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="16" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="52" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="52" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="88" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="88" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="124" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="124" y="106" width="32" height="8" rx="4"/><g id="moRep"><rect class="zo zb" x="178" y="14" width="58" height="82" rx="8"/><rect class="zfd" x="188" y="25" width="24" height="5" rx="2.5"/><rect class="zf mo-bar" x="188" y="68" width="9" height="18" rx="3"/><rect class="zf mo-bar" x="202" y="56" width="9" height="30" rx="3"/><rect class="zfh mo-bar" x="216" y="42" width="9" height="44" rx="3"/></g><g id="moMap"><rect class="zo zb" x="250" y="14" width="58" height="82" rx="8"/><path id="moRoute" class="zo zh" pathLength="1" d="M263 84C263 64 296 72 296 55S262 50 264 30"/><circle class="zf mo-node" cx="263" cy="84" r="4"/><circle class="zf mo-node" cx="296" cy="55" r="4"/><circle class="zfh mo-node" cx="264" cy="30" r="6"/></g></svg></div>
+        <ul class="pts"><li>能打开的第一版</li><li>成长报告</li><li>下月路线图</li></ul>
+      </article>
+      <article class="span" data-span>
+        <h3 class="big">一年</h3>
+        <div class="scn"><svg class="scene" id="scYear" viewBox="0 0 320 130" role="img" aria-label="十二个月过去，一份作品集、一场项目路演、一长串打了勾的第一次"><circle class="zfd" cx="22" cy="40" r="7"/><circle class="zf yr-m" cx="22" cy="40" r="7"/><circle class="zfd" cx="43" cy="40" r="7"/><circle class="zf yr-m" cx="43" cy="40" r="7"/><circle class="zfd" cx="64" cy="40" r="7"/><circle class="zf yr-m" cx="64" cy="40" r="7"/><circle class="zfd" cx="85" cy="40" r="7"/><circle class="zf yr-m" cx="85" cy="40" r="7"/><circle class="zfd" cx="106" cy="40" r="7"/><circle class="zf yr-m" cx="106" cy="40" r="7"/><circle class="zfd" cx="127" cy="40" r="7"/><circle class="zf yr-m" cx="127" cy="40" r="7"/><circle class="zfd" cx="22" cy="64" r="7"/><circle class="zf yr-m" cx="22" cy="64" r="7"/><circle class="zfd" cx="43" cy="64" r="7"/><circle class="zf yr-m" cx="43" cy="64" r="7"/><circle class="zfd" cx="64" cy="64" r="7"/><circle class="zf yr-m" cx="64" cy="64" r="7"/><circle class="zfd" cx="85" cy="64" r="7"/><circle class="zf yr-m" cx="85" cy="64" r="7"/><circle class="zfd" cx="106" cy="64" r="7"/><circle class="zf yr-m" cx="106" cy="64" r="7"/><circle class="zfd" cx="127" cy="64" r="7"/><circle class="zf yr-m" cx="127" cy="64" r="7"/><g class="yr-card"><rect class="zo zb" x="170" y="20" width="46" height="62" rx="7"/><rect class="zfd" x="177" y="28" width="32" height="22" rx="4"/><path class="zo zd" d="M178 60h30M178 70h18"/></g><g class="yr-card"><rect class="zo zb" x="170" y="20" width="46" height="62" rx="7"/><rect class="zfd" x="177" y="28" width="32" height="22" rx="4"/><path class="zo zd" d="M178 60h30M178 70h18"/></g><g class="yr-card"><rect class="zo zb" x="170" y="20" width="46" height="62" rx="7"/><rect class="zfh" x="177" y="28" width="32" height="22" rx="4"/><path class="zo zd" d="M178 60h30M178 70h18"/></g><g id="yrScreen"><rect class="zo zb" x="252" y="20" width="56" height="38" rx="6"/><path class="zfh" d="M275 31v16l13-8z"/><path class="zo" d="M280 58v8"/></g><g class="yr-aud"><circle class="zf" cx="262" cy="80" r="5"/><path class="zf" d="M254 94c0-6 3-8 8-8s8 2 8 8z"/></g><g class="yr-aud"><circle class="zf" cx="280" cy="80" r="5"/><path class="zf" d="M272 94c0-6 3-8 8-8s8 2 8 8z"/></g><g class="yr-aud"><circle class="zf" cx="298" cy="80" r="5"/><path class="zf" d="M290 94c0-6 3-8 8-8s8 2 8 8z"/></g><path class="zo zh yr-tick" d="M14.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M30.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M47.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M63.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M80.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M97.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M113.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M130.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M146.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M163.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M180.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M196.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M213.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M229.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M246.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M263.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M279.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M296.2 114l4 5 8-11"/></svg></div>
+        <ul class="pts"><li>作品集</li><li>项目路演</li><li>一长串第一次</li></ul>
+      </article>
+    </div>
+
+    <h3 class="works-h" data-lines><span class="ln"><span>做出来的东西</span></span></h3>
+    <div class="wall">
+      <figure data-shot style="--r:-2deg"><img src="/home-v2/img/ridgeline.jpg" alt="RidgeLine 滑雪游戏画面" loading="lazy"><figcaption>RidgeLine · 3D 滑雪游戏，30 关</figcaption></figure>
+      <figure data-shot style="--r:1.5deg"><img src="/home-v2/img/hackathon.jpg" alt="黑客松提交页面，状态为已提交" loading="lazy"><figcaption>黑客松 · 已提交</figcaption></figure>
+      <figure data-shot style="--r:1deg"><img src="/home-v2/img/skier.jpg" alt="滑雪者角色的 3D 骨骼绑定界面" loading="lazy"><figcaption>角色建模与骨骼绑定</figcaption></figure>
+      <figure data-shot style="--r:-1.5deg"><img src="/home-v2/img/tripo.jpg" alt="一个蓝色轮式机器的 3D 模型" loading="lazy"><figcaption>Tripo · 3D 模型</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 · 定价 ============ -->
+<section class="dark sec" id="price">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><b>06</b></p>
+    <h2 class="h" data-lines><span class="ln"><span>学费写清楚。</span></span></h2>
+
+    <div class="price" data-reveal>
+      <div class="seg" role="tablist" aria-label="付费方式">
+        <button role="tab" aria-selected="true" data-plan="month">月付</button>
+        <button role="tab" aria-selected="false" data-plan="year">年付</button>
+        <i class="seg-thumb"></i>
+      </div>
+      <p class="price-num"><small>¥</small><span id="pNum">4,980</span><em id="pUnit">/ 月</em></p>
+      <ul class="price-list">
+        <li>每周 1V1，每次 90 分钟</li>
+        <li>随时留言提问，24 小时内回</li>
+        <li>成长档案、路线图、每月成长报告</li>
+      </ul>
+      <ul class="price-list extra" id="pExtra" aria-label="年付多送">
+        <li>固定时间，全年锁定</li>
+        <li>每月一本实体书</li>
+        <li>年度作品集与项目路演</li>
+      </ul>
+    </div>
+
+    <div class="first-step" data-reveal>
+      <p class="fs-price"><small>第一步</small>¥49</p>
+      <p><b>成长诊断</b>两份问卷，加 30 分钟线上沟通。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 · connect：答题卡 ============ -->
+<section class="paper card" id="card">
+  <div class="card-edge" aria-hidden="true"></div>
+  <div class="card-in">
+    <header class="card-top">
+      <h2>答题卡</h2>
+      <div class="barcode" aria-hidden="true"></div>
+    </header>
+    <p class="card-note"><b>注意事项</b>　1. 请用手指填涂。　2. 没有标准答案。　3. 填完交卷，导师本人回复。</p>
+    <h3 class="card-h">交卷：先聊 30 分钟。</h3>
+
+    <form class="omr" id="omr">
+      <fieldset>
+        <legend><b>1</b>孩子多大</legend>
+        <label><input type="radio" name="age" value="12–14 岁"><span>A</span>12–14 岁</label>
+        <label><input type="radio" name="age" value="15–16 岁"><span>B</span>15–16 岁</label>
+        <label><input type="radio" name="age" value="17–18 岁"><span>C</span>17–18 岁</label>
+      </fieldset>
+      <fieldset>
+        <legend><b>2</b>现在的状态</legend>
+        <label><input type="radio" name="state" value="已经在做东西了"><span>A</span>已经在做东西</label>
+        <label><input type="radio" name="state" value="有想法，还没动手"><span>B</span>有想法没动手</label>
+        <label><input type="radio" name="state" value="还没有方向"><span>C</span>还没有方向</label>
+      </fieldset>
+      <fieldset>
+        <legend><b>3</b>最想先聊</legend>
+        <label><input type="radio" name="topic" value="孩子适不适合"><span>A</span>孩子适不适合</label>
+        <label><input type="radio" name="topic" value="具体怎么开始"><span>B</span>具体怎么开始</label>
+        <label><input type="radio" name="topic" value="学费和时间"><span>C</span>学费和时间</label>
+      </fieldset>
+    </form>
+
+    <div class="msg">
+      <p class="msg-k">发给导师的第一句话</p>
+      <p class="hand blue msg-t" id="msg">你好，我想了解创造者计划。</p>
+      <div class="msg-act">
+        <button class="btn" id="copy" type="button">复制这句话</button>
+        <button class="btn solid" data-submit type="button">交卷 →</button>
+      </div>
+      <p class="plane-anchor" aria-hidden="true"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 尾 ============ -->
+<section class="dark finale" id="finale">
+  <div class="finale-in">
+    <div class="mk finale-mk" data-brush="not" data-manual role="img" aria-label="NOT"></div>
+    <p class="finale-t"><span class="ln"><span>没有满分。</span></span><span class="ln"><span>只有下一个第一次。</span></span></p>
+  </div>
+  <footer class="foot">
+    <span>© Richology · itsnot.school</span>
+    <span>青少年 AI 创造者计划 · 12–18 岁</span>
+    <a class="graph-link" href="/graph?view=terrain">探索成长图谱 ↗</a>
+  </footer>
+</section>
+
+</main>
+
+<div class="bar" id="bar" hidden>
+  <span>It's <b>NOT</b> School</span>
+  <a class="btn solid" href="#card">加微信，先聊 30 分钟</a>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <p class="hand red dlg-h">卷子已经飞出教室了。</p>
+    <p>扫码加安瑟微信，把这句话发过去：</p>
+    <p class="hand blue dlg-msg" id="dlgMsg"></p>
+    <img class="dlg-qr" src="/home-v2/img/anse/wechat.jpg" alt="安瑟的个人微信二维码" width="1083" height="1464">
+    <button class="btn solid">好的</button>
+  </form>
+</dialog>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script is:inline src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script is:inline type="module" src="/home-v2/main.js"></script>
+</body>
+</html>
