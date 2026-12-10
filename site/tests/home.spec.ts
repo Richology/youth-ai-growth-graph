@@ -205,16 +205,15 @@ test('Lucas follows the scroll and station links without leaving the directory',
   await card.locator('.reveal-panel').evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished)));
   const map = page.getByRole('navigation', { name: '雪道地图' });
   await expect(map.getByRole('link')).toHaveCount(4);
+  await expect(map.locator('.station-name').first()).toHaveCSS('opacity', '0');
   const timeline = page.locator('.journey-timeline');
+  const trailClip = page.locator('[data-trail-clip]');
   await expect(timeline.locator('.journey-record:visible')).toHaveCount(4);
   await timeline.locator('.record-number').nth(1).evaluate(pin => {
-    window.scrollTo({ top: scrollY + pin.getBoundingClientRect().top - innerHeight * .4, behavior: 'instant' });
+    window.scrollTo({ top: scrollY + pin.getBoundingClientRect().top - innerHeight * .3, behavior: 'instant' });
   });
-  await expect(map.getByRole('link', { name: '游戏上线' })).toHaveAttribute('aria-current', 'true');
-  await expect.poll(() => timeline.evaluate(el => parseFloat(el.style.getPropertyValue('--route-fill')))).toBeGreaterThan(0);
-  const tracks = map.locator('[data-track-clip]');
-  await expect(tracks.first()).toHaveAttribute('width', '100');
-  await expect(tracks.last()).toHaveAttribute('width', '0');
+  await expect(map.getByRole('link', { name: '游戏上线' })).toHaveAttribute('aria-current', 'step');
+  await expect.poll(async () => Number(await trailClip.getAttribute('height'))).toBeGreaterThan(0);
 
   for (const [label, title] of [
     ['制作角色', '给滑雪者绑上骨骼'],
@@ -223,7 +222,7 @@ test('Lucas follows the scroll and station links without leaving the directory',
     ['教程改版', '修好会提前跳步的教程'],
   ]) {
     await map.getByRole('link', { name: label }).click();
-    await expect(map.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'true');
+    await expect(map.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'step');
     await expect(page.getByRole('heading', { name: title })).toBeInViewport();
     await expect(page).toHaveURL(/\/stories\/?$/);
   }
@@ -235,10 +234,10 @@ test('Lucas follows the scroll and station links without leaving the directory',
   await page.goto('/stories/ridgeline');
   await expect(page).toHaveURL(/\/stories\/lucas\/?$/);
   await page.locator('.record-number').nth(2).evaluate(pin => {
-    window.scrollTo({ top: scrollY + pin.getBoundingClientRect().top - innerHeight * .4, behavior: 'instant' });
+    window.scrollTo({ top: scrollY + pin.getBoundingClientRect().top - innerHeight * .3, behavior: 'instant' });
   });
-  await expect(map.getByRole('link', { name: '提交参赛' })).toHaveAttribute('aria-current', 'true');
-  expect(await timeline.evaluate(el => parseFloat(el.style.getPropertyValue('--route-fill')))).toBeGreaterThan(0);
+  await expect(map.getByRole('link', { name: '提交参赛' })).toHaveAttribute('aria-current', 'step');
+  expect(Number(await trailClip.getAttribute('height'))).toBeGreaterThan(0);
   await map.getByRole('link', { name: '教程改版' }).click();
   await expect(page.locator(':target')).toContainText('SlopeHop');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

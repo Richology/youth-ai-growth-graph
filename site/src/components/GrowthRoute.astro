@@ -6,91 +6,73 @@ interface Props { story: GrowthStory; inline?: boolean }
 const { story, inline = false } = Astro.props;
 const prefix = inline ? `${story.slug}-` : '';
 const mapId = `${prefix}route-map`;
+const clipId = `${mapId}-progress`;
 const mapTitleId = `${prefix}map-title`;
-const recordsTitleId = `${prefix}records-title`;
 const recordId = (id: string) => `${prefix}${id}`;
 const stationNumber = (index: number) => String(index + 1).padStart(2, '0');
 ---
-<growth-route class="growth-route" data-inline-route={inline || undefined}>
-  <nav class="journey-map" id={mapId} aria-labelledby={mapTitleId}>
-    <div class="map-contours" aria-hidden="true"></div>
-    <header class="map-header">
-      <h2 id={mapTitleId}>{story.mapTitle}</h2>
-      <p>往下滚动，沿雪道查看成长记录。也可以直接点选站点。</p>
-    </header>
-    <div class="map-course">
-      <ol class="map-stations">
-        {story.milestones.map((milestone, index) => {
-          const clipId = `${mapId}-leg-${index}`;
-          const track = index % 2
-            ? 'M 0 34 C 48 34 47 66 100 66'
-            : 'M 0 66 C 46 66 47 34 100 34';
-          return (
-            <li class="map-station">
-              {index < story.milestones.length - 1 && (
-                <svg class="map-track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                  <defs><clipPath id={clipId}><rect data-track-clip width="0" height="100" /></clipPath></defs>
-                  <path class="map-track-base" d={track} vector-effect="non-scaling-stroke" />
-                  <path class="map-track-fill" d={track} clip-path={`url(#${clipId})`} vector-effect="non-scaling-stroke" />
-                </svg>
-              )}
-              <a class="station-link" href={`#${recordId(milestone.id)}`} aria-controls={recordId(milestone.id)} data-station>
-                <span class="station-pin" aria-hidden="true">{stationNumber(index)}</span>
-                <span class="station-name">{milestone.label}</span>
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-      <span class="map-rider" aria-hidden="true"></span>
-    </div>
+
+<growth-route class="growth-route" id={mapId} data-inline-route={inline || undefined}>
+  <svg class="journey-trail" aria-hidden="true">
+    <defs><clipPath id={clipId}><rect data-trail-clip width="0" height="0" /></clipPath></defs>
+    <path class="trail-base" />
+    <path class="trail-progress" clip-path={`url(#${clipId})`} />
+    <g class="trail-rider"><circle r="1" /><circle r="1" /></g>
+  </svg>
+  <header class="route-heading">
+    <h2 id={mapTitleId}>{story.mapTitle}</h2>
+    <p>沿着雪道往下，看看{story.name}如何把想法做成作品。</p>
+  </header>
+  <nav class="journey-map" aria-labelledby={mapTitleId} hidden>
+    {story.milestones.map(milestone => (
+      <a class="station-link" href={`#${recordId(milestone.id)}`} aria-label={milestone.label} data-station>
+        <span aria-hidden="true" class="station-pin"></span>
+        <span aria-hidden="true" class="station-name">{milestone.label}</span>
+      </a>
+    ))}
   </nav>
 
-  <section class="journey-records" aria-labelledby={recordsTitleId}>
-    <h2 id={recordsTitleId}>里程碑记录</h2>
-    <ol class="journey-timeline">
-      {story.milestones.map((milestone, index) => (
-        <li>
-          <article class="journey-record" id={recordId(milestone.id)} tabindex="-1" aria-labelledby={`${recordId(milestone.id)}-title`}>
-            <span class="record-number" aria-hidden="true">{stationNumber(index)}</span>
-            <div class="record-copy">
-              <p class="record-meta">{milestone.project}{milestone.date && <span> · {milestone.date}</span>}</p>
-              <h3 id={`${recordId(milestone.id)}-title`}>{milestone.title}</h3>
-              <p>{milestone.description}</p>
-              <p class="record-growth"><strong>成长记录</strong>{milestone.growth}</p>
-              {milestone.link && (
-                <a class="text-link" href={milestone.link.url} target="_blank" rel="noopener noreferrer">
-                  {milestone.link.label} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-            </div>
-            <figure class="record-evidence">
-              {'image' in milestone.evidence ? (
-                <img
-                  src={milestone.evidence.image}
-                  width={milestone.evidence.width}
-                  height={milestone.evidence.height}
-                  loading="lazy"
-                  alt={milestone.evidence.caption}
-                />
-              ) : (
-                <div class="record-log">
-                  <p>Codex <span>／</span> {milestone.project}</p>
-                  <blockquote lang="en">{milestone.evidence.quote}</blockquote>
-                  <div><span>已上线 · {milestone.evidence.version}</span><code>{milestone.evidence.commit}</code></div>
-                </div>
-              )}
-              <figcaption>{milestone.evidence.caption}</figcaption>
-            </figure>
-          </article>
-        </li>
-      ))}
-    </ol>
-    {!inline && <div class="journey-actions">
-      <a class="text-link" href="/stories">← 返回成长案例</a>
-      <a class="text-link" href={`#${mapId}`}>回到{story.mapTitle} ↑</a>
-    </div>}
-  </section>
+  <ol class="journey-timeline" aria-label="里程碑记录">
+    {story.milestones.map((milestone, index) => (
+      <li>
+        <article class="journey-record" id={recordId(milestone.id)} tabindex="-1" aria-labelledby={`${recordId(milestone.id)}-title`}>
+          <div class="record-copy">
+            <p class="record-meta"><span class="record-number" aria-hidden="true">{stationNumber(index)}</span>{milestone.project}{milestone.date && <span> · {milestone.date}</span>}</p>
+            <h3 id={`${recordId(milestone.id)}-title`}>{milestone.title}</h3>
+            <p>{milestone.description}</p>
+            <p class="record-growth"><strong>成长记录</strong>{milestone.growth}</p>
+            {milestone.link && (
+              <a class="text-link" href={milestone.link.url} target="_blank" rel="noopener noreferrer">
+                {milestone.link.label} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+          <figure class="record-evidence">
+            {'image' in milestone.evidence ? (
+              <img
+                src={milestone.evidence.image}
+                width={milestone.evidence.width}
+                height={milestone.evidence.height}
+                loading="lazy"
+                alt={milestone.evidence.caption}
+              />
+            ) : (
+              <div class="record-log">
+                <p>Codex <span>／</span> {milestone.project}</p>
+                <blockquote lang="en">{milestone.evidence.quote}</blockquote>
+                <div><span>已上线 · {milestone.evidence.version}</span><code>{milestone.evidence.commit}</code></div>
+              </div>
+            )}
+            <figcaption>{milestone.evidence.caption}</figcaption>
+          </figure>
+        </article>
+      </li>
+    ))}
+  </ol>
+  {!inline && <div class="journey-actions">
+    <a class="text-link" href="/stories">← 返回成长案例</a>
+    <a class="text-link" href={`#${mapId}`}>回到雪道起点 ↑</a>
+  </div>}
 </growth-route>
 
 <script>
@@ -100,74 +82,99 @@ const stationNumber = (index: number) => String(index + 1).padStart(2, '0');
     private frame = 0;
 
     connectedCallback() {
+      const trail = this.querySelector<SVGSVGElement>('.journey-trail')!;
+      const base = trail.querySelector<SVGPathElement>('.trail-base')!;
+      const progress = trail.querySelector<SVGPathElement>('.trail-progress')!;
+      const clip = trail.querySelector<SVGRectElement>('[data-trail-clip]')!;
+      const rider = trail.querySelector<SVGGElement>('.trail-rider')!;
       const map = this.querySelector<HTMLElement>('.journey-map')!;
-      const course = this.querySelector<HTMLElement>('.map-course')!;
-      const rider = this.querySelector<HTMLElement>('.map-rider')!;
-      const timeline = this.querySelector<HTMLElement>('.journey-timeline')!;
-      const links = Array.from(this.querySelectorAll<HTMLAnchorElement>('[data-station]'));
+      const links = Array.from(map.querySelectorAll<HTMLAnchorElement>('[data-station]'));
       const records = Array.from(this.querySelectorAll<HTMLElement>('.journey-record'));
-      const pins = Array.from(this.querySelectorAll<HTMLElement>('.record-number'));
-      const tracks = Array.from(this.querySelectorAll<SVGPathElement>('.map-track-fill'));
-      const clips = this.querySelectorAll<SVGRectElement>('[data-track-clip]');
+      const numbers = Array.from(this.querySelectorAll<HTMLElement>('.record-number'));
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const stickyMap = window.matchMedia('(min-width: 761px) and (min-height: 680px)');
-      const clamp = (value: number, max: number) => Math.min(max, Math.max(0, value));
-      let active = -1;
       this.events = new AbortController();
       const { signal } = this.events;
+      let stations: Array<{ x: number; y: number }> = [];
+      let height = 0;
+      let length = 0;
+      let distance = 0;
+      let active = -1;
+      let lastFrame = 0;
 
-      const update = () => {
+      const update = (now: number) => {
         this.frame = 0;
-        if (!timeline.clientHeight || !records.length) return;
+        if (!length) return;
 
-        const pinCenters = pins.map(pin => {
-          const { top, height } = pin.getBoundingClientRect();
-          return top + height / 2;
-        });
-        const readingLine = innerHeight * .58;
-        const start = pinCenters[0];
-        const length = pinCenters[pinCenters.length - 1] - start;
-        const index = Math.max(0, pinCenters.findLastIndex(top => top <= readingLine));
+        const top = this.getBoundingClientRect().top;
+        const fraction = Math.max(0, Math.min(1, (innerHeight * .42 - top) / height));
+        const target = fraction * length;
+        const delta = target - distance;
+        distance = prefersReduced.matches || Math.abs(delta) < .4
+          ? target
+          : distance + delta * (1 - Math.exp(-Math.min(now - lastFrame, 48) / 85));
+        lastFrame = now;
 
-        timeline.style.setProperty('--route-start', `${start - timeline.getBoundingClientRect().top}px`);
-        timeline.style.setProperty('--route-length', `${length}px`);
-        timeline.style.setProperty('--route-fill', `${clamp(readingLine - start, length)}px`);
-        records.forEach((record, position) => {
-          if (pinCenters[position] < innerHeight - 24) record.dataset.seen = 'true';
-        });
+        const point = base.getPointAtLength(distance);
+        clip.setAttribute('height', String(point.y));
+        rider.setAttribute('transform', `translate(${point.x} ${point.y})`);
+
+        const index = stations.findLastIndex(station => station.y <= point.y);
         if (active !== index) {
           links[active]?.removeAttribute('aria-current');
           records[active]?.removeAttribute('data-current');
-          links[index].setAttribute('aria-current', 'true');
-          records[index].dataset.current = 'true';
+          links[index]?.setAttribute('aria-current', 'step');
+          if (records[index]) records[index].dataset.current = 'true';
           active = index;
         }
-
-        if (tracks.length === 0) return;
-        const segment = Math.min(active, tracks.length - 1);
-        const fraction = clamp((readingLine - pinCenters[segment]) / (pinCenters[segment + 1] - pinCenters[segment]), 1);
-        const progress = prefersReduced.matches ? active : segment + fraction;
-        const track = tracks[segment];
-        const point = track.getPointAtLength(track.getTotalLength() * clamp(progress - segment, 1));
-        clips.forEach((clip, position) => {
-          clip.setAttribute('width', String(position < segment ? 100 : position === segment ? point.x : 0));
-        });
-
-        const trackRect = track.ownerSVGElement!.getBoundingClientRect();
-        const courseRect = course.getBoundingClientRect();
-        rider.style.left = `${trackRect.left - courseRect.left + point.x / 100 * trackRect.width}px`;
-        rider.style.top = `${trackRect.top - courseRect.top + point.y / 100 * trackRect.height}px`;
+        if (distance !== target) this.frame = requestAnimationFrame(update);
       };
 
       const schedule = () => {
-        if (this.frame === 0) this.frame = requestAnimationFrame(update);
+        if (this.frame) return;
+        lastFrame = performance.now();
+        this.frame = requestAnimationFrame(update);
       };
+
+      const draw = () => {
+        const bounds = this.getBoundingClientRect();
+        const width = trail.clientWidth;
+        if (!width || !bounds.height || !records.length) return;
+
+        const bends = [.39, .65, .44, .61];
+        height = bounds.height;
+        stations = numbers.map((number, index) => {
+          const rect = number.getBoundingClientRect();
+          return { x: width * bends[index % bends.length], y: rect.top - bounds.top + rect.height / 2 };
+        });
+        const from = { x: width * .62, y: 0 };
+        const to = { x: width * .36, y: height };
+        const curve = stations.concat(to).reduce(({ path, previous }, next) => {
+          const run = (next.y - previous.y) * .56;
+          return {
+            path: `${path} C ${previous.x} ${previous.y + run} ${next.x} ${next.y - run} ${next.x} ${next.y}`,
+            previous: next,
+          };
+        }, { path: `M ${from.x} 0`, previous: from });
+
+        trail.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        base.setAttribute('d', curve.path);
+        progress.setAttribute('d', curve.path);
+        clip.setAttribute('width', String(width));
+        length = base.getTotalLength();
+        links.forEach((link, index) => {
+          link.style.left = `${stations[index].x}px`;
+          link.style.top = `${stations[index].y}px`;
+        });
+        map.hidden = false;
+        this.dataset.trailReady = 'true';
+        schedule();
+      };
+
       window.addEventListener('scroll', schedule, { passive: true, signal });
-      window.addEventListener('resize', schedule, { signal });
       prefersReduced.addEventListener('change', schedule, { signal });
-      this.layout = new ResizeObserver(schedule);
-      this.layout.observe(timeline);
-      schedule();
+      this.layout = new ResizeObserver(draw);
+      this.layout.observe(this);
+      draw();
 
       if (!this.hasAttribute('data-inline-route')) return;
       links.forEach((link, index) => link.addEventListener('click', event => {
@@ -175,11 +182,7 @@ const stationNumber = (index: number) => String(index + 1).padStart(2, '0');
         event.preventDefault();
         const record = records[index];
         record.focus({ preventScroll: true });
-        const inset = stickyMap.matches ? map.offsetHeight + 30 : 28;
-        window.scrollTo({
-          top: scrollY + record.getBoundingClientRect().top - inset,
-          behavior: prefersReduced.matches ? 'instant' : 'smooth',
-        });
+        record.scrollIntoView({ block: 'start', behavior: prefersReduced.matches ? 'instant' : 'smooth' });
       }, { signal }));
     }
 
