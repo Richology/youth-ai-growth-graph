@@ -227,13 +227,18 @@ test('mobile fullscreen viewer opens and closes all seven cards on the same page
   await expect(page).toHaveURL(/\/works\/?$/);
 });
 
-test('Lucas follows the scroll and station links without leaving the directory', async ({ page }) => {
+test('Lucas shows his route by default and follows the scroll and station links', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/stories');
-  const card = page.locator('.story-reveal');
-  await card.locator('summary').click();
-  await card.locator('.reveal-panel').evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished)));
+  await page.goto('/');
+  const story = page.getByRole('article', { name: 'Lucas', exact: true });
   const map = page.getByRole('navigation', { name: '雪道地图' });
+  await expect(story.getByRole('heading', { name: '给滑雪者绑上骨骼' })).toBeVisible();
+  await expect(story.locator('summary')).toHaveCount(0);
+  await expect(map.getByRole('link')).toHaveCount(4);
+
+  await page.goto('/stories');
+  await expect(story.getByRole('heading', { name: '给滑雪者绑上骨骼' })).toBeVisible();
+  await expect(story.locator('summary')).toHaveCount(0);
   await expect(map.getByRole('link')).toHaveCount(4);
   await expect(map.locator('.station-name').first()).toHaveCSS('opacity', '0');
   const timeline = page.locator('.journey-timeline');
@@ -256,10 +261,6 @@ test('Lucas follows the scroll and station links without leaving the directory',
     await expect(page.getByRole('heading', { name: title })).toBeInViewport();
     await expect(page).toHaveURL(/\/stories\/?$/);
   }
-  await card.getByRole('button', { name: '收起 Lucas 的成长路线' }).click();
-  await expect(map).toBeHidden();
-  await expect(card.locator('summary')).toBeFocused();
-
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/stories/ridgeline');
   await expect(page).toHaveURL(/\/stories\/lucas\/?$/);

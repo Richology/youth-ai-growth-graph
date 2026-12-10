@@ -1,30 +1,25 @@
 ---
-import RevealCard from './RevealCard.astro';
 import GrowthRoute from './GrowthRoute.astro';
 import type { GrowthStory } from '../data/growth-stories';
 
 interface Props { story: GrowthStory; compact?: boolean }
 const { story, compact = false } = Astro.props;
+const Heading = compact ? 'h3' : 'h2';
+const titleId = `${story.slug}-story-title`;
 ---
-<RevealCard class={`story-reveal ${compact ? 'story-compact' : ''}`} closeLabel={`收起 ${story.name} 的成长路线`}>
-  <Fragment slot="summary">
-    <span class="growth-cover">
-      <span class="growth-cover-image">
-        <img src={story.cover} alt={story.coverAlt} width="1500" height="942" loading="lazy" />
-        <span>{story.mapTitle} · {story.milestones.length} 个里程碑</span>
-      </span>
-      <span class="growth-cover-copy">
-        <span class="growth-name">{story.name}</span>
-        <span class="growth-intro">{story.intro}</span>
-        <span class="reveal-action">
-          <span class="reveal-label-open">展开成长路线</span><span class="reveal-label-close">收起成长路线</span>
-          <span class="reveal-icon" aria-hidden="true"></span>
-        </span>
-      </span>
-    </span>
-  </Fragment>
+<article class:list={['story-card', { 'story-compact': compact }]} aria-labelledby={titleId}>
+  <header class="growth-cover">
+    <div class="growth-cover-image">
+      <img src={story.cover} alt={story.coverAlt} width="1500" height="942" loading="lazy" />
+      <span>{story.mapTitle} · {story.milestones.length} 个里程碑</span>
+    </div>
+    <div class="growth-cover-copy">
+      <Heading id={titleId} class="growth-name">{story.name}</Heading>
+      <p class="growth-intro">{story.intro}</p>
+    </div>
+  </header>
   <div class="story-route">
     <p class="story-overview">{story.overview}</p>
     <GrowthRoute story={story} inline />
   </div>
-</RevealCard>
+</article>
