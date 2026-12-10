@@ -1,11 +1,27 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import works from '../../data/works.json';
-const selected=[works[4],works[5]];
+import { growthStories } from '../../data/growth-stories';
+import '../../styles/stories.css';
 ---
-<SiteLayout title="成长案例">
-  <header class="page-heading"><p class="section-label">GROWTH IN THE MAKING / 成长案例</p><h1>成长，留在做过的事里。</h1><p>一个能打开的作品，一次公开提交，<br/>让“我学了什么”有了看得见的回答。</p></header>
-  <a class="story-feature" href="/stories/ridgeline"><img src="/home-v2/img/ridgeline.jpg" alt="RidgeLine 滑雪游戏实机画面" width="1500" height="942"/><div><p class="section-label">01 / 从游戏到公开提交</p><h2>12 岁，做出一款<br/>30 关的 3D 滑雪游戏。</h2><p>游戏画面、角色骨骼绑定、黑客松提交：从留下来的作品，看看一个项目有哪些具体的部分。</p><span class="text-link">看 RidgeLine 案例 →</span></div></a>
-  <section class="content-section"><div class="section-heading"><h2>不同兴趣，也能成为作品</h2><a class="text-link" href="/works">全部作品 →</a></div><div class="two-columns">{selected.map(work=><a class="story-secondary" href={`/works/${work.slug}`}><img src={work.cover} alt={`${work.title}封面`} width="1440" height="810" loading="lazy"/><div><p class="section-label">{work.category}</p><h3>{work.title} ↗</h3><p>{work.description}</p><span class="small-note">{work.coverNote}</span></div></a>)}</div></section>
-  <aside class="page-callout"><div><p class="section-label">BEHIND THE WORK</p><h2>作品背后，是一次次具体的尝试。</h2></div><a class="button" href="/approach">了解我们怎么做 ↗</a></aside>
+<SiteLayout title="成长案例" description="沿着每位学员的成长路线，查看做过的项目和他们留下的里程碑。">
+  <header class="page-heading">
+    <h1>成长案例</h1>
+    <p>每位学员都有自己的路线。沿着里程碑，看看他们做了什么，又学会了什么。</p>
+  </header>
+
+  <section class="growth-directory" aria-label="学员成长路线">
+    {growthStories.map(story => (
+      <a class="growth-cover" href={`/stories/${story.slug}`}>
+        <div class="growth-cover-image">
+          <img src={story.cover} alt={story.coverAlt} width="1500" height="942" fetchpriority="high" />
+          <span>{story.mapTitle} · {story.milestones.length} 个里程碑</span>
+        </div>
+        <div class="growth-cover-copy">
+          <h2>{story.name}</h2>
+          <p>{story.intro}</p>
+          <span class="growth-cover-action">查看 {story.name} 的成长路线 <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    ))}
+  </section>
 </SiteLayout>

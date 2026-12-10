@@ -72,3 +72,29 @@ test('mobile portfolio stays within the viewport and every project has a detail 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test('Lucas growth map links each checkpoint to its evidence', async ({ page }) => {
+  await page.goto('/stories');
+  await page.getByRole('link', { name: /查看 Lucas 的成长路线/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lucas 的成长路线');
+  const map = page.getByRole('navigation', { name: '雪道地图' });
+  await expect(map.getByRole('link')).toHaveCount(4);
+
+  for (const [label, anchor, title] of [
+    ['制作角色', 'character', '给滑雪者绑上骨骼'],
+    ['游戏上线', 'launch', '把 30 关的滑雪游戏上线'],
+    ['提交参赛', 'submission', '带着作品去参加黑客松'],
+    ['教程改版', 'tutorial', '修好会提前跳步的教程'],
+  ]) {
+    await map.getByRole('link', { name: label }).click();
+    await expect(page).toHaveURL(new RegExp(`#${anchor}$`));
+    await expect(page.locator(':target').getByRole('heading', { name: title })).toBeInViewport();
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/stories/ridgeline');
+  await expect(page).toHaveURL(/\/stories\/lucas\/?$/);
+  await map.getByRole('link', { name: '教程改版' }).click();
+  await expect(page.locator(':target')).toContainText('SlopeHop');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

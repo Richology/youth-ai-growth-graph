@@ -1,0 +1,446 @@
+.growth-directory {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 72px;
+}
+
+.growth-cover {
+  display: grid;
+  grid-template-columns: 1.55fr minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #112c34;
+  color: #f7f8f5;
+  text-decoration: none;
+}
+
+.growth-cover-image {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1.95;
+  overflow: hidden;
+}
+
+.growth-cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 240ms ease-out;
+}
+
+.growth-cover:is(:hover, :focus-visible) .growth-cover-image img {
+  transform: scale(1.03);
+}
+
+.growth-cover-image > span {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #112c34;
+  color: #f7f8f5;
+  font-size: 12px;
+}
+
+.growth-cover-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(24px, 4vw, 58px);
+}
+
+.growth-cover-copy h2 {
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.growth-cover-copy p {
+  margin-top: 18px;
+  color: #d5e3e2;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.growth-cover-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+  color: #def4a8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.journey-heading {
+  padding: 32px 0 32px;
+}
+
+.journey-heading h1 {
+  font-size: clamp(38px, 5vw, 70px);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+.journey-heading > p {
+  max-width: 70ch;
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.journey-map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: clamp(22px, 3.5vw, 42px);
+  background: #112c34;
+  color: #f6faf6;
+}
+
+.map-contours {
+  position: absolute;
+  z-index: -1;
+  inset: -70% -30%;
+  background:
+    repeating-radial-gradient(ellipse at 66% 40%, transparent 0 21px, #8fbbae30 22px 23px, transparent 24px 36px),
+    repeating-radial-gradient(ellipse at 24% 61%, transparent 0 27px, #8fbbae25 28px 29px, transparent 30px 44px),
+    radial-gradient(ellipse at 67% 44%, #315a60, #112c34 56%);
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+
+.map-header h2 {
+  font-size: 26px;
+}
+
+.map-header p, .map-footer {
+  color: #d1e3df;
+  font-size: 13px;
+}
+
+.map-header p {
+  margin-top: 5px;
+}
+
+.map-stations {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  height: 184px;
+  padding: 0;
+  list-style: none;
+}
+
+.map-station {
+  position: relative;
+  --station-height: 66%;
+}
+
+.map-station:nth-child(even) {
+  --station-height: 34%;
+}
+
+.map-track {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.map-track path {
+  fill: none;
+  stroke: #def4a8;
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+}
+
+.map-station:nth-child(even) .map-track {
+  transform: scaleY(-1);
+}
+
+.station-link {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--station-height) - 22px);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  transform: translateX(-50%);
+  color: #f6faf6;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.station-pin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #def4a8;
+  border-radius: 50%;
+  background: #112c34;
+  color: #def4a8;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.station-name {
+  border-radius: 6px;
+  padding: 2px 8px;
+  background: #112c34;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.station-link:is(:hover, :focus-visible) .station-pin {
+  background: #def4a8;
+  color: #112c34;
+}
+
+.journey-map a:focus-visible, .growth-cover:focus-visible {
+  outline: 2px solid #def4a8;
+  outline-offset: 3px;
+}
+
+.map-footer {
+  margin-top: 11px;
+  padding-top: 13px;
+  border-top: 1px solid #b2cdc74d;
+}
+
+.journey-records {
+  padding: 54px 0 70px;
+}
+
+.journey-records > h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin-bottom: 27px;
+}
+
+.journey-timeline {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  margin-left: 20px;
+  padding: 0 0 0 30px;
+  border-left: 1px solid #b4c7c2;
+  list-style: none;
+}
+
+.journey-record {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: clamp(18px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: clamp(18px, 3vw, 36px);
+  scroll-margin-top: 20px;
+}
+
+.journey-record:target {
+  outline: 2px solid #2c6b60;
+  outline-offset: 2px;
+}
+
+.record-number {
+  position: absolute;
+  top: 24px;
+  left: -49px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #b4c7c2;
+  border-radius: 50%;
+  background: #edf3ef;
+  color: #1d554f;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.record-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.record-copy .record-meta {
+  color: #1d554f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.record-copy h3 {
+  margin: 7px 0 12px;
+  font-size: clamp(22px, 2.7vw, 32px);
+  line-height: 1.25;
+}
+
+.record-copy .record-growth {
+  margin-top: 15px;
+  padding: 9px 12px;
+  border-left: 2px solid #76a294;
+  background: #f0f5f1;
+  color: #274e47;
+}
+
+.record-growth strong {
+  display: block;
+  font-size: 12px;
+}
+
+.record-copy .text-link {
+  display: inline-flex;
+  margin-top: 14px;
+}
+
+.record-evidence img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.record-evidence figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.record-log {
+  padding: clamp(14px, 2.5vw, 28px);
+  border-radius: 8px;
+  background: #112c34;
+  color: #e6eeea;
+}
+
+.record-log > p {
+  font-size: 12px;
+}
+
+.record-log p span {
+  color: #8db3ae;
+}
+
+.record-log blockquote {
+  margin: 16px 0;
+  font: 500 14px/1.6 ui-monospace, monospace;
+}
+
+.record-log > div, .journey-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.record-log > div {
+  border-top: 1px solid #b2cdc74d;
+  padding-top: 10px;
+  color: #def4a8;
+  font-size: 12px;
+}
+
+.journey-actions {
+  margin-top: 26px;
+}
+
+@media (max-width: 700px) {
+  .growth-directory {
+    padding-bottom: 44px;
+  }
+
+  .growth-cover, .journey-record {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .growth-cover-copy p {
+    font-size: 14px;
+  }
+
+  .journey-heading {
+    padding: 22px 0 26px;
+  }
+
+  .journey-heading > p {
+    font-size: 14px;
+  }
+
+  .map-stations {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    height: auto;
+    margin-top: 18px;
+  }
+
+  .map-station:not(:last-child)::after {
+    position: absolute;
+    top: 36px;
+    bottom: -5px;
+    left: 17px;
+    border-left: 2px dashed #def4a8;
+    content: "";
+  }
+
+  .map-track {
+    display: none;
+  }
+
+  .station-link {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: flex;
+    gap: 10px;
+    width: fit-content;
+    min-height: 48px;
+    align-items: center;
+    transform: none;
+  }
+
+  .station-pin {
+    width: 36px;
+    height: 36px;
+  }
+
+  .journey-records {
+    padding: 38px 0 46px;
+  }
+
+  .journey-timeline {
+    margin-left: 12px;
+    padding-left: 22px;
+  }
+
+  .record-number {
+    top: 16px;
+    left: -37px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-cover-image img {
+    transition: none;
+  }
+}
