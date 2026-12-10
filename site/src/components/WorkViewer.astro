@@ -44,7 +44,7 @@ import '../styles/work-viewer.css';
 
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const openingDuration = 340;
+  const openingDuration = 540;
 
   document.addEventListener('astro:page-load', () => {
     const dialog = document.querySelector<HTMLDialogElement>('.work-viewer');
@@ -74,17 +74,17 @@ import '../styles/work-viewer.css';
       });
       flight.hidden = false;
       const run = flight.animate([frame(from, returning ? 0 : 10), frame(to, returning ? 10 : 0)], {
-        duration: returning ? 360 : openingDuration,
-        easing: 'cubic-bezier(.22, .78, .23, 1)',
+        duration: returning ? 430 : openingDuration,
+        easing: 'cubic-bezier(.38, .04, .2, 1)',
         fill: 'both',
       });
       const fadeFrames = returning
         ? [{ opacity: 0 }, { opacity: 1 }]
-        : [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .44 }, { opacity: 0, offset: 1 }];
+        : [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .37 }, { opacity: 0, offset: 1 }];
       const fade = !returning || fadeIn
         ? flight.animate(fadeFrames, {
-          duration: returning ? 150 : openingDuration,
-          easing: 'ease-in-out',
+          duration: returning ? 180 : openingDuration,
+          easing: 'cubic-bezier(.42, 0, .22, 1)',
           fill: 'both',
         })
         : undefined;

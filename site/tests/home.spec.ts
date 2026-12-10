@@ -166,7 +166,7 @@ test('work details fade in while the cover is still expanding', async ({ page })
     void details.offsetHeight;
     const animations = [...flight.getAnimations(), ...details.getAnimations()];
     animations.forEach(animation => animation.pause());
-    const frames = [0, 90, 180].map(time => {
+    const frames = [0, 130, 260, 390].map(time => {
       animations.forEach(animation => { animation.currentTime = time; });
       return { width: flight.getBoundingClientRect().width, opacity: Number(getComputedStyle(details).opacity) };
     });
@@ -174,9 +174,11 @@ test('work details fade in while the cover is still expanding', async ({ page })
     return frames;
   });
   expect(samples[1].width).toBeGreaterThan(samples[0].width);
+  expect(samples[2].width - samples[1].width).toBeGreaterThan(samples[1].width - samples[0].width);
+  expect(samples[3].width - samples[2].width).toBeLessThan(samples[2].width - samples[1].width);
   expect(samples[1].opacity).toBeGreaterThan(samples[0].opacity);
   expect(samples[2].opacity).toBeGreaterThan(samples[1].opacity);
-  expect(samples[2].opacity).toBeLessThan(1);
+  expect(samples[3].opacity).toBeLessThan(1);
   await expect(page.getByRole('dialog')).toHaveAttribute('data-phase', 'open');
 });
 
