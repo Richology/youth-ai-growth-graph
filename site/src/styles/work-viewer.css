@@ -208,10 +208,29 @@ html:has(.work-viewer[open]) { overflow: hidden; }
 .work-viewer-content,
 .work-viewer-header { transition: opacity 150ms ease; }
 
-.work-viewer[data-phase=opening] .work-viewer-header,
 .work-viewer[data-phase=closing] .work-viewer-header,
-.work-viewer[data-phase=opening] .work-viewer-content,
 .work-viewer[data-phase=closing] .work-viewer-content { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-viewer[data-phase=opening] .work-screen-hero {
+    animation: work-hero-arrive var(--work-opening-duration) cubic-bezier(.36, 0, .22, 1) both;
+  }
+
+  .work-viewer[data-phase=opening] .work-details-body,
+  .work-viewer[data-phase=opening] .work-viewer-header {
+    animation: work-details-arrive var(--work-opening-duration) cubic-bezier(.3, .05, .22, 1) both;
+  }
+}
+
+@keyframes work-hero-arrive {
+  0%, 32% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes work-details-arrive {
+  from { opacity: .06; }
+  to { opacity: 1; }
+}
 
 .work-screen-hero {
   position: relative;

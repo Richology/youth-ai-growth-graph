@@ -44,12 +44,14 @@ import '../styles/work-viewer.css';
 
 <script>
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const openingDuration = 340;
 
   document.addEventListener('astro:page-load', () => {
     const dialog = document.querySelector<HTMLDialogElement>('.work-viewer');
     if (!dialog || !dialog.showModal || dialog.dataset.ready) return;
     const viewer = dialog;
     viewer.dataset.ready = 'true';
+    viewer.style.setProperty('--work-opening-duration', `${openingDuration}ms`);
 
     const content = viewer.querySelector<HTMLElement>('.work-viewer-content')!;
     const back = viewer.querySelector<HTMLButtonElement>('.work-back')!;
@@ -72,27 +74,27 @@ import '../styles/work-viewer.css';
       });
       flight.hidden = false;
       const run = flight.animate([frame(from, returning ? 0 : 10), frame(to, returning ? 10 : 0)], {
-        duration: returning ? 360 : 430,
+        duration: returning ? 360 : openingDuration,
         easing: 'cubic-bezier(.22, .78, .23, 1)',
         fill: 'both',
       });
-      const appear = fadeIn
-        ? flight.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, fill: 'both' })
+      const fadeFrames = returning
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .44 }, { opacity: 0, offset: 1 }];
+      const fade = !returning || fadeIn
+        ? flight.animate(fadeFrames, {
+          duration: returning ? 150 : openingDuration,
+          easing: 'ease-in-out',
+          fill: 'both',
+        })
         : undefined;
       motion = run;
       await run.finished.catch(() => {});
       if (motion !== run) return false;
-      if (!returning) {
-        viewer.dataset.phase = 'open';
-        const blend = flight.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' });
-        await blend.finished.catch(() => {});
-        blend.cancel();
-        if (motion !== run) return false;
-      }
       flight.hidden = true;
       motion = undefined;
       run.cancel();
-      appear?.cancel();
+      fade?.cancel();
       return true;
     }
 

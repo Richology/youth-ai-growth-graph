@@ -153,6 +153,33 @@ test('work details show verified credits and category-specific ways to try the w
   await expect(page.locator('#film video')).toBeVisible();
 });
 
+test('work details fade in while the cover is still expanding', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/works');
+  await expect(page.locator('.work-viewer')).toHaveAttribute('data-ready', 'true');
+  const card = page.getByRole('link', { name: '全屏查看遗星远征' });
+  await card.scrollIntoViewIfNeeded();
+  const samples = await card.evaluate((anchor: HTMLAnchorElement) => {
+    anchor.click();
+    const flight = document.querySelector<HTMLElement>('.work-viewer-flight')!;
+    const details = document.querySelector<HTMLElement>('.work-viewer .work-details-body')!;
+    void details.offsetHeight;
+    const animations = [...flight.getAnimations(), ...details.getAnimations()];
+    animations.forEach(animation => animation.pause());
+    const frames = [0, 90, 180].map(time => {
+      animations.forEach(animation => { animation.currentTime = time; });
+      return { width: flight.getBoundingClientRect().width, opacity: Number(getComputedStyle(details).opacity) };
+    });
+    animations.forEach(animation => animation.play());
+    return frames;
+  });
+  expect(samples[1].width).toBeGreaterThan(samples[0].width);
+  expect(samples[1].opacity).toBeGreaterThan(samples[0].opacity);
+  expect(samples[2].opacity).toBeGreaterThan(samples[1].opacity);
+  expect(samples[2].opacity).toBeLessThan(1);
+  await expect(page.getByRole('dialog')).toHaveAttribute('data-phase', 'open');
+});
+
 test('mobile fullscreen viewer opens and closes all seven cards on the same page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
