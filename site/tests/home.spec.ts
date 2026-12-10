@@ -195,12 +195,24 @@ test('mobile fullscreen viewer opens and closes all seven cards on the same page
   await expect(page).toHaveURL(/\/works\/?$/);
 });
 
-test('Lucas opens in the directory and switches evidence without changing pages', async ({ page }) => {
+test('Lucas follows the scroll and station links without leaving the directory', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/stories');
   const card = page.locator('.story-reveal');
   await card.locator('summary').click();
+  await card.locator('.reveal-panel').evaluate(panel => Promise.all(panel.getAnimations().map(animation => animation.finished)));
   const map = page.getByRole('navigation', { name: '雪道地图' });
   await expect(map.getByRole('link')).toHaveCount(4);
+  const timeline = page.locator('.journey-timeline');
+  await expect(timeline.locator('.journey-record:visible')).toHaveCount(4);
+  await timeline.locator('.record-number').nth(1).evaluate(pin => {
+    window.scrollTo({ top: scrollY + pin.getBoundingClientRect().top - innerHeight * .4, behavior: 'instant' });
+  });
+  await expect(map.getByRole('link', { name: '游戏上线' })).toHaveAttribute('aria-current', 'true');
+  await expect.poll(() => timeline.evaluate(el => parseFloat(el.style.getPropertyValue('--route-fill')))).toBeGreaterThan(0);
+  const tracks = map.locator('[data-track-clip]');
+  await expect(tracks.first()).toHaveAttribute('width', '100');
+  await expect(tracks.last()).toHaveAttribute('width', '0');
 
   for (const [label, title] of [
     ['制作角色', '给滑雪者绑上骨骼'],
@@ -210,8 +222,7 @@ test('Lucas opens in the directory and switches evidence without changing pages'
   ]) {
     await map.getByRole('link', { name: label }).click();
     await expect(map.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'true');
-    await expect(page.locator('.journey-record:visible')).toHaveCount(1);
-    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+    await expect(page.getByRole('heading', { name: title })).toBeInViewport();
     await expect(page).toHaveURL(/\/stories\/?$/);
   }
   await card.getByRole('button', { name: '收起 Lucas 的成长路线' }).click();
@@ -221,6 +232,11 @@ test('Lucas opens in the directory and switches evidence without changing pages'
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/stories/ridgeline');
   await expect(page).toHaveURL(/\/stories\/lucas\/?$/);
+  await page.locator('.record-number').nth(2).evaluate(pin => {
+    window.scrollTo({ top: scrollY + pin.getBoundingClientRect().top - innerHeight * .4, behavior: 'instant' });
+  });
+  await expect(map.getByRole('link', { name: '提交参赛' })).toHaveAttribute('aria-current', 'true');
+  expect(await timeline.evaluate(el => parseFloat(el.style.getPropertyValue('--route-fill')))).toBeGreaterThan(0);
   await map.getByRole('link', { name: '教程改版' }).click();
   await expect(page.locator(':target')).toContainText('SlopeHop');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

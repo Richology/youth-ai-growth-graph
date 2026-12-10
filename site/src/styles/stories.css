@@ -96,12 +96,14 @@
   line-height: 1.85;
 }
 
+.growth-route { display: block; }
+
 .journey-map {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-radius: 18px;
-  padding: clamp(22px, 3.5vw, 42px);
+  padding: clamp(16px, 2.5vw, 28px) clamp(16px, 3.5vw, 42px);
   background: #112c34;
   color: #f6faf6;
 }
@@ -119,23 +121,23 @@
 }
 
 .map-header h2 {
-  font-size: 26px;
-}
-
-.map-header p, .map-footer {
-  color: #d1e3df;
-  font-size: 13px;
+  font-size: clamp(20px, 2.3vw, 26px);
 }
 
 .map-header p {
   margin-top: 5px;
+  color: #d1e3df;
+  font-size: 13px;
 }
+
+.map-course { position: relative; }
 
 .map-stations {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  height: 184px;
+  height: 116px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -161,14 +163,35 @@
 
 .map-track path {
   fill: none;
-  stroke: #def4a8;
-  stroke-width: 2;
-  stroke-dasharray: 5 7;
   stroke-linecap: round;
 }
 
-.map-station:nth-child(even) .map-track {
-  transform: scaleY(-1);
+.map-track-base {
+  stroke: #e7f5ea71;
+  stroke-width: 2;
+  stroke-dasharray: 4 7;
+}
+
+.map-track-fill {
+  stroke: #def4a8;
+  stroke-width: 3;
+}
+
+.map-rider {
+  position: absolute;
+  display: none;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #fff1d3;
+  border-radius: 50%;
+  background: #f4aa66;
+  box-shadow: 0 0 13px #f4aa66;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.map-rider[style] {
+  display: block;
 }
 
 .station-link {
@@ -197,6 +220,7 @@
   font-size: 13px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+  transition: background 200ms, color 200ms;
 }
 
 .station-name {
@@ -207,7 +231,7 @@
   font-weight: 700;
 }
 
-.station-link:is(:hover, :focus-visible) .station-pin {
+.station-link:is([aria-current], :hover, :focus-visible) .station-pin {
   background: #def4a8;
   color: #112c34;
 }
@@ -215,12 +239,6 @@
 .journey-map a:focus-visible, .growth-cover:focus-visible {
   outline: 2px solid #def4a8;
   outline-offset: 3px;
-}
-
-.map-footer {
-  margin-top: 11px;
-  padding-top: 13px;
-  border-top: 1px solid #b2cdc74d;
 }
 
 .journey-records {
@@ -238,9 +256,29 @@
   gap: 20px;
   margin-left: 20px;
   padding: 0 0 0 30px;
-  border-left: 1px solid #b4c7c2;
+  border-left: 1px solid transparent;
   list-style: none;
 }
+
+.journey-timeline::before,
+.journey-timeline::after {
+  position: absolute;
+  top: var(--route-start, 30px);
+  left: 0;
+  width: 3px;
+  height: var(--route-length, calc(100% - 60px));
+  border-radius: 99px;
+  background: #c8d9d2;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.journey-timeline::after {
+  height: var(--route-fill, 0px);
+  background: #258375;
+}
+
+.journey-timeline > li { position: relative; z-index: 1; }
 
 .journey-record {
   position: relative;
@@ -252,8 +290,11 @@
   border-radius: 14px;
   background: #fff;
   padding: clamp(18px, 3vw, 36px);
-  scroll-margin-top: 20px;
+  scroll-margin-top: var(--milestone-scroll-offset, 16px);
+  transition: border-color 230ms;
 }
+
+.journey-record[data-current] { border-color: #76a294; }
 
 .journey-record:target {
   outline: 2px solid #2c6b60;
@@ -274,6 +315,29 @@
   color: #1d554f;
   font-size: 12px;
   font-weight: 800;
+  transition: background 230ms, color 230ms;
+}
+
+.journey-record[data-current] .record-number {
+  border-color: #17695d;
+  background: #17695d;
+  color: #fff;
+}
+
+@media (min-width: 761px) and (min-height: 680px) {
+  .growth-route { --milestone-scroll-offset: 214px; }
+  .journey-map { position: sticky; z-index: 2; top: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey-record[data-seen] :is(.record-copy, .record-evidence) {
+    animation: milestone-arrive 340ms cubic-bezier(.2, .75, .26, 1) both;
+  }
+}
+
+@keyframes milestone-arrive {
+  from { opacity: .48; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
 }
 
 .record-copy p {
@@ -390,41 +454,20 @@
   }
 
   .map-stations {
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    height: auto;
-    margin-top: 18px;
-  }
-
-  .map-station:not(:last-child)::after {
-    position: absolute;
-    top: 36px;
-    bottom: -5px;
-    left: 17px;
-    border-left: 2px dashed #def4a8;
-    content: "";
-  }
-
-  .map-track {
-    display: none;
+    height: 92px;
   }
 
   .station-link {
-    position: relative;
-    top: auto;
-    left: auto;
-    display: flex;
-    gap: 10px;
-    width: fit-content;
-    min-height: 48px;
-    align-items: center;
-    transform: none;
+    top: calc(var(--station-height) - 17px);
+    gap: 4px;
   }
 
   .station-pin {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
+
+  .station-name { padding: 2px 3px; font-size: 11px; }
 
   .journey-records {
     padding: 38px 0 46px;
@@ -444,18 +487,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .growth-cover-image img {
+  .growth-cover-image img, .station-pin, .journey-record, .record-number {
     transition: none;
   }
+
+  .map-rider { visibility: hidden; }
 }
 
 .story-reveal {
   --story-pad: clamp(16px, 3.25vw, 40px);
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid #112c34;
   border-radius: 18px;
   background: #fff;
 }
+
+.story-reveal > .reveal-panel { overflow: clip; }
 
 .story-reveal .growth-cover { border-radius: 0; }
 
@@ -512,12 +559,7 @@
   margin: 0 var(--story-pad) var(--story-pad);
 }
 
-.growth-route-inline .station-link[aria-current=true] .station-pin {
-  background: #def4a8;
-  color: #112c34;
-}
-
-.growth-route-inline .journey-record:focus { outline: 2px solid #2c6b60; }
+.journey-record:focus-visible { outline: 2px solid #2c6b60; }
 
 .story-compact .growth-cover-image { aspect-ratio: 2.9; }
 .story-compact .growth-cover-copy { padding: clamp(18px, 3vw, 36px); }
@@ -526,6 +568,6 @@
 @media (max-width: 700px) {
   .story-compact .growth-cover-image { aspect-ratio: 2.05; }
   .story-route .journey-map { padding: 18px; }
-  .growth-route-inline .journey-timeline { padding-left: 16px; }
-  .growth-route-inline .record-number { left: -31px; }
+  .story-route .journey-timeline { padding-left: 16px; }
+  .story-route .record-number { left: -31px; }
 }
