@@ -280,8 +280,8 @@ html:has(.work-viewer[open]) { overflow: hidden; }
 
 .work-hero-action:hover { background: #1d4651; }
 .work-hero-action:focus-visible { outline-color: #dcf1e9; }
-.work-hero-play { background: #eff9f4; color: #143a36; }
-.work-hero-play:hover { background: #d6f1e7; }
+.work-hero-primary { background: #eff9f4; color: #143a36; }
+.work-hero-primary:hover { background: #d6f1e7; }
 .work-screen-note { margin-top: 13px; color: #d6e6e5; font-size: 12px; }
 
 .work-viewer-flight {

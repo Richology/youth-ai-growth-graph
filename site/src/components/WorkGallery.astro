@@ -20,21 +20,56 @@ const categories = ['全部', '游戏', '工具', 'AI短剧', '播客'];
 </work-gallery>
 
 <script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll<HTMLElement>('work-gallery').forEach(gallery => {
       if (gallery.dataset.enhanced) return;
       gallery.dataset.enhanced = 'true';
       const buttons = gallery.querySelectorAll<HTMLButtonElement>('[data-filter]');
-      const cards = gallery.querySelectorAll<HTMLElement>('.portfolio-card');
+      const cards = [...gallery.querySelectorAll<HTMLElement>('.portfolio-card')];
       const count = gallery.querySelector<HTMLElement>('.work-count')!;
+      let filterAnimations: Animation[] = [];
+
       buttons.forEach(button => button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        const animate = !reducedMotion.matches && typeof gallery.animate === 'function';
+        const previousBounds = new Map<HTMLElement, DOMRect>();
+        if (animate) {
+          cards.filter(card => !card.hidden).forEach(card => {
+            previousBounds.set(card, card.getBoundingClientRect());
+          });
+        }
+        filterAnimations.forEach(animation => animation.cancel());
+        filterAnimations = [];
+
         buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-        let visible = 0;
         cards.forEach(card => {
           card.hidden = button.dataset.filter !== '全部' && card.dataset.category !== button.dataset.filter;
-          if (!card.hidden) visible++;
         });
-        count.textContent = `共 ${visible} 项作品`;
+        const visible = cards.filter(card => !card.hidden);
+        count.textContent = `共 ${visible.length} 项作品`;
+        if (!animate) return;
+
+        visible.forEach(card => {
+          const previous = previousBounds.get(card);
+          if (!previous || previous.bottom <= 0 || previous.top >= window.innerHeight) {
+            filterAnimations.push(card.animate([{ opacity: .65 }, { opacity: 1 }], {
+              duration: 230, easing: 'ease-out',
+            }));
+            return;
+          }
+
+          const next = card.getBoundingClientRect();
+          const x = previous.left - next.left;
+          const y = previous.top - next.top;
+          if (x || y) {
+            filterAnimations.push(card.animate([
+              { transform: `translate(${x}px, ${y}px)` },
+              { transform: 'translate(0, 0)' },
+            ], { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)' }));
+          }
+        });
       }));
     });
   });

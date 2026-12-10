@@ -131,6 +131,10 @@ test('work details show verified credits and category-specific ways to try the w
   await page.goto('/works');
   await page.getByRole('link', { name: '全屏查看遗星远征' }).click();
   const game = page.getByRole('dialog', { name: '遗星远征' });
+  const play = game.getByRole('link', { name: '在 Yoooov 试玩' });
+  await expect(play).toBeInViewport();
+  await expect(play).toHaveAttribute('href', 'https://yoooov.com/game/game4');
+  await expect(play).toHaveAttribute('target', '_blank');
   await game.getByRole('button', { name: '查看作品介绍' }).click();
   await expect(game.getByRole('heading', { name: '作品介绍' })).toBeFocused();
   await expect(game.getByRole('region', { name: '作者' })).toContainText('李硌维');
@@ -151,6 +155,34 @@ test('work details show verified credits and category-specific ways to try the w
   await page.goto('/works/mercury-letter#film');
   await expect(page.getByRole('heading', { name: '作品介绍' })).toBeVisible();
   await expect(page.locator('#film video')).toBeVisible();
+});
+
+test('work filters move visible cards and skip motion when requested', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 1600 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/works');
+  const card = page.getByRole('link', { name: '全屏查看Bili Tagger' });
+  const tool = page.getByRole('button', { name: /^工具/ });
+  const movement = await tool.evaluate(button => {
+    const card = document.querySelector<HTMLElement>('[data-work="bili-tagger"]')!;
+    const before = card.getBoundingClientRect().top;
+    (button as HTMLButtonElement).click();
+    const motion = card.getAnimations().find(animation => animation.effect instanceof KeyframeEffect);
+    if (!motion) return null;
+    motion.currentTime = 0;
+    const start = card.getBoundingClientRect().top;
+    motion.finish();
+    return { before, start, end: card.getBoundingClientRect().top };
+  });
+  expect(movement?.start).toBeCloseTo(movement!.before, 0);
+  expect(movement?.end).toBeLessThan(movement!.start);
+  await expect(page.getByRole('status')).toHaveText('共 1 项作品');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.getByRole('button', { name: /^全部/ }).click();
+  await tool.click();
+  expect(await card.evaluate(element => element.getAnimations().length)).toBe(0);
+  await expect(page.locator('.portfolio-card:visible')).toHaveCount(1);
 });
 
 test('work details and gallery crossfade continuously during expansion and return', async ({ page }) => {

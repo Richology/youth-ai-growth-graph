@@ -21,13 +21,23 @@ import '../styles/work-viewer.css';
           <p class="work-screen-category">{work.category}</p>
           <h2 id="work-viewer-title">{work.title}</h2>
           <div class="work-screen-actions">
+            {(work.category === '游戏' || work.category === '工具') && (
+              <a
+                class="work-hero-action work-hero-primary"
+                href={work.playUrl ?? work.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {work.category === '游戏' ? '在 Yoooov 试玩' : work.action} <span aria-hidden="true">↗</span>
+              </a>
+            )}
             {work.category === 'AI短剧' && (
-              <button type="button" class="work-hero-action work-hero-play" data-work-jump="experience">
+              <button type="button" class="work-hero-action work-hero-primary" data-work-jump="experience">
                 <span aria-hidden="true">▶</span> 播放短剧
               </button>
             )}
             {work.category === '播客' && (
-              <button type="button" class="work-hero-action work-hero-play" data-work-jump="experience">
+              <button type="button" class="work-hero-action work-hero-primary" data-work-jump="experience">
                 收听第一期 <span aria-hidden="true">↓</span>
               </button>
             )}
