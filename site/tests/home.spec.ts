@@ -111,8 +111,13 @@ test('film expands to fill the page and returns to the filtered card', async ({ 
   expect(bounds?.height).toBeCloseTo(page.viewportSize()!.height, 0);
   const video = dialog.locator('video');
   const player = await video.elementHandle();
-  await video.evaluate(async (el: HTMLVideoElement) => { el.muted = true; await el.play(); });
+  await video.evaluate((el: HTMLVideoElement) => { el.muted = true; });
+  await dialog.getByRole('button', { name: '播放短剧' }).click();
+  await expect(video).toBeInViewport();
+  await expect(dialog.getByRole('heading', { name: '观看短剧' })).toBeFocused();
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0);
   expect(await video.evaluate((el: HTMLVideoElement) => el.duration)).toBeGreaterThan(85);
+  expect(await dialog.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
   await dialog.getByRole('button', { name: '返回查看更多作品' }).click();
   await expect(dialog).toBeHidden();
   expect(await player!.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
@@ -120,6 +125,32 @@ test('film expands to fill the page and returns to the filtered card', async ({ 
   expect(await card.boundingBox()).toEqual(original);
   await expect(page.getByRole('button', { name: /^AI短剧/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/\/works\/?$/);
+});
+
+test('work details show verified credits and category-specific ways to try the work', async ({ page }) => {
+  await page.goto('/works');
+  await page.getByRole('link', { name: '全屏查看遗星远征' }).click();
+  const game = page.getByRole('dialog', { name: '遗星远征' });
+  await game.getByRole('button', { name: '查看作品介绍' }).click();
+  await expect(game.getByRole('heading', { name: '作品介绍' })).toBeFocused();
+  await expect(game.getByRole('region', { name: '作者' })).toContainText('李硌维');
+  await expect(game.getByRole('link', { name: '在 Yoooov 开始游戏' })).toHaveAttribute('href', 'https://yoooov.com/game/game4');
+  await game.getByRole('button', { name: '返回查看更多作品' }).click();
+  await expect(game).toBeHidden();
+
+  await page.getByRole('link', { name: '全屏查看岛岛几句' }).click();
+  const podcast = page.getByRole('dialog', { name: '岛岛几句' });
+  await expect(podcast.getByRole('region', { name: '节目主理人' })).toContainText('飞行小象');
+  await podcast.getByRole('button', { name: '收听第一期' }).click();
+  await expect(podcast.getByRole('heading', { name: '收听第一期' })).toBeFocused();
+  await expect(podcast.locator('audio')).toBeInViewport();
+  await expect(podcast.locator('iframe')).toHaveAttribute('src', /xiaoyuzhoufm\.com\/episode\//);
+  await podcast.getByRole('button', { name: '返回查看更多作品' }).click();
+  await expect(page.locator('.work-viewer iframe')).toHaveCount(0);
+
+  await page.goto('/works/mercury-letter#film');
+  await expect(page.getByRole('heading', { name: '作品介绍' })).toBeVisible();
+  await expect(page.locator('#film video')).toBeVisible();
 });
 
 test('mobile fullscreen viewer opens and closes all seven cards on the same page', async ({ page }) => {

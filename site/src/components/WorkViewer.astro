@@ -1,5 +1,5 @@
 ---
-import WorkMedia from './WorkMedia.astro';
+import WorkDetails from './WorkDetails.astro';
 import works from '../data/works.json';
 import '../styles/work-viewer.css';
 ---
@@ -13,18 +13,31 @@ import '../styles/work-viewer.css';
 
 {works.map(work => (
   <template data-work-screen={work.slug}>
-    <article class:list={['work-screen', { 'work-screen-film': work.category === 'AI短剧' }]}>
-      <img class="work-screen-cover" src={work.cover} alt="" width="1440" height="810" />
-      <div class="work-screen-body">
-        {work.category === 'AI短剧' && <WorkMedia work={work} />}
-        <div class="work-screen-copy">
+    <article class:list={['work-screen', { 'work-screen-podcast': work.category === '播客' }]}>
+      <div class="work-screen-hero">
+        <img class="work-screen-cover" src={work.cover} alt="" width="1440" height="810" />
+        <div class="work-screen-body">
           <p class="work-screen-category">{work.category}</p>
           <h2 id="work-viewer-title">{work.title}</h2>
-          <p class="work-screen-description">{work.description}</p>
-          {work.category !== 'AI短剧' && <WorkMedia work={work} />}
-          {work.category !== 'AI短剧' && <p class="work-screen-note">{work.coverNote}</p>}
+          <div class="work-screen-actions">
+            {work.category === 'AI短剧' && (
+              <button type="button" class="work-hero-action work-hero-play" data-work-jump="experience">
+                <span aria-hidden="true">▶</span> 播放短剧
+              </button>
+            )}
+            {work.category === '播客' && (
+              <button type="button" class="work-hero-action work-hero-play" data-work-jump="experience">
+                收听第一期 <span aria-hidden="true">↓</span>
+              </button>
+            )}
+            <button type="button" class="work-hero-action" data-work-jump="intro">
+              查看作品介绍 <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+          <p class="work-screen-note">{work.coverNote}</p>
         </div>
       </div>
+      <WorkDetails work={work} fullscreen />
     </article>
   </template>
 ))}
@@ -45,7 +58,7 @@ import '../styles/work-viewer.css';
     let origin: HTMLAnchorElement | undefined;
     let motion: Animation | undefined;
 
-    async function animateCover(from: DOMRect, to: DOMRect, returning: boolean) {
+    async function animateCover(from: DOMRect, to: DOMRect, returning: boolean, fadeIn = false) {
       flight.getAnimations().forEach(animation => animation.cancel());
       motion = undefined;
       if (reducedMotion.matches || !flight.animate || !to.width || !to.height) {
@@ -63,6 +76,9 @@ import '../styles/work-viewer.css';
         easing: 'cubic-bezier(.22, .78, .23, 1)',
         fill: 'both',
       });
+      const appear = fadeIn
+        ? flight.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, fill: 'both' })
+        : undefined;
       motion = run;
       await run.finished.catch(() => {});
       if (motion !== run) return false;
@@ -76,6 +92,7 @@ import '../styles/work-viewer.css';
       flight.hidden = true;
       motion = undefined;
       run.cancel();
+      appear?.cancel();
       return true;
     }
 
@@ -89,7 +106,8 @@ import '../styles/work-viewer.css';
       viewer.showModal();
       viewer.scrollTop = 0;
       card.dataset.viewing = 'true';
-      if (await animateCover(from, viewer.getBoundingClientRect(), false)) {
+      const hero = content.querySelector<HTMLElement>('.work-screen-hero')!;
+      if (await animateCover(from, hero.getBoundingClientRect(), false)) {
         viewer.dataset.phase = 'open';
       }
     }
@@ -97,11 +115,15 @@ import '../styles/work-viewer.css';
     async function returnToGallery() {
       if (!origin || viewer.dataset.phase === 'closing') return;
       const card = origin;
-      const from = flight.hidden ? viewer.getBoundingClientRect() : flight.getBoundingClientRect();
+      const scrolled = viewer.scrollTop > 8;
+      const hero = content.querySelector<HTMLElement>('.work-screen-hero')!;
+      const from = flight.hidden
+        ? (scrolled ? viewer : hero).getBoundingClientRect()
+        : flight.getBoundingClientRect();
       const to = card.querySelector('.portfolio-image')!.getBoundingClientRect();
       viewer.dataset.phase = 'closing';
-      content.querySelector('video')?.pause();
-      await animateCover(from, to, true);
+      content.querySelectorAll<HTMLMediaElement>('video, audio').forEach(player => player.pause());
+      await animateCover(from, to, true, scrolled);
       delete card.dataset.viewing;
       viewer.close();
       content.replaceChildren();
@@ -117,6 +139,16 @@ import '../styles/work-viewer.css';
         event.preventDefault();
         if (!viewer.open) void openWork(card, template);
       });
+    });
+    content.addEventListener('click', event => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-work-jump]');
+      if (!button) return;
+      const target = content.querySelector<HTMLElement>(`[data-work-${button.dataset.workJump}]`)!;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+      if (button.dataset.workJump === 'experience') {
+        void content.querySelector('video')?.play().catch(() => {});
+      }
     });
     back.addEventListener('click', returnToGallery);
     viewer.addEventListener('cancel', event => {

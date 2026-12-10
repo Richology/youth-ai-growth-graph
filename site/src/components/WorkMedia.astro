@@ -4,7 +4,7 @@ import type works from '../data/works.json';
 interface Props { work: (typeof works)[number] }
 const { work } = Astro.props;
 ---
-{work.category === 'AI短剧' ? (
+{work.category === 'AI短剧' && (
   <div class="work-player">
     <video controls playsinline preload="none" poster={work.cover} aria-label={`播放${work.title}短剧`}>
       <source src={work.url} type="video/mp4" />
@@ -12,11 +12,38 @@ const { work } = Astro.props;
     </video>
     <div class="work-media-caption"><span>约 1 分 30 秒</span><a class="text-link" href={work.url} download>下载短剧 ↓</a></div>
   </div>
-) : (
-  <div class="work-media-caption">
+)}
+
+{work.category === '播客' && (
+  <div class="work-podcast">
+    {work.audioUrl && (
+      <audio controls preload="none" src={work.audioUrl} aria-label={`播放${work.title}第一期`}></audio>
+    )}
+    <iframe
+      src={work.url}
+      title={`${work.title}第一期 · 小宇宙`}
+      loading="lazy"
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      allow="autoplay"
+    ></iframe>
+    <a class="text-link" href={work.url} target="_blank" rel="noopener noreferrer">在小宇宙打开 <span aria-hidden="true">↗</span></a>
+  </div>
+)}
+
+{work.category === '游戏' && (
+  <div class="work-external">
+    <p>Yoooov 的游戏需在原站运行。</p>
+    <a class="button" href={work.playUrl ?? work.url} target="_blank" rel="noopener noreferrer">
+      在 Yoooov 开始游戏 <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+)}
+
+{work.category === '工具' && (
+  <div class="work-external">
+    <p>在作品官网查看功能、下载扩展和安装教程。</p>
     <a class="button" href={work.url} target="_blank" rel="noopener noreferrer">
       {work.action} <span aria-hidden="true">↗</span>
     </a>
-    <span>{work.category === '播客' ? '在小宇宙打开' : '在新标签页打开'}</span>
   </div>
 )}
