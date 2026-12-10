@@ -8,7 +8,7 @@
 | --- | --- |
 | [首页](https://www.itsnot.school/) | PC 优先的导航首页，包含参与计划、学员作品入口和默认显示的 Lucas 成长路线。 |
 | [参与计划](https://www.itsnot.school/programs) | 成长诊断 ¥49、Awakening 六周小组第 000 期 ¥199、一对一导师计划 ¥4,980/月或 ¥59,760/年。咨询信息在当前套餐卡内展开。月付与年付使用现有页面的展示金额。 |
-| [学员作品](https://www.itsnot.school/works) | 7 项作品，筛选时可见卡片平滑归位。点击卡片原地展开为可滚动的全屏详情，首屏可试玩游戏、打开工具、播放短剧或前往收听区，向下查看简介、署名和体验区。左上角「返回查看更多作品」或 Escape 缩回原卡，保留列表位置和筛选状态，并暂停媒体。直接访问 `/works/<slug>` 也可查看同一份内容。 |
+| [学员作品](https://www.itsnot.school/works) | 首屏是七张可点击的海报拼墙，下方列表按类型筛选。点击海报或卡片原地展开为可滚动的全屏详情，首屏可试玩游戏、打开工具、播放短剧或前往收听区，向下查看简介、署名和体验区。左上角「返回查看更多作品」或 Escape 缩回原位，保留列表位置和筛选状态，并暂停媒体。直接访问 `/works/<slug>` 也可查看同一份内容。 |
 | [成长案例](https://www.itsnot.school/stories) | Lucas 的路线随页面直接显示，首页同样如此。左侧纵向雪道的进度和圆点跟随滚动，右侧依次呈现文字和实证素材，节点可以点击定位。参考的是 Marble 首页「Welcome to Marble」的纵向滚动段落。 |
 | [我们怎么做](https://www.itsnot.school/approach) | 单独的栏目页面。 |
 | [试卷版介绍](https://www.itsnot.school/mentor) | 原 v2 创造者计划落地页，已做桌面适配，从导师计划进入。 |
@@ -32,7 +32,7 @@ Lucas 实证集中在 [growth-stories.ts](../../site/src/data/growth-stories.ts)
 | 首页、栏目、独立详情路径 | [site/src/pages](../../site/src/pages/) |
 | 顶部栏与切页动效 | [SiteLayout.astro](../../site/src/layouts/SiteLayout.astro)、[navigation.css](../../site/src/styles/navigation.css) |
 | 套餐金额、权益与咨询入口 | [ProgramCards.astro](../../site/src/components/ProgramCards.astro) |
-| 作品卡、全屏动效与媒体 | [WorkViewer.astro](../../site/src/components/WorkViewer.astro)、[work-viewer.css](../../site/src/styles/work-viewer.css)、[WorkDetails.astro](../../site/src/components/WorkDetails.astro)、[WorkMedia.astro](../../site/src/components/WorkMedia.astro) |
+| 作品海报墙、全屏动效与媒体 | [WorkShowcase.astro](../../site/src/components/WorkShowcase.astro)、[WorkViewer.astro](../../site/src/components/WorkViewer.astro)、[work-viewer.css](../../site/src/styles/work-viewer.css)、[WorkDetails.astro](../../site/src/components/WorkDetails.astro)、[WorkMedia.astro](../../site/src/components/WorkMedia.astro) |
 | Lucas 封面、纵向雪道与记录 | [StoryCard.astro](../../site/src/components/StoryCard.astro)、[GrowthRoute.astro](../../site/src/components/GrowthRoute.astro)、[stories.css](../../site/src/styles/stories.css) |
 | 网站功能回归 | [home.spec.ts](../../site/tests/home.spec.ts) |
 

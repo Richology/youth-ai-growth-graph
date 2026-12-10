@@ -157,14 +157,34 @@ test('work details show verified credits and category-specific ways to try the w
   await expect(page.locator('#film video')).toBeVisible();
 });
 
+test('work posters open in place and the catalog is reachable on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/works');
+  const wall = page.getByRole('region', { name: '学员作品' });
+  await expect(wall.getByRole('link', { name: /^通过海报查看/ })).toHaveCount(7);
+  const poster = wall.getByRole('link', { name: '通过海报查看Bili Tagger' });
+  await expect(poster).toBeInViewport();
+  await poster.click();
+  await expect(page.getByRole('dialog', { name: 'Bili Tagger' })).toBeVisible();
+  await expect(page.locator('.work-viewer')).toHaveAttribute('data-phase', 'open');
+  await page.keyboard.press('Escape');
+  await expect(poster).toBeFocused();
+  await expect(page).toHaveURL(/\/works\/?$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  await wall.getByRole('link', { name: '浏览全部作品' }).click();
+  await expect(page).toHaveURL(/#work-catalog$/);
+  await expect(page.getByRole('group', { name: '按作品类型筛选' })).toBeInViewport();
+});
+
 test('work filters move visible cards and skip motion when requested', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 1600 });
+  await page.setViewportSize({ width: 1280, height: 1920 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/works');
   const card = page.getByRole('link', { name: '全屏查看Bili Tagger' });
   const tool = page.getByRole('button', { name: /^工具/ });
   const movement = await tool.evaluate(button => {
-    const card = document.querySelector<HTMLElement>('[data-work="bili-tagger"]')!;
+    const card = document.querySelector<HTMLElement>('.portfolio-card[data-work="bili-tagger"]')!;
     const before = card.getBoundingClientRect().top;
     (button as HTMLButtonElement).click();
     const motion = card.getAnimations().find(animation => animation.effect instanceof KeyframeEffect);

@@ -104,7 +104,7 @@ import '../styles/work-viewer.css';
 
     async function openWork(card: HTMLAnchorElement, template: HTMLTemplateElement) {
       const image = card.querySelector('img')!;
-      const from = card.querySelector('.portfolio-image')!.getBoundingClientRect();
+      const from = card.querySelector('[data-work-cover]')!.getBoundingClientRect();
       origin = card;
       flightImage.src = image.currentSrc || image.src;
       content.replaceChildren(template.content.cloneNode(true));
@@ -140,7 +140,7 @@ import '../styles/work-viewer.css';
       const from = flight.hidden
         ? (scrolled ? viewer : hero).getBoundingClientRect()
         : flight.getBoundingClientRect();
-      const to = card.querySelector('.portfolio-image')!.getBoundingClientRect();
+      const to = card.querySelector('[data-work-cover]')!.getBoundingClientRect();
       const initialOpacity = flight.hidden ? 0 : Number(getComputedStyle(flight).opacity);
       viewer.dataset.phase = 'closing';
       content.querySelectorAll<HTMLMediaElement>('video, audio').forEach(player => player.pause());

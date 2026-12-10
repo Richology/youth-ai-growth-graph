@@ -2,12 +2,10 @@
 import WorkViewer from '../../components/WorkViewer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import WorkGallery from '../../components/WorkGallery.astro';
+import WorkShowcase from '../../components/WorkShowcase.astro';
 ---
 <SiteLayout title="学员作品" description="7 项作品：4 个游戏、1 个工具、1 部 AI 短剧、1 个播客。">
-  <header class="page-heading">
-    <h1>学员作品</h1>
-    <p>点开作品，往下看介绍和作者、体验游戏、看短剧或听播客。</p>
-  </header>
-  <WorkGallery />
+  <WorkShowcase />
+  <WorkGallery id="work-catalog" />
   <WorkViewer slot="overlay" />
 </SiteLayout>

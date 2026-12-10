@@ -1,9 +1,12 @@
 ---
 import WorkCard from './WorkCard.astro';
 import works from '../data/works.json';
+
+interface Props { id?: string }
+const { id } = Astro.props;
 const categories = ['全部', '游戏', '工具', 'AI短剧', '播客'];
 ---
-<work-gallery>
+<work-gallery id={id} tabindex={id ? '-1' : undefined}>
   <div class="portfolio-toolbar">
     <div class="work-filters" role="group" aria-label="按作品类型筛选">
       {categories.map((category, index) => (

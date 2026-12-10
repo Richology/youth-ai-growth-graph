@@ -14,7 +14,7 @@ const { work, featured = false } = Astro.props;
   aria-haspopup="dialog"
   aria-label={`全屏查看${work.title}`}
 >
-  <span class="portfolio-image">
+  <span class="portfolio-image" data-work-cover>
     <img
       src={work.cover}
       alt=""
