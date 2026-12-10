@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "lost-star-expedition",
+    "number": "01",
+    "title": "遗星远征",
+    "category": "游戏",
+    "description": "穿越地牢，驾驶飞船奔赴未知星球。采集资源、对抗异形、合成装备，在探索与生存中开启星际远征。",
+    "url": "https://yoooov.cn/work/game4",
+    "cover": "/portfolio/lost-star-expedition.webp",
+    "coverNote": "AI 生成宣传插画 · 非实机截图",
+    "action": "开始游戏"
+  },
+  {
+    "slug": "rhythm-world",
+    "number": "02",
+    "title": "音律世界",
+    "category": "游戏",
+    "description": "跟随节拍畅快打歌，收集道具升级录音室与舞台，和初音未来一起，从小小空地走向闪耀的音乐会。",
+    "url": "https://yoooov.cn/work/game10",
+    "cover": "/portfolio/rhythm-world.webp",
+    "coverNote": "AI 生成宣传插画 · 非实机截图",
+    "action": "开始游戏"
+  },
+  {
+    "slug": "space-hopper",
+    "number": "03",
+    "title": "Space Hopper",
+    "category": "游戏",
+    "description": "操控小球跃过星海中的悬浮平台，收集能量水晶，在跳跃与冲刺间找准落点，挑战反应与空间判断。",
+    "url": "https://yoooov.com/game/spacehopper",
+    "cover": "/portfolio/space-hopper.webp",
+    "coverNote": "AI 生成宣传插画 · 非实机截图",
+    "action": "开始游戏"
+  },
+  {
+    "slug": "word-world",
+    "number": "04",
+    "title": "单词创世界",
+    "category": "游戏",
+    "description": "在像素海岛上探索，用单词输入迎接挑战，收集资源、合成道具，让英语练习变成一场创造世界的冒险。",
+    "url": "https://yoooov.com/game/game",
+    "cover": "/portfolio/word-world.webp",
+    "coverNote": "AI 生成宣传插画 · 非实机截图",
+    "action": "开始游戏"
+  },
+  {
+    "slug": "bili-tagger",
+    "number": "05",
+    "title": "Bili Tagger",
+    "category": "工具",
+    "description": "为B站视频添加专属标签，按标签搜索、整理合集，还能云端同步，让神作、宝藏与二刷清单井井有条。",
+    "url": "https://bilitag.top",
+    "cover": "/portfolio/bili-tagger.webp",
+    "coverNote": "AI 生成宣传插画 · 非实机截图",
+    "action": "打开工具"
+  },
+  {
+    "slug": "mercury-letter",
+    "number": "06",
+    "title": "水星来信",
+    "category": "AI短剧",
+    "description": "一个孤独的男孩翻开星球图册，向遥远的水星轻声问好。日常的寂静里，藏着对陪伴与回应的期待。",
+    "url": "/portfolio/mercury-letter.mp4",
+    "cover": "/portfolio/mercury-letter.webp",
+    "coverNote": "短剧画面",
+    "action": "观看短剧"
+  },
+  {
+    "slug": "island-talks",
+    "number": "07",
+    "title": "岛岛几句",
+    "category": "播客",
+    "description": "在真诚对谈中聊职业选择、创业经历与自我成长，听不同人生的本事与心事，探索不断更新自己的可能。",
+    "url": "https://www.xiaoyuzhoufm.com/episode/6a30096e43a22a6955844931",
+    "cover": "/portfolio/island-talks.webp",
+    "coverNote": "节目分享封面",
+    "action": "收听第一期"
+  }
+]

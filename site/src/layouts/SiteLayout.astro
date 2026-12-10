@@ -1,0 +1,29 @@
+---
+import '../styles/home.css';
+import '../styles/pages.css';
+interface Props { title: string; description?: string; }
+const { title, description = '用 AI 做真实项目的青少年创造者计划。探索参与方式，体验做出来的作品。' } = Astro.props;
+const path = Astro.url.pathname;
+const tabs = [{href:'/programs',label:'参与计划'}, {href:'/works',label:'学员作品'}, {href:'/stories',label:'成长案例'}, {href:'/approach',label:'我们怎么做'}];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} /><meta name="theme-color" content="#f7f8f5" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" /><title>{title} · It's Not School</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="site-wrap">
+      <header class="home-header">
+        <a class="home-brand" href="/" aria-label="It's Not School 首页">itsnot<span>.</span>school<i aria-hidden="true"></i></a>
+        <nav aria-label="主导航">{tabs.map(tab => <a href={tab.href} aria-current={path.startsWith(tab.href) ? 'page' : undefined}>{tab.label}</a>)}</nav>
+        <a class="button header-cta" href="/programs">选择参与方式 <span aria-hidden="true">↗</span></a>
+      </header>
+      <main id="main"><slot /></main>
+      <footer class="home-footer"><a href="/" class="footer-wordmark">It's Not School.</a><nav aria-label="页脚导航"><a href="/about">认识导师安瑟</a><a href="/faq">家长常见问题</a><a href="/contact#cooperation">机构合作</a><a href="/contact">隐私与联系</a></nav><span class="copyright">© Richology</span></footer>
+    </div>
+  </body>
+</html>

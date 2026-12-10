@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import works from '../../data/works.json';
+const categories = ['全部','游戏','工具','AI短剧','播客'];
+---
+<SiteLayout title="学员作品" description="7 项作品：4 个游戏、1 个工具、1 部 AI 短剧、1 个播客。打开作品，体验做出来的东西。">
+  <header class="page-heading"><p class="section-label">THE WORK / 学员作品</p><h1>想法，各有各的样子。</h1><p>可以玩、可以用、可以看、可以听。<br />打开一个作品，看看它把什么变成了现实。</p></header>
+  <div class="portfolio-toolbar"><div class="work-filters" role="group" aria-label="按作品类型筛选">{categories.map((category,index)=><button type="button" data-filter={category} aria-pressed={index===0}>{category}<span>{category==='全部' ? works.length : works.filter(w=>w.category===category).length}</span></button>)}</div><p id="work-count" role="status">共 7 项作品</p></div>
+  <section class="portfolio-grid" aria-label="作品列表">{works.map(work=><WorkCard work={work}/>)}</section>
+  <aside class="page-callout"><div><p class="section-label">YOUR NEXT PROJECT</p><h2>下一件作品，可以从你的想法开始。</h2></div><a class="button" href="/programs">看看参与方式 ↗</a></aside>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      const category = button.dataset.filter;
+      buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      let count=0;
+      document.querySelectorAll<HTMLElement>('.portfolio-card').forEach(card=>{card.hidden=category!=='全部'&&card.dataset.category!==category;if(!card.hidden)count++;});
+      document.querySelector('#work-count')!.textContent=`共 ${count} 项作品`;
+    }));
+  </script>
+</SiteLayout>

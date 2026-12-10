@@ -1,112 +1,14 @@
 ---
-import '../styles/home.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import works from '../data/works.json';
+const featured = works[0];
 ---
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="用 AI 做真实项目的青少年创造者计划。探索六周小组与一对一导师计划，看看学员做出来的作品。" />
-  <meta name="theme-color" content="#f7f8f5" />
-  <link rel="icon" href="/favicon.svg" />
-  <title>It's Not School · 把想做的作品，真的做出来</title>
-</head>
-<body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
-  <div class="site-wrap">
-    <header class="home-header">
-      <a class="home-brand" href="/" aria-label="It's Not School 首页">itsnot<span>.</span>school<i aria-hidden="true"></i></a>
-      <nav aria-label="主导航">
-        <a href="#programs">参与计划</a>
-        <a href="/mentor#time">学员作品</a>
-        <a href="/mentor#tear">成长案例</a>
-        <a href="/mentor#pro">我们怎么做</a>
-      </nav>
-      <a class="button header-cta" href="#programs">选择参与方式 <span aria-hidden="true">↗</span></a>
-    </header>
-
-    <main id="main">
-      <section class="home-hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span>用 AI 做真实项目的青少年创造者计划</p>
-          <h1 id="hero-title">把你想做的作品，<br />真的<span class="underline">做出来。</span></h1>
-          <p class="hero-description">带着想法或半成品来。自己动手做一版，<br class="desktop-break" />找真实用户试用，再根据反馈改一版。</p>
-          <div class="hero-actions">
-            <a class="button" href="#programs">探索参与计划 <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="/mentor#time">先看学员作品 <span aria-hidden="true">→</span></a>
-          </div>
-          <p class="hero-note">从一个自己的想法，到一个能打开的作品。</p>
-        </div>
-        <article class="featured-work">
-          <div class="feature-label"><span>学员作品 / SELECTED WORK</span><span>01</span></div>
-          <a class="work-image" href="https://ridgeline.scriptlabs.ca" target="_blank" rel="noopener noreferrer" aria-label="打开 RidgeLine 滑雪游戏（新窗口）">
-            <img src="/home-v2/img/ridgeline.jpg" alt="RidgeLine 3D 滑雪游戏，滑雪者正滑向山间雪屋" width="1500" height="942" fetchpriority="high" />
-            <span class="open-work" aria-hidden="true">打开作品 ↗</span>
-          </a>
-          <div class="work-details">
-            <div class="work-title"><h2>RidgeLine</h2><span>3D 滑雪游戏</span></div>
-            <p>一个 12 岁的孩子，做了一款 30 关的滑雪游戏。</p>
-            <div class="work-links"><a href="https://ridgeline.scriptlabs.ca" target="_blank" rel="noopener noreferrer">玩一下 <span aria-hidden="true">↗</span></a><a href="/mentor#tear">看这个作品的起点 <span aria-hidden="true">→</span></a></div>
-          </div>
-        </article>
-      </section>
-
-      <section class="programs" id="programs" aria-labelledby="program-title">
-        <div class="section-heading"><div><p class="section-label">FIND YOUR WAY IN</p><h2 id="program-title">两种参与方式</h2></div><button class="text-link" data-open="compare">比较两种参与方式 <span aria-hidden="true">↗</span></button></div>
-        <div class="program-grid">
-          <article class="program-card group-card">
-            <div class="card-top"><span class="program-number">01 / 一起开始</span><span class="tag">六周小组</span></div>
-            <h3>Awakening<span>一起把第一版做出来。</span></h3>
-            <p>同伴共创 · 每周线上周会</p>
-            <div class="card-bottom"><button class="card-link" data-open="awakening">看本期介绍与申请 <span aria-hidden="true">↗</span></button><span class="cohort">第 000 期 <b>¥199</b></span></div>
-          </article>
-          <article class="program-card mentor-card">
-            <div class="card-top"><span class="program-number">02 / 持续深入</span><span class="tag">1 对 1</span></div>
-            <h3>导师计划<span>沿着自己的目标往前走。</span></h3>
-            <p>围绕个人目标持续推进 · 私下深度反馈</p>
-            <div class="card-bottom"><a class="card-link" href="/mentor">看导师计划与申请诊断 <span aria-hidden="true">↗</span></a><span class="mentor-mark" aria-hidden="true">1:1</span></div>
-          </article>
-        </div>
-      </section>
-
-      <nav class="explore-grid" aria-label="继续探索">
-        <a href="/mentor#time"><div><h2>学员作品</h2><span aria-hidden="true">↗</span></div><p>看看想法变成作品后的样子</p><span class="explore-index">01 / WORKS</span></a>
-        <a href="/mentor#tear"><div><h2>成长案例</h2><span aria-hidden="true">↗</span></div><p>从一个真实作品，回看它的起点</p><span class="explore-index">02 / STORIES</span></a>
-        <a href="/mentor#pro"><div><h2>我们怎么做</h2><span aria-hidden="true">↗</span></div><p>了解协作方式、导师支持和日常</p><span class="explore-index">03 / APPROACH</span></a>
-      </nav>
-      <aside class="graph-strip"><p><span aria-hidden="true">✳</span> 好奇这些项目背后，长出了什么能力？</p><a href="/graph?view=terrain">探索成长图谱 <span aria-hidden="true">↗</span></a></aside>
-    </main>
-
-    <footer class="home-footer"><span class="footer-wordmark">It's Not School.</span><nav aria-label="页脚导航"><a href="/mentor#mentor">认识导师安瑟</a><button data-open="faq">家长常见问题</button><button data-open="cooperation">机构合作</button><button data-open="privacy">隐私与联系</button></nav><span class="copyright">© Richology</span></footer>
-  </div>
-
-  <dialog id="info-dialog" aria-labelledby="dialog-title">
-    <button class="dialog-close" aria-label="关闭弹窗">×</button>
-    <p class="section-label">IT'S NOT SCHOOL</p>
-    <h2 id="dialog-title"></h2>
-    <div id="dialog-body"></div>
-    <form method="dialog"><button class="button dialog-done">知道了 <span aria-hidden="true">↗</span></button></form>
-  </dialog>
-  <template id="content-awakening"><p class="dialog-lead">六周，和同伴一起，把自己的想法往前推一步。</p><ul class="dialog-list"><li>同伴共创</li><li>每周线上周会</li><li>第 000 期 · ¥199</li></ul><p>扫码联系安瑟，咨询本期时间、参与要求与申请方式。请备注「Awakening 六周小组」。</p><img class="contact-qr" src="/home-v2/img/anse/wechat.jpg" alt="安瑟的微信二维码" width="1083" height="1464" /></template>
-  <template id="content-compare"><div class="compare-grid"><div><h3>Awakening</h3><p>六周小组</p><p>同伴共创、每周线上周会。适合想和同伴一起开始做一版的你。</p></div><div><h3>1 对 1 导师计划</h3><p>围绕个人目标持续推进</p><p>一对一沟通、私下深度反馈。带着自己的想法或正在做的项目来。</p><a class="text-link" href="/mentor">了解导师计划 →</a></div></div></template>
-  <template id="content-faq"><div class="faq-item"><h3>还没有完整的想法，可以来吗？</h3><p>可以先联系导师，聊聊兴趣、目前的尝试，以及想解决的问题。</p></div><div class="faq-item"><h3>作品由谁来做？</h3><p>由孩子自己动手完成。导师提供反馈、一起讨论方向。</p></div><div class="faq-item"><h3>怎么了解一对一计划？</h3><p>查看导师计划，了解工具、协作方式、导师经历和参与费用。</p><a class="text-link" href="/mentor">查看导师计划 →</a></div></template>
-  <template id="content-cooperation"><p class="dialog-lead">一起给真实项目留出空间。</p><p>机构合作请扫码联系安瑟，备注机构名称与想讨论的合作方向。</p><img class="contact-qr" src="/home-v2/img/anse/wechat.jpg" alt="安瑟的微信二维码" width="1083" height="1464" /></template>
-  <template id="content-privacy"><p>本页无需注册，不收集报名信息。咨询和申请通过微信与导师直接沟通。打开外部学员作品后，将进入相应网站。</p><p>如需联系、反馈或提出内容与隐私相关问题，请扫码联系安瑟。</p><img class="contact-qr" src="/home-v2/img/anse/wechat.jpg" alt="安瑟的微信二维码" width="1083" height="1464" /></template>
-  <script>
-    const dialog = document.querySelector<HTMLDialogElement>('#info-dialog')!;
-    const titles: Record<string, string> = { awakening: 'Awakening · 六周小组', compare: '找到适合自己的参与方式', faq: '家长常见问题', cooperation: '机构合作', privacy: '隐私与联系' };
-    document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach(button => {
-      button.addEventListener('click', () => {
-        const key = button.dataset.open!;
-        const template = document.querySelector<HTMLTemplateElement>(`#content-${key}`)!;
-        document.querySelector('#dialog-title')!.textContent = titles[key];
-        document.querySelector('#dialog-body')!.replaceChildren(template.content.cloneNode(true));
-        dialog.showModal();
-        dialog.scrollTop = 0;
-      });
-    });
-    document.querySelector('.dialog-close')!.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
-  </script>
-</body>
-</html>
+<SiteLayout title="把想做的作品，真的做出来">
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><p class="eyebrow"><span aria-hidden="true"></span>用 AI 做真实项目的青少年创造者计划</p><h1 id="hero-title">把你想做的作品，<br />真的<span class="underline">做出来。</span></h1><p class="hero-description">带着想法或半成品来。自己动手做一版，<br class="desktop-break" />找真实用户试用，再根据反馈改一版。</p><div class="hero-actions"><a class="button" href="/programs">探索参与计划 <span aria-hidden="true">↗</span></a><a class="text-link" href="/works">先看学员作品 <span aria-hidden="true">→</span></a></div><p class="hero-note">游戏、工具、影像、播客。做什么，从自己的兴趣出发。</p></div>
+    <article class="featured-work"><div class="feature-label"><span>学员作品 / SELECTED WORK</span><span>{featured.number} / 07</span></div><a class="work-image" href={`/works/${featured.slug}`} aria-label={`查看${featured.title}`}><img src={featured.cover} alt={`${featured.title} AI 宣传封面，非实机截图`} width="1440" height="810" fetchpriority="high" /><span class="open-work" aria-hidden="true">查看作品 ↗</span></a><div class="work-details"><div class="work-title"><h2>{featured.title}</h2><span>{featured.category}</span></div><p>穿越地牢，驾驶飞船奔赴未知星球。</p><div class="work-links"><a href={`/works/${featured.slug}`}>看作品 <span aria-hidden="true">↗</span></a><a href="/works">浏览全部 7 项作品 <span aria-hidden="true">→</span></a></div><p class="cover-credit">AI 生成宣传插画 · 非实机截图</p></div></article>
+  </section>
+  <section class="programs" aria-labelledby="program-title"><div class="section-heading"><div><p class="section-label">FIND YOUR WAY IN</p><h2 id="program-title">两种参与方式</h2></div><a class="text-link" href="/programs">比较两种参与方式 <span aria-hidden="true">↗</span></a></div><div class="program-grid"><article class="program-card group-card"><div class="card-top"><span class="program-number">01 / 一起开始</span><span class="tag">六周小组</span></div><h3>Awakening<span>一起把第一版做出来。</span></h3><p>同伴共创 · 每周线上周会</p><div class="card-bottom"><a class="card-link" href="/programs/awakening">看本期介绍与申请 <span aria-hidden="true">↗</span></a><span class="cohort">第 000 期 <b>¥199</b></span></div></article><article class="program-card mentor-card"><div class="card-top"><span class="program-number">02 / 持续深入</span><span class="tag">1 对 1</span></div><h3>导师计划<span>沿着自己的目标往前走。</span></h3><p>围绕个人目标持续推进 · 私下深度反馈</p><div class="card-bottom"><a class="card-link" href="/programs/mentor">看导师计划与申请诊断 <span aria-hidden="true">↗</span></a><span class="mentor-mark" aria-hidden="true">1:1</span></div></article></div></section>
+  <nav class="explore-grid" aria-label="继续探索"><a href="/works"><div><h2>学员作品</h2><span aria-hidden="true">↗</span></div><p>体验 7 个游戏、工具、影像与声音作品</p><span class="explore-index">01 / WORKS</span></a><a href="/stories"><div><h2>成长案例</h2><span aria-hidden="true">↗</span></div><p>从做出来的东西，看见成长的具体样子</p><span class="explore-index">02 / STORIES</span></a><a href="/approach"><div><h2>我们怎么做</h2><span aria-hidden="true">↗</span></div><p>了解协作方式、导师支持和日常</p><span class="explore-index">03 / APPROACH</span></a></nav>
+  <aside class="graph-strip"><p><span aria-hidden="true">✳</span> 好奇这些项目背后，长出了什么能力？</p><a href="/graph?view=terrain">探索成长图谱 <span aria-hidden="true">↗</span></a></aside>
+</SiteLayout>

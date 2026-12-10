@@ -1,0 +1,8 @@
+---
+interface Props { work: { slug:string; number:string; title:string; category:string; description:string; cover:string; coverNote:string; }; }
+const { work } = Astro.props;
+---
+<article class="portfolio-card" data-category={work.category}>
+  <a class="portfolio-image" href={`/works/${work.slug}`}><img src={work.cover} alt={`${work.title}封面`} width="1440" height="810" loading="lazy" /><span class="portfolio-category">{work.category}</span></a>
+  <div class="portfolio-card-body"><span class="section-label">作品 {work.number}</span><h2><a href={`/works/${work.slug}`}>{work.title} <span aria-hidden="true">↗</span></a></h2><p>{work.description}</p><div class="portfolio-card-bottom"><span>{work.coverNote}</span><a href={`/works/${work.slug}`} aria-label={`查看${work.title}`}>查看作品 <span aria-hidden="true">→</span></a></div></div>
+</article>

@@ -30,17 +30,45 @@ test('mobile landing page keeps pricing and contact form working', async ({ page
 });
 
 
-test('desktop navigation opens program details and keeps the mentor landing page', async ({ page }) => {
+test('each top navigation tab has its own page and the exam is a separate entry', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/');
-  await page.getByRole('button', { name: '看本期介绍与申请' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await expect(page.locator('#dialog-title')).toHaveText('Awakening · 六周小组');
-  await page.getByRole('button', { name: '关闭弹窗' }).click();
-  await page.getByRole('button', { name: '比较两种参与方式' }).click();
-  await expect(page.locator('#dialog-body')).toContainText('1 对 1 导师计划');
-  await page.keyboard.press('Escape');
-  await page.getByRole('link', { name: '看导师计划与申请诊断' }).click();
+  for (const [label, path] of [['参与计划','/programs'],['学员作品','/works'],['成长案例','/stories'],['我们怎么做','/approach']]) {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(path+'/?$'));
+    await expect(page.getByRole('navigation', { name: '主导航' }).getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current','page');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
+  await page.goto('/programs/mentor');
+  await page.getByRole('link', { name: '打开试卷版介绍' }).click();
   await expect(page).toHaveURL(/\/mentor$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('学校不考');
+});
+
+test('portfolio filters all seven projects and opens the short film', async ({ page }) => {
+  await page.goto('/works');
+  await expect(page.locator('.portfolio-card:visible')).toHaveCount(7);
+  await page.getByRole('button', { name: /^游戏/ }).click();
+  await expect(page.locator('.portfolio-card:visible')).toHaveCount(4);
+  await page.getByRole('button', { name: /^工具/ }).click();
+  await expect(page.locator('.portfolio-card:visible')).toHaveCount(1);
+  await expect(page.locator('.portfolio-card:visible')).toContainText('Bili Tagger');
+  await page.getByRole('button', { name: /^AI短剧/ }).click();
+  await page.getByRole('link', { name: '查看水星来信', exact: true }).click();
+  await expect(page).toHaveURL(/\/works\/mercury-letter$/);
+  const video = page.locator('video');
+  await expect(video).toHaveAttribute('controls','');
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.readyState)).toBeGreaterThanOrEqual(1);
+  expect(await video.evaluate((el: HTMLVideoElement) => el.duration)).toBeGreaterThan(85);
+});
+
+test('mobile portfolio stays within the viewport and every project has a detail page', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/works');
+  const links = await page.locator('.portfolio-image').evaluateAll(items => items.map(item => item.getAttribute('href')!));
+  for (const link of links) {
+    await page.goto(link);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });
