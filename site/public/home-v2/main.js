@@ -262,6 +262,8 @@ if (live) {
   gsap.from('.title .ln>span', { yPercent: 112, duration: 1.1, ease: 'power4.out', stagger: .12, delay: .1 });
   gsap.from('[data-hero]', { y: 22, opacity: 0, duration: .9, ease: 'power3.out', stagger: .09, delay: .45 });
   gsap.from('.title-wave path', { strokeDashoffset: 1, duration: .9, ease: 'power2.inOut', delay: 1.05 });
+  // NOT 写完，阅卷的红笔被随手搁到卷面上
+  gsap.from('.pen', { x: 70, y: -28, rotation: 11, opacity: 0, duration: 1, ease: 'power3.out', delay: 2.5 });
 
   $$('[data-reveal]').forEach(el => gsap.from(el, { y: 44, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   $$('[data-lines]').forEach(el => gsap.from($$('.ln>span', el), { yPercent: 115, rotate: 4, transformOrigin: '0 100%', duration: 1.1, ease: 'power4.out', stagger: .1, scrollTrigger: { trigger: el, start: 'top 84%' } }));
@@ -299,45 +301,58 @@ if (live) {
   }
   const C = '50% 50%';
 
-  // 写邮件：零散的碎片排成一封有结构的信，然后收进信封飞出去
+  // 写邮件：零散的纸条飞到信纸上排成一封有结构的信，然后装进信封寄出去
   loop($('#dMail'), (tl, q, h) => {
-    const r = rng(11), fr = q('.frag').map(() => ({ x: (r() - .5) * 200, y: (r() - .5) * 120, rot: (r() - .5) * 160 }));
+    const r = rng(11), fr = q('.frag').map(() => ({ x: (r() - .5) * 230, y: (r() - .5) * 130, rot: (r() - .5) * 150 }));
     tl.call(() => { lit(h, -1); lit(h, 0); }, null, 0)
-      .set(q('#mDoc'), { scale: 1, opacity: 1, svgOrigin: '150 81' }, 0)
-      .set(q('#mEnv'), { opacity: 0, x: 0, y: 0, rotation: 0, scale: .5, svgOrigin: '150 81' }, 0)
+      .set(q('#mDoc'), { scale: 1, opacity: 1 }, 0)
+      .set(q('#mEnv'), { opacity: 0, x: 0, y: 0, rotation: 0, scale: .5, transformOrigin: C }, 0)
       .set(q('#mTrail'), { opacity: 0 }, 0)
-      .fromTo(q('#mSheet'), { opacity: 0 }, { opacity: 1, duration: .4 }, 0)
-      .fromTo(q('.frag'), { x: i => fr[i].x, y: i => fr[i].y, rotation: i => fr[i].rot, opacity: 0, transformOrigin: C }, { opacity: .85, duration: .35, stagger: .04 }, .1)
-      .to(q('.frag'), { x: i => fr[i].x * .82, y: i => fr[i].y * .82 - 6, rotation: i => fr[i].rot * .55, duration: .7, ease: 'sine.inOut' }, .6)
-      .to(q('.frag'), { x: 0, y: 0, rotation: 0, opacity: 1, duration: .8, stagger: .06, ease: 'back.out(1.5)' }, 1.25)
-      .call(() => { lit(h, 0, false); lit(h, 1); }, null, 3.1)
-      .to(q('#mDoc'), { scale: .35, opacity: 0, duration: .4, ease: 'power2.in' }, 3.1)
-      .to(q('#mEnv'), { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)' }, 3.35)
-      .to(q('#mEnv'), { x: -14, rotation: 5, duration: .28 }, 3.9)
-      .to(q('#mTrail'), { opacity: 1, duration: .12 }, 4.18)
-      .to(q('#mEnv'), { x: 150, y: -52, rotation: -16, scale: .6, duration: .5, ease: 'power3.in' }, 4.18)
-      .to(q('#mEnv'), { opacity: 0, duration: .15 }, 4.55)
-      .fromTo(q('#mPing'), { scale: .4, opacity: 1, svgOrigin: '262 40' }, { scale: 3.4, opacity: 0, duration: .8, repeat: 1, immediateRender: false }, 4.6)
+      .fromTo(q('#mSheet'), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .45 }, 0)
+      .fromTo(q('.frag'), { x: i => fr[i].x, y: i => fr[i].y, rotation: i => fr[i].rot, opacity: 0, transformOrigin: C }, { opacity: 1, duration: .35, stagger: .08 }, .1)
+      .to(q('.frag'), { x: i => fr[i].x * .8, y: i => fr[i].y * .8 - 6, rotation: i => fr[i].rot * .5, duration: .7, ease: 'sine.inOut' }, .65)
+      .to(q('.frag'), { x: 0, y: 0, rotation: 0, duration: .7, stagger: .16, ease: 'back.out(1.4)' }, 1.3)
+      .call(() => { lit(h, 0, false); lit(h, 1); }, null, 3.3)
+      .to(q('#mDoc'), { scale: .35, opacity: 0, duration: .4, ease: 'power2.in' }, 3.3)
+      .to(q('#mEnv'), { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)' }, 3.55)
+      .to(q('#mEnv'), { x: -14, rotation: 5, duration: .28 }, 4.1)
+      .to(q('#mTrail'), { opacity: 1, duration: .12 }, 4.38)
+      .to(q('#mEnv'), { x: 170, y: -60, rotation: -16, scale: .6, duration: .5, ease: 'power3.in' }, 4.38)
+      .to(q('#mEnv'), { opacity: 0, duration: .15 }, 4.75)
+      .fromTo(q('#mPing'), { scale: .4, opacity: 1, svgOrigin: '262 40' }, { scale: 3.4, opacity: 0, duration: .8, repeat: 1, immediateRender: false }, 4.8)
       .to({}, { duration: .2 });
   });
 
-  // 每周 1V1：学生先一条条汇报（底下那条线弯弯绕绕），导师再把它拉成一个方向
+  // 每周 1V1：学生的铅笔先在草稿纸上画出弯弯绕绕的一条线，这周做的三件事一张张拍上去；导师的红笔再把它拉成一个方向
   loop($('#dMeet'), (tl, q, h) => {
-    const temp = q('.tc, #tWave, #tLine, #tHead');
+    const wave = q('#tWave')[0], line = q('#tLine')[0], pencil = q('#tPencil')[0], pen = q('#tPen')[0];
+    const WL = wave.getTotalLength(), LL = line.getTotalLength();
+    const P0 = { x: 40, y: 122 }, R0 = { x: 250, y: 92 };   // 两支笔摆在 HTML 里时，笔尖所在的点
+    const s = { w: 0, l: 0 }, temp = q('.tc, .tck, #tWave, #tLine, #tHead');
+    const draw = (path, len, k, el, base) => {
+      const pt = path.getPointAtLength(k * len);
+      gsap.set(el, { x: pt.x - base.x, y: pt.y - base.y });
+      path.style.strokeDashoffset = 1 - k;
+    };
     tl.call(() => { lit(h, -1); lit(h, 0); }, null, 0)
       .set(temp, { opacity: 1 }, 0)
-      .set(q('#tWave, #tLine'), { strokeDashoffset: 1 }, 0)
-      .set(q('#tHead, .tck'), { scale: 0, transformOrigin: C }, 0)
-      .fromTo(q('#tSr'), { scale: 1, opacity: .9, svgOrigin: '40 48' }, { scale: 2, opacity: 0, duration: .85, repeat: 2, ease: 'power1.out' }, .1)
-      .fromTo(q('.tc'), { x: -84, y: i => 24 - i * 22, scale: .3, opacity: 0, transformOrigin: C }, { x: 0, y: 0, scale: 1, opacity: 1, duration: .55, stagger: .5, ease: 'back.out(1.6)' }, .25)
-      .to(q('#tWave'), { strokeDashoffset: 0, duration: 2.2, ease: 'none' }, .3)
-      .call(() => { lit(h, 0, false); lit(h, 1); }, null, 2.8)
-      .fromTo(q('#tMr'), { scale: 1, opacity: .9, svgOrigin: '260 48' }, { scale: 2, opacity: 0, duration: .85, repeat: 2, ease: 'power1.out', immediateRender: false }, 2.8)
-      .to(q('#tWave'), { opacity: .25, duration: .5 }, 2.9)
-      .to(q('#tLine'), { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut' }, 3.1)
-      .to(q('.tck'), { scale: 1, duration: .3, stagger: .15, ease: 'back.out(3)' }, 3.25)
-      .to(q('#tHead'), { scale: 1, duration: .35, ease: 'back.out(3)' }, 3.72)
-      .to(temp, { opacity: 0, duration: .4 }, 5.7);
+      .set([wave, line], { strokeDashoffset: 1 }, 0)
+      .set(q('#tHead'), { opacity: 0 }, 0)
+      .set(q('.tck'), { scale: 0, transformOrigin: C }, 0)
+      .set(pencil, { x: -26, y: 30, opacity: 0 }, 0)
+      .set(pen, { x: 30, y: 34, opacity: 0 }, 0)
+      .to(pencil, { x: 0, y: 0, opacity: 1, duration: .45 }, .05)
+      .fromTo(s, { w: 0 }, { w: 1, duration: 2.3, ease: 'sine.inOut', onUpdate: () => draw(wave, WL, s.w, pencil, P0) }, .5)
+      .fromTo(q('.tc'), { y: -40, scale: 1.3, opacity: 0, transformOrigin: C }, { y: 0, scale: 1, opacity: 1, duration: .32, stagger: .6, ease: 'power3.in' }, .7)
+      .to(pencil, { x: 236, y: 16, opacity: 0, duration: .45, ease: 'power2.in' }, 2.9)
+      .call(() => { lit(h, 0, false); lit(h, 1); }, null, 3.1)
+      .to(pen, { x: P0.x - R0.x, y: P0.y - R0.y, opacity: 1, duration: .5 }, 3.1)
+      .to(wave, { opacity: .3, duration: .5 }, 3.4)
+      .fromTo(s, { l: 0 }, { l: 1, duration: .8, ease: 'power2.inOut', immediateRender: false, onUpdate: () => draw(line, LL, s.l, pen, R0) }, 3.65)
+      .set(q('#tHead'), { opacity: 1 }, 4.42)
+      .to(pen, { x: 18, y: -20, duration: .45, ease: 'power2.out' }, 4.5)
+      .to(q('.tck'), { scale: 1, duration: .28, stagger: .14, ease: 'back.out(3)' }, 4.5)
+      .to([...temp, pen], { opacity: 0, duration: .4 }, 6.5);
   });
 
   // 一周：一根线扫过七天，自己做的日子长出进度，见面的日子弹出 1V1，卡住的那天冒出一封信
@@ -385,7 +400,7 @@ if (live) {
     tl.call(() => lit(h, -1), null, 0)
       .set(temp, { opacity: 1 }, 0)
       .set(q('.yr-m, .yr-tick, .yr-aud'), { scale: 0, transformOrigin: C }, 0)
-      .set(q('.yr-card'), { rotation: 0, x: 0, svgOrigin: '193 96' }, 0)
+      .set(q('.yr-card'), { rotation: 0, x: 0, transformOrigin: '193px 96px' }, 0)
       .set(q('#yrScreen'), { scale: .9, opacity: .35, svgOrigin: '280 40' }, 0)
       .to(q('.yr-m'), { scale: 1, duration: .3, stagger: .09, ease: 'back.out(2.4)' }, .15)
       .call(lit, [h, 0], 1.4)
@@ -437,13 +452,17 @@ if (live) {
     gsap.fromTo(f, { clipPath: 'inset(100% 0 0 0 round 18px)' }, { clipPath: 'inset(0% 0 0 0 round 18px)', duration: 1.3, ease: 'power4.inOut', scrollTrigger: { trigger: f, start: 'top 82%' } });
     gsap.fromTo($('img', f), { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 82%' } });
   });
-  // 工具：高光一格一格走过去
+  // 工具：8 颗键帽从上面掉下来；之后像有人在打字，一颗颗被按下去，按下时键底漏出这个工具自己颜色的光
   {
     const tiles = $$('#stack li'); let k = -1, timer = null;
-    gsap.from(tiles, { y: 40, opacity: 0, duration: .8, ease: 'power3.out', stagger: .06, scrollTrigger: { trigger: '#stack', start: 'top 82%' } });
-    const next = () => { k = (k + 1) % tiles.length; tiles.forEach((t, i) => t.classList.toggle('on', i === k)); };
-    ScrollTrigger.create({ trigger: '#stack', start: 'top 80%', end: 'bottom 10%', onToggle: self => { clearInterval(timer); if (self.isActive) { next(); timer = setInterval(next, 1100); } } });
-    tiles.forEach((t, i) => t.addEventListener('pointerenter', () => { k = i - 1; next(); }));
+    gsap.from(tiles, { y: -38, opacity: 0, duration: .75, ease: 'bounce.out', stagger: .07, scrollTrigger: { trigger: '#stack', start: 'top 82%' } });
+    const press = (t, ms) => { clearTimeout(t._up); t.classList.add('on'); if (ms) t._up = setTimeout(() => t.classList.remove('on'), ms); };
+    const next = () => { k = (k + 1) % tiles.length; press(tiles[k], 300); };
+    ScrollTrigger.create({ trigger: '#stack', start: 'top 80%', end: 'bottom 10%', onToggle: self => { clearInterval(timer); if (self.isActive) timer = setInterval(next, 640); } });
+    tiles.forEach(t => {
+      t.addEventListener('pointerdown', () => press(t, 0));
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => t.addEventListener(e, () => { clearTimeout(t._up); t._up = setTimeout(() => t.classList.remove('on'), 90); }));
+    });
   }
 
   // 尾：最后那个 NOT
@@ -454,8 +473,18 @@ if (live) {
     gsap.from('.finale-t .ln>span', { yPercent: 115, duration: 1.1, ease: 'power4.out', stagger: .14, scrollTrigger: { trigger: '.finale-t', start: 'top 88%' } });
   }
 
+  // 答题卡底下：涂卡的铅笔滚进来，橡皮掉下来
+  gsap.from('.pencil', { x: -70, rotation: -7, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.props', start: 'top 94%' } });
+  gsap.from('.eraser', { y: -34, rotation: 14, opacity: 0, duration: .8, ease: 'bounce.out', delay: .25, scrollTrigger: { trigger: '.props', start: 'top 94%' } });
   // 答题卡从深色页面底下升上来
   gsap.from('.card-in', { y: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#card', start: 'top 80%' } });
+}
+
+/* ---------- 桌面俯拍场景：里面按 300×162 摆，整体跟着容器宽度缩放 ---------- */
+{
+  const base = f => parseFloat(f.style.getPropertyValue('--w')) || 300;
+  const fit = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--k', e.contentRect.width / base(e.target))));
+  $$('.flat').forEach(f => { f.style.setProperty('--k', f.clientWidth / base(f)); fit.observe(f); });
 }
 
 /* ---------- 履历：六行一屏列完。高亮自己一行行往下走（点哪行就停在哪行），亮起的那行展开一句说明，其余退后 ---------- */

@@ -23,7 +23,7 @@
   <div class="hero-in">
     <header class="exam-top" data-hero>
       <span class="secret">绝密 ★ 启用前</span>
-      <a class="graph-link" href="/">返回首页 ↗</a>
+      <span>试卷类型：<b>NOT</b></span>
     </header>
     <div class="exam-head" data-hero>
       <p class="exam-year">2026 年青少年创造者计划统一考试</p>
@@ -47,6 +47,7 @@
     </div>
 
     <div class="score">
+      <img class="prop pen" src="/home-v2/img/3d/pen.webp" alt="" aria-hidden="true" width="996" height="333">
       <div class="score-box" data-hero>
         <span>得分</span><span>阅卷人</span>
         <i><span class="mk score-mk" data-brush="not" data-delay="1.1" role="img" aria-label="NOT"></span></i><i class="hand red">安瑟</i>
@@ -90,7 +91,6 @@
           <figure><img src="/home-v2/img/skier.jpg" alt="滑雪者角色的 3D 骨骼绑定界面"><figcaption>图 2　角色</figcaption></figure>
           <figure><img src="/home-v2/img/hackathon.jpg" alt="黑客松提交页面，状态为已提交"><figcaption>图 3　参赛</figcaption></figure>
         </div>
-        <div class="q1-answer">
         <p class="q1-t">他上的是哪一门课？</p>
         <ol class="q1-opts">
           <li><b>A</b>编程课</li>
@@ -99,7 +99,6 @@
           <li class="pick"><b>D</b>以上都不是</li>
         </ol>
         <p class="hand red q1-note">那是什么？撕开看 ↓</p>
-        </div>
         <p class="page-no"><span>第 2 页（共 2 页）</span><span>背面无试题</span></p>
       </div>
     </div>
@@ -122,15 +121,16 @@
       <p class="ch-sub" data-reveal>没有青少年版。</p>
     </header>
 
+    <!-- 8 颗键帽：Blender 渲染，每颗有“弹起”和“按下”两张，按下时键底漏出这个工具自己颜色的光 -->
     <ul class="stack" id="stack" aria-label="孩子在这里会用到的工具">
-      <li style="--c:#D97757"><i class="lg" style="--m:url(img/logos/claude.svg)"></i><b>Claude Code</b><span>写代码</span></li>
-      <li style="--c:#FFFFFF"><i class="lg" style="--m:url(img/logos/openai.svg)"></i><b>Codex</b><span>写代码</span></li>
-      <li style="--c:#FFFFFF"><i class="lg" style="--m:url(img/logos/github.svg)"></i><b>GitHub</b><span>发布</span></li>
-      <li style="--c:#A259FF"><i class="lg img"><svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0Z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0Z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z"/></svg></i><b>Figma</b><span>设计</span></li>
-      <li style="--c:#00C4CC"><i class="lg" style="--m:url(img/logos/canva.svg)"></i><b>Canva</b><span>设计</span></li>
-      <li style="--c:#E87D0D"><i class="lg" style="--m:url(img/logos/blender.svg)"></i><b>Blender</b><span>3D</span></li>
-      <li style="--c:#F8CF00"><i class="lg img"><img src="/home-v2/img/logos/tripo-icon.png" alt=""></i><b>Tripo</b><span>3D</span></li>
-      <li style="--c:#7C5CFF"><i class="lg img"><img src="/home-v2/img/logos/aholo.png" alt=""></i><b>Aholo Lux3D</b><span>3D</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-claude-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-claude-down.webp" alt="" width="420" height="420"></i><b>Claude Code</b><span>写代码</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-codex-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-codex-down.webp" alt="" width="420" height="420"></i><b>Codex</b><span>写代码</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-github-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-github-down.webp" alt="" width="420" height="420"></i><b>GitHub</b><span>发布</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-figma-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-figma-down.webp" alt="" width="420" height="420"></i><b>Figma</b><span>设计</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-canva-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-canva-down.webp" alt="" width="420" height="420"></i><b>Canva</b><span>设计</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-blender-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-blender-down.webp" alt="" width="420" height="420"></i><b>Blender</b><span>3D</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-tripo-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-tripo-down.webp" alt="" width="420" height="420"></i><b>Tripo</b><span>3D</span></li>
+      <li><i class="key"><img src="/home-v2/img/3d/key-aholo-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-aholo-down.webp" alt="" width="420" height="420"></i><b>Aholo Lux3D</b><span>3D</span></li>
     </ul>
 
     <div class="term" data-term>
@@ -157,24 +157,47 @@
     <!-- 两件事，各自循环播放，没有先后 -->
     <div class="duo">
       <article class="dcard" id="dMail" data-reveal>
-        <svg class="scene" viewBox="0 0 300 162" role="img" aria-label="零散的想法排成有标题、有一二三的一封邮件，然后发出去">
-          <g id="mDoc"><rect id="mSheet" class="zo zb" x="98" y="12" width="104" height="138" rx="9"/><rect class="zfh frag" x="112" y="30" width="46" height="8" rx="4"/><circle class="zfh frag" cx="116" cy="60" r="4.5"/><rect class="zf frag" x="128" y="56" width="60" height="8" rx="4"/><rect class="zfd frag" x="128" y="69" width="38" height="6" rx="3"/><circle class="zfh frag" cx="116" cy="90" r="4.5"/><rect class="zf frag" x="128" y="86" width="48" height="8" rx="4"/><rect class="zfd frag" x="128" y="99" width="56" height="6" rx="3"/><circle class="zfh frag" cx="116" cy="120" r="4.5"/><rect class="zf frag" x="128" y="116" width="58" height="8" rx="4"/><rect class="zfd frag" x="128" y="129" width="30" height="6" rx="3"/></g>
-          <g id="mEnv"><path id="mTrail" class="zo zh" d="M104 70h-22M108 82h-34M104 94h-18"/><rect class="zo zb" x="118" y="58" width="64" height="46" rx="7"/><path class="zo" d="M120 62l30 24 30-24"/></g>
-          <circle id="mPing" class="zo zh ring" cx="262" cy="40" r="6"/>
-        </svg>
+        <!-- 桌面俯拍：信纸、纸条、信封都是 Blender 渲染的实物，位置按 300×162 的坐标摆（blender/place.py 算的） -->
+        <div class="flat" role="img" aria-label="零散的纸条排成一封有标题、有一二三的信，装进信封寄出去">
+          <div class="flat-in">
+            <div class="doc" id="mDoc">
+              <img class="sp" id="mSheet" src="/home-v2/img/3d/mail-sheet.webp" alt="" style="left:94.67px;top:8.67px;width:117.98px">
+              <img class="sp frag" src="/home-v2/img/3d/mail-title.webp" alt="" style="left:106.66px;top:21.68px;width:56.15px">
+              <img class="sp frag" src="/home-v2/img/3d/mail-row1.webp" alt="" style="left:108.67px;top:44.67px;width:86.47px">
+              <img class="sp frag" src="/home-v2/img/3d/mail-row2.webp" alt="" style="left:108.67px;top:72.67px;width:86.47px">
+              <img class="sp frag" src="/home-v2/img/3d/mail-row3.webp" alt="" style="left:108.67px;top:100.67px;width:86.47px">
+            </div>
+            <div class="sp" id="mEnv" style="left:103.71px;top:47.71px;width:95.71px">
+              <img src="/home-v2/img/3d/envelope.webp" alt="">
+              <svg class="ov" viewBox="0 0 95.71 71.39" aria-hidden="true"><path id="mTrail" class="zo zh" d="M-8 20h-22M-4 33h-34M-8 46h-18"/></svg>
+            </div>
+            <svg class="ov" viewBox="0 0 300 162" aria-hidden="true"><circle id="mPing" class="zo zh ring" cx="262" cy="40" r="6"/></svg>
+          </div>
+        </div>
         <h3>写邮件</h3>
         <ul class="pts"><li>结构化表达</li><li>主动同步进度</li></ul>
       </article>
       <article class="dcard" id="dMeet" data-reveal>
-        <svg class="scene" viewBox="0 0 300 162" role="img" aria-label="学生先把这一周做的事一条条汇报，导师再把弯弯绕绕的路线拉成一个方向">
-          <circle id="tSr" class="zo ring" cx="40" cy="48" r="20"/><circle id="tMr" class="zo zh ring" cx="260" cy="48" r="20"/>
-          <circle class="zo zb" cx="40" cy="48" r="20"/><circle class="zf" cx="40" cy="43" r="6"/><path class="zf" d="M29 60c1-7 5-10 11-10s10 3 11 10z"/><text x="40" y="88" text-anchor="middle">学生</text>
-          <circle class="zo zb zh" cx="260" cy="48" r="20"/><circle class="zfh" cx="260" cy="43" r="6"/><path class="zfh" d="M249 60c1-7 5-10 11-10s10 3 11 10z"/><text x="260" y="88" text-anchor="middle">导师</text>
-          <g class="tc"><rect class="zo zb" x="112" y="16" width="76" height="16" rx="6"/><rect class="zfd" x="120" y="22" width="38" height="4" rx="2"/><circle class="zfh tck" cx="178" cy="24" r="3.4"/></g><g class="tc"><rect class="zo zb" x="112" y="38" width="76" height="16" rx="6"/><rect class="zfd" x="120" y="44" width="38" height="4" rx="2"/><circle class="zfh tck" cx="178" cy="46" r="3.4"/></g><g class="tc"><rect class="zo zb" x="112" y="60" width="76" height="16" rx="6"/><rect class="zfd" x="120" y="66" width="38" height="4" rx="2"/><circle class="zfh tck" cx="178" cy="68" r="3.4"/></g>
-          <path id="tWave" class="zo zd" pathLength="1" d="M34 134C62 106 84 158 112 134S150 108 176 136 232 154 262 120"/>
-          <path id="tLine" class="zo zh" pathLength="1" d="M34 134L254 112"/>
-          <path id="tHead" class="zo zh" d="M243 102l13 10-11 12"/>
-        </svg>
+        <!-- 一张草稿纸：学生的铅笔先画出弯弯绕绕的一条线，三张卡片是这周做的事；导师的红笔再把它拉成一个方向 -->
+        <div class="flat" role="img" aria-label="学生先把这一周做的事一条条汇报，导师再把弯弯绕绕的路线拉成一个方向">
+          <div class="flat-in">
+            <img class="sp" src="/home-v2/img/3d/draft.webp" alt="" style="left:15.79px;top:6.81px;width:276.58px">
+            <img class="sp tc" src="/home-v2/img/3d/card1.webp" alt="" style="left:74.17px;top:18.17px;width:52.72px;--r:-3deg">
+            <img class="sp tc" src="/home-v2/img/3d/card2.webp" alt="" style="left:125.67px;top:18.17px;width:52.72px;--r:1.5deg">
+            <img class="sp tc" src="/home-v2/img/3d/card3.webp" alt="" style="left:177.17px;top:18.17px;width:52.72px;--r:-1deg">
+            <img class="sp tck" src="/home-v2/img/3d/dot.webp" alt="" style="left:107.4px;top:39.7px;width:11.97px">
+            <img class="sp tck" src="/home-v2/img/3d/dot.webp" alt="" style="left:158.9px;top:39.7px;width:11.97px">
+            <img class="sp tck" src="/home-v2/img/3d/dot.webp" alt="" style="left:210.4px;top:39.7px;width:11.97px">
+            <svg class="ov ink" viewBox="0 0 300 162" aria-hidden="true">
+              <path id="tWave" class="pl graphite" pathLength="1" d="M40 122C62 96 82 146 108 124S146 98 172 124 226 142 258 106"/>
+              <path id="tLine" class="pl redink" pathLength="1" d="M40 122L250 92"/>
+              <path id="tHead" class="pl redink" d="M241.7 88L252 91.7 243.1 98.2"/>
+            </svg>
+            <span class="tag-s hand" aria-hidden="true">学生</span><span class="tag-m hand" aria-hidden="true">导师</span>
+            <img class="sp" id="tPencil" src="/home-v2/img/3d/pencil-write.webp" alt="" style="left:36.64px;top:65.21px;width:97.04px">
+            <img class="sp" id="tPen" src="/home-v2/img/3d/pen-write.webp" alt="" style="left:245.41px;top:40.14px;width:96.67px">
+          </div>
+        </div>
         <h3>每周 1V1</h3>
         <ul class="pts"><li>学生先汇报</li><li>导师后把方向</li></ul>
       </article>
@@ -247,17 +270,17 @@
     <div class="spans">
       <article class="span" data-span>
         <h3 class="big">一周</h3>
-        <div class="scn"><svg class="scene" id="scWeek" viewBox="0 0 320 130" role="img" aria-label="一周七天：大部分时间自己往前做，其中一到两天和导师 1V1，卡住的那天写邮件"><path id="wkHead" class="zo zh" d="M14 14v92"/><text x="32.0" y="124" text-anchor="middle">一</text><rect class="zfd" x="19.0" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="0" x="19.0" y="62" width="26" height="38" rx="8"/><text x="74.7" y="124" text-anchor="middle">二</text><rect class="zfd" x="61.7" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="1" x="61.7" y="44" width="26" height="56" rx="8"/><text x="117.3" y="124" text-anchor="middle">三</text><circle class="zo zd dashed" cx="117.3" cy="65" r="17"/><g class="wk-meet" data-d="2"><circle class="zfh" cx="117.3" cy="65" r="18"/><text class="zw" x="117.3" y="69" text-anchor="middle">1V1</text></g><text x="160.0" y="124" text-anchor="middle">四</text><rect class="zfd" x="147.0" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="3" x="147.0" y="52" width="26" height="48" rx="8"/><text x="202.7" y="124" text-anchor="middle">五</text><rect class="zfd" x="189.7" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="4" x="189.7" y="74" width="26" height="26" rx="8"/><g id="wkMail" data-d="4"><rect class="zo zb" x="189.7" y="46" width="26" height="19" rx="4"/><path class="zo" d="M191.7 49l11 8 11-8"/><circle class="zfh" cx="215.7" cy="46" r="5"/></g><text x="245.4" y="124" text-anchor="middle">六</text><circle class="zo zd dashed" cx="245.4" cy="65" r="17"/><g class="wk-meet" data-d="5"><circle class="zfh" cx="245.4" cy="65" r="18"/><text class="zw" x="245.4" y="69" text-anchor="middle">1V1</text></g><text x="288.0" y="124" text-anchor="middle">日</text><rect class="zfd" x="275.0" y="30" width="26" height="70" rx="8"/><rect class="zf wk-fill" data-d="6" x="275.0" y="30" width="26" height="70" rx="8"/></svg></div>
+        <div class="scn"><div class="flat" id="scWeek" style="--w:320;--h:130" role="img" aria-label="一周七天：大部分时间自己往前做，其中一到两天和导师 1V1，卡住的那天写邮件"><div class="flat-in"><img class="sp" src="/home-v2/img/3d/time-week.webp" alt="" style="left:3.51px;top:2.51px;width:322.85px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><text x="32.0" y="121" text-anchor="middle">一</text><rect class="zfd" x="19.0" y="30" width="26" height="70" rx="6"/><rect class="zf wk-fill" data-d="0" x="19.0" y="62" width="26" height="38" rx="6"/><text x="74.7" y="121" text-anchor="middle">二</text><rect class="zfd" x="61.7" y="30" width="26" height="70" rx="6"/><rect class="zf wk-fill" data-d="1" x="61.7" y="44" width="26" height="56" rx="6"/><text x="117.3" y="121" text-anchor="middle">三</text><circle class="zo zd dashed" cx="117.3" cy="65" r="17"/><text x="160.0" y="121" text-anchor="middle">四</text><rect class="zfd" x="147.0" y="30" width="26" height="70" rx="6"/><rect class="zf wk-fill" data-d="3" x="147.0" y="52" width="26" height="48" rx="6"/><text x="202.7" y="121" text-anchor="middle">五</text><rect class="zfd" x="189.7" y="30" width="26" height="70" rx="6"/><rect class="zf wk-fill" data-d="4" x="189.7" y="74" width="26" height="26" rx="6"/><text x="245.4" y="121" text-anchor="middle">六</text><circle class="zo zd dashed" cx="245.4" cy="65" r="17"/><text x="288.0" y="121" text-anchor="middle">日</text><rect class="zfd" x="275.0" y="30" width="26" height="70" rx="6"/><rect class="zf wk-fill" data-d="6" x="275.0" y="30" width="26" height="70" rx="6"/><path id="wkHead" class="zo zh" d="M14 14v92"/></svg><div class="sp stk wk-meet" data-d="2" style="left:93.74px;top:41.42px;width:50.54px"><img src="/home-v2/img/3d/dot.webp" alt=""><b>1V1</b></div><div class="sp stk wk-meet" data-d="5" style="left:221.84px;top:41.42px;width:50.54px"><img src="/home-v2/img/3d/dot.webp" alt=""><b>1V1</b></div><img class="sp" src="/home-v2/img/3d/envelope.webp" alt="" style="left:187.97px;top:43.27px;width:30.45px" id="wkMail" data-d="4"></div></div></div>
         <ul class="pts"><li>自己往前做</li><li>1V1 见面</li><li>卡住写邮件</li></ul>
       </article>
       <article class="span" data-span>
         <h3 class="big">一月</h3>
-        <div class="scn"><svg class="scene" id="scMonth" viewBox="0 0 320 130" role="img" aria-label="四周过去，一个能打开的第一版、一份成长报告、一张下月路线图"><rect class="zo zb" x="16" y="14" width="140" height="82" rx="9"/><path class="zo" d="M16 30h140"/><circle class="zfd" cx="27" cy="22" r="2.6"/><circle class="zfd" cx="36" cy="22" r="2.6"/><circle class="zfd" cx="45" cy="22" r="2.6"/><rect class="zfd mo-blk" x="28" y="39" width="116" height="16" rx="5"/><rect class="zfd mo-blk" x="28" y="62" width="54" height="24" rx="5"/><rect class="zfh mo-blk" x="90" y="62" width="54" height="24" rx="5"/><g id="moV1"><rect class="zfh" x="126" y="3" width="40" height="22" rx="11" stroke="var(--bg)" stroke-width="3"/><text class="zw" x="146" y="18" text-anchor="middle">v1</text></g><rect class="zfd" x="16" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="16" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="52" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="52" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="88" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="88" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="124" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="124" y="106" width="32" height="8" rx="4"/><g id="moRep"><rect class="zo zb" x="178" y="14" width="58" height="82" rx="8"/><rect class="zfd" x="188" y="25" width="24" height="5" rx="2.5"/><rect class="zf mo-bar" x="188" y="68" width="9" height="18" rx="3"/><rect class="zf mo-bar" x="202" y="56" width="9" height="30" rx="3"/><rect class="zfh mo-bar" x="216" y="42" width="9" height="44" rx="3"/></g><g id="moMap"><rect class="zo zb" x="250" y="14" width="58" height="82" rx="8"/><path id="moRoute" class="zo zh" pathLength="1" d="M263 84C263 64 296 72 296 55S262 50 264 30"/><circle class="zf mo-node" cx="263" cy="84" r="4"/><circle class="zf mo-node" cx="296" cy="55" r="4"/><circle class="zfh mo-node" cx="264" cy="30" r="6"/></g></svg></div>
+        <div class="scn"><div class="flat" id="scMonth" style="--w:320;--h:130" role="img" aria-label="四周过去，一个能打开的第一版、一份成长报告、一张下月路线图"><div class="flat-in"><img class="sp" src="/home-v2/img/3d/time-month.webp" alt="" style="left:5.49px;top:2.50px;width:168.28px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><rect class="zo" x="16" y="14" width="140" height="82" rx="7"/><path class="zo" d="M16 30h140"/><circle class="zfd" cx="27" cy="22" r="2.6"/><circle class="zfd" cx="36" cy="22" r="2.6"/><circle class="zfd" cx="45" cy="22" r="2.6"/><rect class="zfd mo-blk" x="28" y="39" width="116" height="16" rx="4"/><rect class="zfd mo-blk" x="28" y="62" width="54" height="24" rx="4"/><rect class="zfh mo-blk" x="90" y="62" width="54" height="24" rx="4"/><rect class="zfd" x="16" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="16" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="52" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="52" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="88" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="88" y="106" width="32" height="8" rx="4"/><rect class="zfd" x="124" y="106" width="32" height="8" rx="4"/><rect class="zf mo-wk" x="124" y="106" width="32" height="8" rx="4"/></svg><div class="sp stk " id="moV1" style="left:129.40px;top:-4.62px;width:39.90px"><img src="/home-v2/img/3d/dot.webp" alt=""><b>v1</b></div><div class="grp" id="moRep"><img class="sp" src="/home-v2/img/3d/time-doc.webp" alt="" style="left:175.50px;top:11.51px;width:67.91px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><rect class="zfd" x="188" y="25" width="24" height="5" rx="2.5"/><rect class="zf mo-bar" x="188" y="68" width="9" height="18" rx="2.5"/><rect class="zf mo-bar" x="202" y="56" width="9" height="30" rx="2.5"/><rect class="zfh mo-bar" x="216" y="42" width="9" height="44" rx="2.5"/></svg></div><div class="grp" id="moMap"><img class="sp" src="/home-v2/img/3d/time-doc.webp" alt="" style="left:247.50px;top:11.51px;width:67.91px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><path id="moRoute" class="zo zh" pathLength="1" d="M263 84C263 64 296 72 296 55S262 50 264 30"/><circle class="zf mo-node" cx="263" cy="84" r="4"/><circle class="zf mo-node" cx="296" cy="55" r="4"/><circle class="zfh mo-node" cx="264" cy="30" r="6"/></svg></div></div></div></div>
         <ul class="pts"><li>能打开的第一版</li><li>成长报告</li><li>下月路线图</li></ul>
       </article>
       <article class="span" data-span>
         <h3 class="big">一年</h3>
-        <div class="scn"><svg class="scene" id="scYear" viewBox="0 0 320 130" role="img" aria-label="十二个月过去，一份作品集、一场项目路演、一长串打了勾的第一次"><circle class="zfd" cx="22" cy="40" r="7"/><circle class="zf yr-m" cx="22" cy="40" r="7"/><circle class="zfd" cx="43" cy="40" r="7"/><circle class="zf yr-m" cx="43" cy="40" r="7"/><circle class="zfd" cx="64" cy="40" r="7"/><circle class="zf yr-m" cx="64" cy="40" r="7"/><circle class="zfd" cx="85" cy="40" r="7"/><circle class="zf yr-m" cx="85" cy="40" r="7"/><circle class="zfd" cx="106" cy="40" r="7"/><circle class="zf yr-m" cx="106" cy="40" r="7"/><circle class="zfd" cx="127" cy="40" r="7"/><circle class="zf yr-m" cx="127" cy="40" r="7"/><circle class="zfd" cx="22" cy="64" r="7"/><circle class="zf yr-m" cx="22" cy="64" r="7"/><circle class="zfd" cx="43" cy="64" r="7"/><circle class="zf yr-m" cx="43" cy="64" r="7"/><circle class="zfd" cx="64" cy="64" r="7"/><circle class="zf yr-m" cx="64" cy="64" r="7"/><circle class="zfd" cx="85" cy="64" r="7"/><circle class="zf yr-m" cx="85" cy="64" r="7"/><circle class="zfd" cx="106" cy="64" r="7"/><circle class="zf yr-m" cx="106" cy="64" r="7"/><circle class="zfd" cx="127" cy="64" r="7"/><circle class="zf yr-m" cx="127" cy="64" r="7"/><g class="yr-card"><rect class="zo zb" x="170" y="20" width="46" height="62" rx="7"/><rect class="zfd" x="177" y="28" width="32" height="22" rx="4"/><path class="zo zd" d="M178 60h30M178 70h18"/></g><g class="yr-card"><rect class="zo zb" x="170" y="20" width="46" height="62" rx="7"/><rect class="zfd" x="177" y="28" width="32" height="22" rx="4"/><path class="zo zd" d="M178 60h30M178 70h18"/></g><g class="yr-card"><rect class="zo zb" x="170" y="20" width="46" height="62" rx="7"/><rect class="zfh" x="177" y="28" width="32" height="22" rx="4"/><path class="zo zd" d="M178 60h30M178 70h18"/></g><g id="yrScreen"><rect class="zo zb" x="252" y="20" width="56" height="38" rx="6"/><path class="zfh" d="M275 31v16l13-8z"/><path class="zo" d="M280 58v8"/></g><g class="yr-aud"><circle class="zf" cx="262" cy="80" r="5"/><path class="zf" d="M254 94c0-6 3-8 8-8s8 2 8 8z"/></g><g class="yr-aud"><circle class="zf" cx="280" cy="80" r="5"/><path class="zf" d="M272 94c0-6 3-8 8-8s8 2 8 8z"/></g><g class="yr-aud"><circle class="zf" cx="298" cy="80" r="5"/><path class="zf" d="M290 94c0-6 3-8 8-8s8 2 8 8z"/></g><path class="zo zh yr-tick" d="M14.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M30.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M47.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M63.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M80.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M97.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M113.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M130.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M146.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M163.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M180.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M196.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M213.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M229.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M246.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M263.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M279.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M296.2 114l4 5 8-11"/></svg></div>
+        <div class="scn"><div class="flat" id="scYear" style="--w:320;--h:130" role="img" aria-label="十二个月过去，一份作品集、一场项目路演、一长串打了勾的第一次"><div class="flat-in"><img class="sp" src="/home-v2/img/3d/time-cal.webp" alt="" style="left:5.50px;top:19.51px;width:144.60px"><img class="sp" src="/home-v2/img/3d/time-slip.webp" alt="" style="left:3.50px;top:101.50px;width:316.22px"><img class="sp" src="/home-v2/img/3d/time-poster.webp" alt="" style="left:243.50px;top:5.50px;width:78.25px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><circle class="zfd" cx="22" cy="40" r="7"/><circle class="zf yr-m" cx="22" cy="40" r="7"/><circle class="zfd" cx="43" cy="40" r="7"/><circle class="zf yr-m" cx="43" cy="40" r="7"/><circle class="zfd" cx="64" cy="40" r="7"/><circle class="zf yr-m" cx="64" cy="40" r="7"/><circle class="zfd" cx="85" cy="40" r="7"/><circle class="zf yr-m" cx="85" cy="40" r="7"/><circle class="zfd" cx="106" cy="40" r="7"/><circle class="zf yr-m" cx="106" cy="40" r="7"/><circle class="zfd" cx="127" cy="40" r="7"/><circle class="zf yr-m" cx="127" cy="40" r="7"/><circle class="zfd" cx="22" cy="64" r="7"/><circle class="zf yr-m" cx="22" cy="64" r="7"/><circle class="zfd" cx="43" cy="64" r="7"/><circle class="zf yr-m" cx="43" cy="64" r="7"/><circle class="zfd" cx="64" cy="64" r="7"/><circle class="zf yr-m" cx="64" cy="64" r="7"/><circle class="zfd" cx="85" cy="64" r="7"/><circle class="zf yr-m" cx="85" cy="64" r="7"/><circle class="zfd" cx="106" cy="64" r="7"/><circle class="zf yr-m" cx="106" cy="64" r="7"/><circle class="zfd" cx="127" cy="64" r="7"/><circle class="zf yr-m" cx="127" cy="64" r="7"/><g id="yrScreen"><rect class="zo" x="254" y="20" width="52" height="36" rx="5"/><path class="zfh" d="M275 30v16l13-8z"/></g><g class="yr-aud"><circle class="zf" cx="262" cy="74" r="5"/><path class="zf" d="M254 88c0-6 3-8 8-8s8 2 8 8z"/></g><g class="yr-aud"><circle class="zf" cx="280" cy="74" r="5"/><path class="zf" d="M272 88c0-6 3-8 8-8s8 2 8 8z"/></g><g class="yr-aud"><circle class="zf" cx="298" cy="74" r="5"/><path class="zf" d="M290 88c0-6 3-8 8-8s8 2 8 8z"/></g><path class="zo zh yr-tick" d="M14.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M30.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M47.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M63.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M80.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M97.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M113.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M130.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M146.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M163.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M180.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M196.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M213.2 114l4 5 8-11"/><path class="zo zh yr-tick" d="M229.8 114l4 5 8-11"/><path class="zo zh yr-tick" d="M246.4 114l4 5 8-11"/><path class="zo zh yr-tick" d="M263.0 114l4 5 8-11"/><path class="zo zh yr-tick" d="M279.6 114l4 5 8-11"/><path class="zo zh yr-tick" d="M296.2 114l4 5 8-11"/></svg><div class="grp yr-card"><img class="sp" src="/home-v2/img/3d/time-folio.webp" alt="" style="left:167.50px;top:17.51px;width:54.89px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><rect class="zfd" x="177" y="28" width="32" height="22" rx="3"/><path class="zo zd" d="M178 60h30M178 70h18"/></svg></div><div class="grp yr-card"><img class="sp" src="/home-v2/img/3d/time-folio.webp" alt="" style="left:167.50px;top:17.51px;width:54.89px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><rect class="zfd" x="177" y="28" width="32" height="22" rx="3"/><path class="zo zd" d="M178 60h30M178 70h18"/></svg></div><div class="grp yr-card"><img class="sp" src="/home-v2/img/3d/time-folio.webp" alt="" style="left:167.50px;top:17.51px;width:54.89px"><svg class="ov ink" viewBox="0 0 320 130" aria-hidden="true"><rect class="zfh" x="177" y="28" width="32" height="22" rx="3"/><path class="zo zd" d="M178 60h30M178 70h18"/></svg></div></div></div></div>
         <ul class="pts"><li>作品集</li><li>项目路演</li><li>一长串第一次</li></ul>
       </article>
     </div>
@@ -343,7 +366,11 @@
         <button class="btn" id="copy" type="button">复制这句话</button>
         <button class="btn solid" data-submit type="button">交卷 →</button>
       </div>
-      <p class="plane-anchor" aria-hidden="true"></p>
+      <div class="props" aria-hidden="true">
+        <img class="prop pencil" src="/home-v2/img/3d/pencil.webp" alt="" width="1113" height="382" loading="lazy">
+        <img class="prop eraser" src="/home-v2/img/3d/eraser.webp" alt="" width="389" height="313" loading="lazy">
+        <p class="plane-anchor"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -357,7 +384,6 @@
   <footer class="foot">
     <span>© Richology · itsnot.school</span>
     <span>青少年 AI 创造者计划 · 12–18 岁</span>
-    <a class="graph-link" href="/graph?view=terrain">探索成长图谱 ↗</a>
   </footer>
 </section>
 
@@ -378,9 +404,9 @@
   </form>
 </dialog>
 
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script is:inline src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script is:inline type="module" src="/home-v2/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script type="module" src="/home-v2/main.js"></script>
 </body>
 </html>
