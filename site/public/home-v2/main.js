@@ -534,6 +534,8 @@ if (live) {
     const next = () => { k = (k + 1) % tiles.length; press(tiles[k], 300); };
     ScrollTrigger.create({ trigger: '#stack', start: 'top 80%', end: 'bottom 10%', onToggle: self => { clearInterval(timer); if (self.isActive) timer = setInterval(next, 640); } });
     tiles.forEach(t => {
+      // 鼠标移上去就按下（键底漏出这个工具自己的光），移开弹起
+      t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') press(t, 0); });
       t.addEventListener('pointerdown', () => press(t, 0));
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => t.addEventListener(e, () => { clearTimeout(t._up); t._up = setTimeout(() => t.classList.remove('on'), 90); }));
     });
@@ -669,6 +671,12 @@ if (desk) {
     keys[i].classList.add('on');
   });
   addEventListener('keyup', e => { const i = '12345678'.indexOf(e.key); if (i >= 0) keys[i].classList.remove('on'); });
+}
+
+/* ---------- 不承诺的三件事：划到眼前，红笔一条条划掉 ---------- */
+{
+  const nots = $('#nots');
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { setTimeout(() => nots.classList.add('on'), 350); io.disconnect(); } }, { threshold: .8 }).observe(nots);
 }
 
 addEventListener('load', () => { if (live) ScrollTrigger.refresh(); });
