@@ -1,0 +1,210 @@
+/* NOT · itsnot.school · 桌面端（PC first）
+   style.css 是手机上的底子；这里先补新元素的基础样式，再在 ≥1000px 重新排版。
+   动效的统一规矩（main.js 同一套）：
+     进场      power3.out   .6–.9s
+     布局变化  cubic-bezier(.2,.9,.2,1)  .45–.55s
+     手感反馈  .12–.2s
+     跟滚动的  线性，只用在撕纸和“第一次” */
+
+:root{--spring:cubic-bezier(.2,.9,.2,1)}
+
+/* ---------- 新元素：手机上的样子 ---------- */
+.p1,.desk-props,.rail{display:none}
+.q1-opts li{position:relative}
+.opt-mk{position:absolute;left:-7px;top:50%;width:42px;height:42px;transform:translateY(-50%)}
+.ring-mk{left:-12px;width:10.5em;height:2.5em}
+.half:not(.whole) .mk[data-k]{background:var(--snap,none) center/100% 100% no-repeat}
+
+.u-points li a{display:flex;align-items:baseline;gap:14px;flex:1;text-decoration:none}
+.u-points li a:hover{color:var(--hot)}
+
+.tiers{display:grid;gap:14px;margin-top:clamp(32px,6vh,64px)}
+.tier{position:relative;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,32px);background:var(--bg2);display:flex;flex-direction:column}
+.tier.price{margin-top:0;max-width:none;background:linear-gradient(160deg,#17191D,#0E0F12 60%)}
+.tier h3{margin:6px 0 0;font-size:clamp(22px,2.2vw,28px);font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.tier-k{margin:0;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.tier-k b{color:var(--hot);font-family:var(--sans);font-weight:700}
+.tier-num{margin:clamp(14px,2.4vh,24px) 0 0;display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-weight:700;line-height:1;letter-spacing:-.05em}
+.tier-num small{font-size:clamp(20px,2.4vw,28px);color:var(--dim)}
+.tier-num span{font-size:clamp(50px,6vw,84px)}
+.tier .seg{align-self:flex-start;margin-top:14px}
+.tier .price-num{margin-top:14px}
+.tier-for{margin:12px 0 0;font-size:15px;line-height:1.6;color:#C9C6BD}
+.tier .price-list{margin-top:18px;padding-top:18px;font-size:15px}
+.tiers-cta{margin:clamp(20px,4vh,36px) 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:14px;color:var(--dim)}
+
+/* =====================================================================
+   ≥1000px
+   ===================================================================== */
+@media (min-width:1000px){
+  body{font-size:18px}
+  .wrap{max-width:1400px;padding-left:max(120px,8vw);padding-right:max(56px,5vw)}
+  .sec{padding:clamp(110px,17vh,190px) 0}
+  .bar{display:none}
+
+  /* ---------- 首屏：一张横版试卷摊在桌上，左页卷头，右页第一题 ---------- */
+  .hero{display:none}
+  .tear{background:var(--bg)}
+  .sheet{margin:clamp(14px,2.6svh,28px) max(32px,calc((100vw - 1600px)/2))}
+  .js .sheet{margin:0;inset:clamp(14px,2.6svh,28px) max(32px,calc((100vw - 1600px)/2))}
+  .face{min-height:calc(100svh - 56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .half .face{min-height:0}
+  .half.whole{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+  /* 对折过的折痕：渲染出来的光影图正片叠底，中缝再压一条暗线 */
+  .face::before{content:"";position:absolute;inset:0;z-index:3;background:url(img/3d/paper-light.webp) center/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+  .face::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px;z-index:3;background:linear-gradient(90deg,transparent,rgba(60,50,30,.09) 48%,rgba(255,255,255,.5) 50%,rgba(60,50,30,.06) 52%,transparent);pointer-events:none}
+
+  .p1{position:relative;display:flex;flex-direction:column;min-height:0;padding:clamp(18px,3.4svh,40px) clamp(28px,3.2vw,56px) 14px calc(clamp(40px,3.6vw,56px) + clamp(24px,2.6vw,44px))}
+  .p1 .seal{width:clamp(40px,3.6vw,56px)}
+  .p1 .exam-head{margin-top:clamp(12px,3.4svh,40px);text-align:left;justify-items:start}
+  .p1 .exam-kind{font-size:clamp(20px,3svh,30px)}
+  .p1 .title{text-align:left;margin-top:clamp(10px,3svh,36px);font-size:clamp(48px,min(5.9vw,11.4svh),112px);line-height:1.16;letter-spacing:-.035em}
+  .p1 .title-wave{margin:4px 0 0;width:min(62%,420px)}
+  .p1 .exam-meta{text-align:left;font-size:15px}
+  .p1 .notice{margin-top:clamp(12px,3svh,34px);max-width:30em;font-size:clamp(14px,1.9svh,17px)}
+  .p1 .notice strong{text-align:left}
+  .p1 .score{margin-top:auto}
+  .p1 .score-box{grid-template-columns:repeat(2,88px)}
+  .p1 .score-box i{height:64px}
+  .p1 .score-mk{width:122px}
+
+  .q1{max-width:none;min-height:0;height:100%;padding:clamp(18px,3.4svh,40px) clamp(28px,3.4vw,60px) 14px clamp(28px,3.2vw,56px)}
+  .q1-figs{height:clamp(150px,29svh,330px)}
+  .q1-opts li{cursor:pointer;transition:background .15s,padding-left .2s var(--spring)}
+  .whole .q1-opts li:hover{background:rgba(26,26,26,.045);padding-left:10px}
+  .q1-opts li.no{color:var(--pencil)}
+
+  /* 桌上的文具：压在卷子边上，跟着鼠标有一点景深，可以拖 */
+  .desk-props{display:block;position:absolute;inset:0;z-index:6;pointer-events:none}
+  .dp{position:absolute;max-width:none;height:auto;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;filter:drop-shadow(0 14px 14px rgba(0,0,0,.28));will-change:transform}
+  .dp.drag{cursor:grabbing;filter:drop-shadow(0 30px 26px rgba(0,0,0,.3))}
+  .dp-pen{width:clamp(250px,24vw,400px);left:27%;bottom:3.5%;rotate:-7deg}
+  .dp-pencil{width:clamp(270px,25vw,420px);right:-11%;top:-10%;rotate:118deg}
+  .dp-eraser{width:clamp(70px,5.6vw,96px);left:-1.2%;bottom:5%;rotate:14deg}
+
+  /* ---------- 撕开以后的那一页 ---------- */
+  .under-in{max-width:1400px;padding-left:max(120px,8vw);padding-right:max(56px,5vw);column-gap:clamp(64px,8vw,140px)}
+  .lockup{font-size:clamp(96px,10.5vw,176px)}
+  .lockup-mk{width:min(100%,640px)}
+  .u-kind{font-size:clamp(28px,2.6vw,40px)}
+  .def{font-size:clamp(19px,1.6vw,24px)}
+  .u-points li{font-size:clamp(18px,1.5vw,22px);padding:16px 0;transition:padding-left .3s var(--spring),color .2s}
+
+  /* ---------- 章节标题：编号挂在左边栏外 ---------- */
+  .h{font-size:clamp(56px,6.2vw,108px)}
+  .ch-sub{font-size:clamp(20px,1.7vw,26px)}
+
+  /* ---------- 01 工具：左边键盘，右边终端 ---------- */
+  .tools-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(40px,5vw,88px);align-items:center}
+  .stack{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 0}
+  .stack b{font-size:17px}
+  .term{margin-top:0}
+  .term-body{font-size:16px;min-height:15em;padding:28px 30px}
+
+  /* ---------- 02 协作 ---------- */
+  .duo{gap:28px}
+  .dcard{padding:32px;transition:border-color .3s,transform .5s var(--spring)}
+  .dcard:hover{border-color:#44474d;transform:translateY(-4px)}
+  .dcard h3{font-size:34px}
+
+  /* ---------- 03 导师：左边照片跟着走，右边履历 ---------- */
+  .who{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);column-gap:clamp(56px,6vw,110px);align-items:start}
+  .who-photo{position:sticky;top:max(40px,calc(50svh - 340px));max-height:min(680px,84svh)}
+  .who-txt{align-content:start}
+  .num{font-size:clamp(140px,13vw,220px)}
+  .quote{font-size:clamp(34px,3.2vw,52px)}
+  .cv{margin-top:clamp(20px,4vh,44px);max-width:none}
+  .cv li{grid-template-columns:76px minmax(0,1fr);gap:18px;padding:13px 0}
+  .chip{width:76px;height:48px}
+  .cv h3{font-size:21px}
+  .cv-co{font-size:14px}.cv-desc{font-size:14px}
+  .shots{margin-top:clamp(56px,10vh,110px);gap:28px;align-items:start}
+  .shots figure,.wall figure{transition:rotate .5s var(--spring),transform .5s var(--spring)}
+  .shots figure:hover{rotate:0deg;transform:scale(1.03)}
+
+  /* ---------- 04 第一次 ---------- */
+  .firsts{column-gap:clamp(56px,6vw,110px)}
+  .js #firsts{padding:40px 0}
+  .firsts-list b{font-size:clamp(21px,1.9vw,28px)}
+
+  /* ---------- 05 一周 / 一月 / 一年：三栏并排，从左到右就是时间 ---------- */
+  .spans{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.6vw,44px);align-items:start}
+  .span{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+  .span .big{grid-row:auto;font-size:clamp(96px,9.6vw,168px)}
+  .span .scn,.span .pts{grid-column:auto}
+  .scn{padding:18px;transition:border-color .3s}
+  .span:hover .scn{border-color:#44474d}
+  .pts li{font-size:15px}
+
+  /* ---------- 06 学费：三档并排 ---------- */
+  .tiers{grid-template-columns:minmax(0,.82fr) minmax(0,.9fr) minmax(0,1.28fr);gap:20px;align-items:stretch}
+  .tier{padding:34px 32px;transition:transform .5s var(--spring),border-color .3s}
+  .tier:hover{transform:translateY(-6px);border-color:#44474d}
+  .tier .price-num span{font-size:clamp(64px,6.6vw,104px)}
+  .tier .price-list{margin-top:auto;padding-top:22px}
+  .tier .tier-for{margin-bottom:22px}
+  .tier .price-list.extra{margin-top:0}
+  .tier .price-list.extra.on{margin-top:20px}
+
+  /* ---------- 答题卡：横过来，左边填涂，右边那句话 ---------- */
+  .card{margin:clamp(60px,10vh,120px) max(32px,calc((100vw - 1600px)/2)) 0;padding-bottom:56px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .card-in{max-width:none;padding:44px clamp(40px,4.6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(40px,4.6vw,80px);align-items:start}
+  .card-top,.card-note{grid-column:1/-1}
+  .card-h{grid-column:1;font-size:clamp(38px,3.6vw,56px)}
+  .omr{grid-column:1}
+  .omr fieldset{padding:16px 20px 18px}
+  .omr legend{font-size:17px}
+  .omr label{font-size:15px;transition:transform .15s}
+  .omr label:hover{transform:translateX(3px)}
+  .omr label:hover span{background:rgba(227,36,28,.08)}
+  .msg{grid-column:2;grid-row:3/5;margin-top:clamp(24px,4vh,40px);padding-left:clamp(28px,3vw,52px);border-left:1px dashed #a39b88;align-self:stretch;display:flex;flex-direction:column}
+  .msg-t{font-size:clamp(28px,2.5vw,38px);min-height:4.5em}
+  .msg-act .btn{flex:0 1 auto;min-width:160px}
+  .props{flex:1;min-height:150px;margin-top:20px}
+  .pencil{width:min(74%,400px);left:auto;right:16%;top:auto;bottom:0}
+  .eraser{width:96px;left:auto;right:4%;top:auto;bottom:6%}
+  .plane-anchor{right:auto;left:0;top:10%}
+
+  /* ---------- 尾 ---------- */
+  .finale-mk{width:min(60vw,900px)}
+  .foot{padding:22px max(56px,5vw) 22px max(120px,8vw)}
+
+  /* ---------- 侧栏：答题卡的填涂格当进度条，也是导航 ---------- */
+  .rail{display:flex;flex-direction:column;align-items:flex-start;gap:22px;position:fixed;z-index:40;left:clamp(18px,2vw,34px);top:50%;transform:translate(-90px,-50%);opacity:0;transition:transform .6s var(--spring),opacity .4s;mix-blend-mode:difference;color:#fff}
+  .rail.on{transform:translate(0,-50%);opacity:1}
+  .rail-logo{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.04em;line-height:1;color:#fff;text-decoration:none;rotate:-6deg;transition:rotate .3s var(--spring),scale .3s var(--spring)}
+  .rail-logo:hover{rotate:-2deg;scale:1.12}
+  .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .rail a{display:flex;align-items:center;gap:9px;padding:5px 0;text-decoration:none;font-size:12px;line-height:1}
+  .rail a i{position:relative;width:26px;height:13px;border:1.5px solid currentColor;border-radius:3px;overflow:hidden;opacity:.55;transition:opacity .2s}
+  .rail a i::after{content:"";position:absolute;inset:1px;background:currentColor;transform:scaleX(var(--p,0));transform-origin:left}
+  .rail a b{font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.06em;opacity:.55;transition:opacity .2s}
+  .rail a span{opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .3s var(--spring);white-space:nowrap}
+  .rail:hover a span,.rail a.on span,.rail a:focus-visible span{opacity:1;transform:none}
+  .rail a.on i,.rail a.on b,.rail a:hover i,.rail a:hover b{opacity:1}
+}
+
+/* 矮屏幕（笔记本 13 寸）：卷子上的字收一收 */
+@media (min-width:1000px) and (max-height:760px){
+  .p1 .exam-brand{display:none}
+  .p1 .notice{line-height:1.55}
+  .p1 .score-box i{height:50px}
+  .p1 .score-mk{width:96px}
+  .dp-pen{bottom:1%}
+}
+
+/* 作品墙留在版心里（左边要给侧栏让位）；侧栏压到答题卡上时只留格子 */
+@media (min-width:1000px){
+  .wrap .works{margin-left:0;margin-right:0;max-width:none;width:auto}
+  .rail.tight a span{display:none}
+  .m-only{display:none}
+}
+@media (max-width:999.98px){.d-only{display:none}}
+@media (min-width:1000px) and (max-height:760px){
+  .p1 .title{font-size:clamp(44px,min(5.6vw,10svh),96px)}
+  .p1 .exam-head{margin-top:10px}
+  .p1 .notice{margin-top:10px;padding:6px 14px}
+  .p1 .score{padding-top:8px}
+  .p1 .page-no,.q1 .page-no{margin-top:8px}
+  .dp-pen{left:31%}
+}

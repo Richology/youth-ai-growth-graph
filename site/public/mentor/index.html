@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Ma+Shan+Zheng&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="/home-v2/style.css">
+<link rel="stylesheet" href="/home-v2/desk.css">
+<link rel="stylesheet" href="/home-v2/works.css">
 </head>
 <body>
 
@@ -73,9 +75,9 @@
       <p class="u-kind" data-u>青少年创造者计划<i>12–18 岁</i></p>
       <p class="def" data-u>一位职业导师，一对一，陪孩子把他自己想做的东西做出来。</p>
       <ol class="u-points" data-u>
-        <li><b>01</b>工程师在用的工具</li>
-        <li><b>02</b>像真实企业那样协作</li>
-        <li><b>03</b>一对一的职业导师</li>
+        <li><a href="#tools"><b>01</b>工程师在用的工具</a></li>
+        <li><a href="#pro"><b>02</b>像真实企业那样协作</a></li>
+        <li><a href="#mentor"><b>03</b>一对一的职业导师</a></li>
       </ol>
     </div>
   </div>
@@ -83,6 +85,35 @@
   <!-- 试卷：第一题。JS 接管后切成上下两半，沿横线撕开 -->
   <div class="sheet">
     <div class="face paper" id="q1face">
+      <!-- 桌面端：真实试卷是横版 8K、左右两页。左页是卷头（手机上由上面的 #top 负责，这里隐藏） -->
+      <div class="p1">
+        <aside class="seal" aria-hidden="true"><span>学校<i></i>姓名<i></i>考号<i></i></span><b>密　封　线　内　不　要　答　题</b></aside>
+        <header class="exam-top"><span class="secret">绝密 ★ 启用前</span><span>试卷类型：<b>NOT</b></span></header>
+        <div class="exam-head">
+          <p class="exam-year">2026 年青少年创造者计划统一考试</p>
+          <p class="exam-kind">综合卷</p>
+          <p class="exam-brand">It's Not School · itsnot.school</p>
+        </div>
+        <p class="title" role="heading" aria-level="1"><span class="ln"><span>这张卷子，</span></span><span class="ln"><span>学校不考。</span></span></p>
+        <svg class="title-wave" viewBox="0 0 300 20" aria-hidden="true"><path pathLength="1" d="M4 9c40-6 70 8 110 2s80-8 120-1 40 4 60-1"/></svg>
+        <p class="exam-meta">考试时间：<u>不限</u>　　满分：<u>不设</u></p>
+        <div class="notice">
+          <strong>注意事项</strong>
+          <ol>
+            <li>本卷没有标准答案，也没有满分。</li>
+            <li>可以查资料、用 AI、随时问导师。</li>
+            <li>导师不代答，作品由考生本人完成。</li>
+          </ol>
+        </div>
+        <div class="score">
+          <div class="score-box">
+            <span>得分</span><span>阅卷人</span>
+            <i><span class="mk score-mk" data-k="score" role="img" aria-label="NOT"></span></i><i class="hand red">安瑟</i>
+          </div>
+          <p class="hand red score-note">← 不打分</p>
+        </div>
+        <p class="page-no"><span>第 1 页（共 2 页）</span><span>itsnot.school</span></p>
+      </div>
       <div class="q1">
         <header class="qh"><span>一、单项选择题</span><small>共 1 题</small></header>
         <p class="q1-t">1. 一个 12 岁的孩子，做了一款 30 关的 3D 滑雪游戏，已经上线。</p>
@@ -93,10 +124,10 @@
         </div>
         <p class="q1-t">他上的是哪一门课？</p>
         <ol class="q1-opts">
-          <li><b>A</b>编程课</li>
-          <li><b>B</b>AI 工具课</li>
-          <li><b>C</b>夏令营</li>
-          <li class="pick"><b>D</b>以上都不是</li>
+          <li data-opt="a"><b>A</b>编程课<span class="mk opt-mk" data-k="a"></span></li>
+          <li data-opt="b"><b>B</b>AI 工具课<span class="mk opt-mk" data-k="b"></span></li>
+          <li data-opt="c"><b>C</b>夏令营<span class="mk opt-mk" data-k="c"></span></li>
+          <li data-opt="d" class="pick"><b>D</b>以上都不是<span class="mk opt-mk ring-mk" data-k="d"></span></li>
         </ol>
         <p class="hand red q1-note">那是什么？撕开看 ↓</p>
         <p class="page-no"><span>第 2 页（共 2 页）</span><span>背面无试题</span></p>
@@ -104,6 +135,12 @@
     </div>
     <svg class="dash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
     <div class="flecks" aria-hidden="true"></div>
+    <!-- 桌面端：卷子旁边散着的文具，可以拖 -->
+    <div class="desk-props" aria-hidden="true">
+      <img class="dp dp-pen" data-depth="26" src="/home-v2/img/3d/pen.webp" alt="" width="996" height="333" draggable="false">
+      <img class="dp dp-pencil" data-depth="16" src="/home-v2/img/3d/pencil.webp" alt="" width="1113" height="382" draggable="false">
+      <img class="dp dp-eraser" data-depth="34" src="/home-v2/img/3d/eraser.webp" alt="" width="389" height="313" draggable="false">
+    </div>
   </div>
 </section>
 
@@ -122,6 +159,7 @@
     </header>
 
     <!-- 8 颗键帽：Blender 渲染，每颗有“弹起”和“按下”两张，按下时键底漏出这个工具自己颜色的光 -->
+    <div class="tools-grid">
     <ul class="stack" id="stack" aria-label="孩子在这里会用到的工具">
       <li><i class="key"><img src="/home-v2/img/3d/key-claude-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-claude-down.webp" alt="" width="420" height="420"></i><b>Claude Code</b><span>写代码</span></li>
       <li><i class="key"><img src="/home-v2/img/3d/key-codex-up.webp" alt="" width="420" height="420"><img class="dn" src="/home-v2/img/3d/key-codex-down.webp" alt="" width="420" height="420"></i><b>Codex</b><span>写代码</span></li>
@@ -141,6 +179,7 @@
         <p class="term-out" data-term-out>The latest tutorial is already committed and pushed: commit <code>0ce58e7</code> (Update Site source). It's live as version 66 at <code>slopehop.scriptlabs.ca</code>.</p>
         <p class="term-ok" data-term-out>✓ live · v66</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -222,21 +261,20 @@
       <div class="who-txt">
         <p class="who-stat" data-reveal><span class="num" data-count="15">15</span><span>年<br>互联网增长运营<br>与管理经验</span></p>
         <p class="hand red quote" data-write>我不教孩子用哪个工具，我教他怎么把一件事做完。</p>
+        <!-- 履历：六个职位一屏列完；高亮自己一行行走，点哪行停在哪行 -->
+        <ol class="cv" id="cv" aria-label="安瑟的过往任职">
+          <li class="on"><i class="chip dk"><img class="round" src="/home-v2/img/logos/richology.jpg" alt="Richology"></i><div><h3>创始人 · 青少年 AI 商业化导师</h3><p class="cv-co">Richology · 独立创业<span>当前</span></p><p class="cv-desc"><span>把 AI 工具、产品思维、商业表达和项目制学习结合，帮学生从会用 AI 走向能用 AI 创造作品。</span></p></div></li>
+          <li><i class="chip dk"><img src="/home-v2/img/logos/huohua.png" alt="火花思维"></i><div><h3>C 端用户产品和运营负责人</h3><p class="cv-co">火花思维<span>美股独角兽</span></p><p class="cv-desc"><span>带领几十人团队，用产品、内容和数据驱动全渠道用户的规模化增长。</span></p></div></li>
+          <li><i class="chip dk"><img src="/home-v2/img/logos/distinct.png" alt="卓正医疗"></i><div><h3>资深用户运营总监</h3><p class="cv-co">卓正医疗<span>港股上市</span></p><p class="cv-desc"><span>高端私立医疗连锁，负责全科业务增长和高净值用户运营体系。</span></p></div></li>
+          <li><i class="chip lt"><img src="/home-v2/img/logos/supermonkey.png" alt="SUPERMONKEY"></i><div><h3>高级增长运营经理</h3><p class="cv-co">超级猩猩<span>运动社交</span></p><p class="cv-desc"><span>带领团队负责用户增长与社群运营策略。</span></p></div></li>
+          <li><i class="chip lt"><img src="/home-v2/img/logos/guokr.png" alt="果壳"></i><div><h3>产品运营负责人</h3><p class="cv-co">果壳网<span>头部科普公司</span></p><p class="cv-desc"><span>负责知识付费产品「在行」与「分答」的产品运营。</span></p></div></li>
+          <li><i class="chip lt"><img src="/home-v2/img/logos/changyou.png" alt="畅游"></i><div><h3>渠道运营专家</h3><p class="cv-co">搜狐畅游<span>NASDAQ 上市</span></p><p class="cv-desc"><span>负责全球安卓应用商店的核心渠道运营和收入增长。</span></p></div></li>
+        </ol>
       </div>
     </div>
   </div>
 
-  <!-- 履历：六个职位一屏列完；高亮自己一行行走，点哪行停在哪行 -->
   <div class="wrap">
-    <ol class="cv" id="cv" aria-label="安瑟的过往任职">
-      <li class="on"><i class="chip dk"><img class="round" src="/home-v2/img/logos/richology.jpg" alt="Richology"></i><div><h3>创始人 · 青少年 AI 商业化导师</h3><p class="cv-co">Richology · 独立创业<span>当前</span></p><p class="cv-desc"><span>把 AI 工具、产品思维、商业表达和项目制学习结合，帮学生从会用 AI 走向能用 AI 创造作品。</span></p></div></li>
-      <li><i class="chip dk"><img src="/home-v2/img/logos/huohua.png" alt="火花思维"></i><div><h3>C 端用户产品和运营负责人</h3><p class="cv-co">火花思维<span>美股独角兽</span></p><p class="cv-desc"><span>带领几十人团队，用产品、内容和数据驱动全渠道用户的规模化增长。</span></p></div></li>
-      <li><i class="chip dk"><img src="/home-v2/img/logos/distinct.png" alt="卓正医疗"></i><div><h3>资深用户运营总监</h3><p class="cv-co">卓正医疗<span>港股上市</span></p><p class="cv-desc"><span>高端私立医疗连锁，负责全科业务增长和高净值用户运营体系。</span></p></div></li>
-      <li><i class="chip lt"><img src="/home-v2/img/logos/supermonkey.png" alt="SUPERMONKEY"></i><div><h3>高级增长运营经理</h3><p class="cv-co">超级猩猩<span>运动社交</span></p><p class="cv-desc"><span>带领团队负责用户增长与社群运营策略。</span></p></div></li>
-      <li><i class="chip lt"><img src="/home-v2/img/logos/guokr.png" alt="果壳"></i><div><h3>产品运营负责人</h3><p class="cv-co">果壳网<span>头部科普公司</span></p><p class="cv-desc"><span>负责知识付费产品「在行」与「分答」的产品运营。</span></p></div></li>
-      <li><i class="chip lt"><img src="/home-v2/img/logos/changyou.png" alt="畅游"></i><div><h3>渠道运营专家</h3><p class="cv-co">搜狐畅游<span>NASDAQ 上市</span></p><p class="cv-desc"><span>负责全球安卓应用商店的核心渠道运营和收入增长。</span></p></div></li>
-    </ol>
-
     <div class="shots">
       <figure data-shot style="--r:-2.5deg"><img src="/home-v2/img/anse/lesson1.webp" alt="安瑟在课堂上俯身看一位学生手里的作品" loading="lazy" width="1600" height="1067"></figure>
       <figure data-shot style="--r:2deg"><img src="/home-v2/img/anse/lesson24.webp" alt="路演现场，安瑟和获得季军的学生在台上合影" loading="lazy" width="1280" height="859"></figure>
@@ -285,13 +323,87 @@
       </article>
     </div>
 
+<div class="works" data-works>
+  <div class="works-head">
     <h3 class="works-h" data-lines><span class="ln"><span>做出来的东西</span></span></h3>
-    <div class="wall">
-      <figure data-shot style="--r:-2deg"><img src="/home-v2/img/ridgeline.jpg" alt="RidgeLine 滑雪游戏画面" loading="lazy"><figcaption>RidgeLine · 3D 滑雪游戏，30 关</figcaption></figure>
-      <figure data-shot style="--r:1.5deg"><img src="/home-v2/img/hackathon.jpg" alt="黑客松提交页面，状态为已提交" loading="lazy"><figcaption>黑客松 · 已提交</figcaption></figure>
-      <figure data-shot style="--r:1deg"><img src="/home-v2/img/skier.jpg" alt="滑雪者角色的 3D 骨骼绑定界面" loading="lazy"><figcaption>角色建模与骨骼绑定</figcaption></figure>
-      <figure data-shot style="--r:-1.5deg"><img src="/home-v2/img/tripo.jpg" alt="一个蓝色轮式机器的 3D 模型" loading="lazy"><figcaption>Tripo · 3D 模型</figcaption></figure>
+    <p class="works-count">8 件 · 全部可以打开</p>
+  </div>
+  <div class="works-body">
+    <div class="works-view" id="works-panel" data-works-view hidden>
+      <div class="works-persp"><div class="works-frame" data-works-frame><div class="works-stack" data-works-stack></div></div></div>
+      <p class="works-meta"><span class="works-type" data-works-type></span><span class="works-note" data-works-note hidden>AI 宣传插画 · 非实机截图</span></p>
+      <div class="works-text" data-works-text>
+        <p class="works-title" data-works-title></p>
+        <p class="works-blurb" data-works-blurb></p>
+      </div>
+      <a class="btn solid works-open" data-works-open href="#" target="_blank" rel="noopener">打开看看 ↗</a>
     </div>
+    <ol class="works-list" data-works-list>
+      <li class="works-bar" data-works-bar aria-hidden="true" hidden></li>
+      <li><a class="works-row" id="works-tab-01" href="https://ridgeline.scriptlabs.ca" target="_blank" rel="noopener">
+        <span class="works-cover"><img src="/home-v2/img/ridgeline.jpg" alt="RidgeLine 游戏画面" width="1500" height="942" loading="lazy" decoding="async"></span>
+        <span class="works-no" aria-hidden="true">01</span>
+        <span class="works-name">RidgeLine</span>
+        <span class="works-kind">游戏</span>
+        <span class="works-desc">3D 滑雪游戏，30 关，已上线。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-02" href="https://yoooov.cn/work/game4" target="_blank" rel="noopener" data-ai>
+        <span class="works-cover"><img src="/home-v2/img/works/lost-star-expedition.webp" alt="遗星远征宣传插画" width="1440" height="810" loading="lazy" decoding="async"></span>
+        <span class="works-note">AI 宣传插画 · 非实机截图</span>
+        <span class="works-no" aria-hidden="true">02</span>
+        <span class="works-name">遗星远征</span>
+        <span class="works-kind">游戏</span>
+        <span class="works-desc">穿越地牢，驾驶飞船奔赴未知星球。采集资源、对抗异形、合成装备，在探索与生存中开启星际远征。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-03" href="https://yoooov.cn/work/game10" target="_blank" rel="noopener" data-ai>
+        <span class="works-cover"><img src="/home-v2/img/works/rhythm-world.webp" alt="音律世界宣传插画" width="1440" height="810" loading="lazy" decoding="async"></span>
+        <span class="works-note">AI 宣传插画 · 非实机截图</span>
+        <span class="works-no" aria-hidden="true">03</span>
+        <span class="works-name">音律世界</span>
+        <span class="works-kind">游戏</span>
+        <span class="works-desc">跟随节拍畅快打歌，收集道具升级录音室与舞台，和初音未来一起，从小小空地走向闪耀的音乐会。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-04" href="https://yoooov.com/game/spacehopper" target="_blank" rel="noopener" data-ai>
+        <span class="works-cover"><img src="/home-v2/img/works/space-hopper.webp" alt="Space Hopper 宣传插画" width="1440" height="810" loading="lazy" decoding="async"></span>
+        <span class="works-note">AI 宣传插画 · 非实机截图</span>
+        <span class="works-no" aria-hidden="true">04</span>
+        <span class="works-name">Space Hopper</span>
+        <span class="works-kind">游戏</span>
+        <span class="works-desc">操控小球跃过星海中的悬浮平台，收集能量水晶，在跳跃与冲刺间找准落点，挑战反应与空间判断。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-05" href="https://yoooov.com/game/game" target="_blank" rel="noopener" data-ai>
+        <span class="works-cover"><img src="/home-v2/img/works/word-world.webp" alt="单词创世界宣传插画" width="1440" height="810" loading="lazy" decoding="async"></span>
+        <span class="works-note">AI 宣传插画 · 非实机截图</span>
+        <span class="works-no" aria-hidden="true">05</span>
+        <span class="works-name">单词创世界</span>
+        <span class="works-kind">游戏</span>
+        <span class="works-desc">在像素海岛上探索，用单词输入迎接挑战，收集资源、合成道具，让英语练习变成一场创造世界的冒险。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-06" href="https://bilitag.top" target="_blank" rel="noopener" data-ai>
+        <span class="works-cover"><img src="/home-v2/img/works/bili-tagger.webp" alt="Bili Tagger 宣传插画" width="1440" height="810" loading="lazy" decoding="async"></span>
+        <span class="works-note">AI 宣传插画 · 非实机截图</span>
+        <span class="works-no" aria-hidden="true">06</span>
+        <span class="works-name">Bili Tagger</span>
+        <span class="works-kind">工具</span>
+        <span class="works-desc">为B站视频添加专属标签，按标签搜索、整理合集，还能云端同步，让神作、宝藏与二刷清单井井有条。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-07" href="/works/mercury-letter" target="_blank" rel="noopener">
+        <span class="works-cover"><img src="/home-v2/img/works/mercury-letter.webp" alt="水星来信封面" width="1440" height="810" loading="lazy" decoding="async"></span>
+        <span class="works-no" aria-hidden="true">07</span>
+        <span class="works-name">水星来信</span>
+        <span class="works-kind">AI短剧</span>
+        <span class="works-desc">一个孤独的男孩翻开星球图册，向遥远的水星轻声问好。日常的寂静里，藏着对陪伴与回应的期待。</span>
+      </a></li>
+      <li><a class="works-row" id="works-tab-08" href="https://www.xiaoyuzhoufm.com/episode/6a30096e43a22a6955844931" target="_blank" rel="noopener">
+        <span class="works-cover"><img src="/home-v2/img/works/island-talks.webp" alt="岛岛几句封面" width="1440" height="726" loading="lazy" decoding="async"></span>
+        <span class="works-no" aria-hidden="true">08</span>
+        <span class="works-name">岛岛几句</span>
+        <span class="works-kind">播客</span>
+        <span class="works-desc">在真诚对谈中聊职业选择、创业经历与自我成长，听不同人生的本事与心事，探索不断更新自己的可能。</span>
+      </a></li>
+    </ol>
+  </div>
+</div>
   </div>
 </section>
 
@@ -301,29 +413,52 @@
     <p class="eyebrow" data-reveal><b>06</b></p>
     <h2 class="h" data-lines><span class="ln"><span>学费写清楚。</span></span></h2>
 
-    <div class="price" data-reveal>
-      <div class="seg" role="tablist" aria-label="付费方式">
-        <button role="tab" aria-selected="true" data-plan="month">月付</button>
-        <button role="tab" aria-selected="false" data-plan="year">年付</button>
-        <i class="seg-thumb"></i>
-      </div>
-      <p class="price-num"><small>¥</small><span id="pNum">4,980</span><em id="pUnit">/ 月</em></p>
-      <ul class="price-list">
-        <li>每周 1V1，每次 90 分钟</li>
-        <li>随时留言提问，24 小时内回</li>
-        <li>成长档案、路线图、每月成长报告</li>
-      </ul>
-      <ul class="price-list extra" id="pExtra" aria-label="年付多送">
-        <li>固定时间，全年锁定</li>
-        <li>每月一本实体书</li>
-        <li>年度作品集与项目路演</li>
-      </ul>
+    <!-- 三档从轻到重排开；手机上竖着排 -->
+    <div class="tiers">
+      <article class="tier" data-reveal>
+        <p class="tier-k"><b>第一步</b>单次</p>
+        <h3>成长诊断</h3>
+        <p class="tier-num"><small>¥</small><span>49</span></p>
+        <p class="tier-for">想知道该从哪里开始的家庭。</p>
+        <ul class="price-list">
+          <li>两份问卷，了解兴趣与现状</li>
+          <li>和导师做 30 分钟线上沟通</li>
+        </ul>
+      </article>
+      <article class="tier" data-reveal>
+        <p class="tier-k"><b>小组</b>六周 · 第 000 期</p>
+        <h3>Awakening 六周小组</h3>
+        <p class="tier-num"><small>¥</small><span>199</span></p>
+        <p class="tier-for">有一个想法，想和同伴一起做出第一版。</p>
+        <ul class="price-list">
+          <li>围绕自己的兴趣做一个项目</li>
+          <li>每周一次线上周会</li>
+          <li>同伴交流进展，互相给反馈</li>
+        </ul>
+      </article>
+      <article class="tier price" data-reveal>
+        <p class="tier-k"><b>一对一</b>持续</p>
+        <h3>一对一导师计划</h3>
+        <div class="seg" role="tablist" aria-label="付费方式">
+          <button role="tab" aria-selected="true" data-plan="month">月付</button>
+          <button role="tab" aria-selected="false" data-plan="year">年付</button>
+          <i class="seg-thumb"></i>
+        </div>
+        <p class="price-num"><small>¥</small><span id="pNum">4,980</span><em id="pUnit">/ 月</em></p>
+        <p class="tier-for">想围绕自己的项目，持续做下去。</p>
+        <ul class="price-list">
+          <li>每周 1V1，每次 90 分钟</li>
+          <li>随时留言提问，24 小时内回</li>
+          <li>成长档案、路线图、每月成长报告</li>
+        </ul>
+        <ul class="price-list extra" id="pExtra" aria-label="年付多送">
+          <li>固定时间，全年锁定</li>
+          <li>每月一本实体书</li>
+          <li>年度作品集与项目路演</li>
+        </ul>
+      </article>
     </div>
-
-    <div class="first-step" data-reveal>
-      <p class="fs-price"><small>第一步</small>¥49</p>
-      <p><b>成长诊断</b>两份问卷，加 30 分钟线上沟通。</p>
-    </div>
+    <p class="tiers-cta" data-reveal><a class="btn solid" href="#card">填答题卡，先聊 30 分钟</a><span>三档都从加导师微信开始。</span></p>
   </div>
 </section>
 
@@ -335,7 +470,7 @@
       <h2>答题卡</h2>
       <div class="barcode" aria-hidden="true"></div>
     </header>
-    <p class="card-note"><b>注意事项</b>　1. 请用手指填涂。　2. 没有标准答案。　3. 填完交卷，导师本人回复。</p>
+    <p class="card-note"><b>注意事项</b>　1. 请用<span class="m-only">手指</span><span class="d-only">鼠标</span>填涂。　2. 没有标准答案。　3. 填完交卷，导师本人回复。</p>
     <h3 class="card-h">交卷：先聊 30 分钟。</h3>
 
     <form class="omr" id="omr">
@@ -389,6 +524,19 @@
 
 </main>
 
+<nav class="rail" id="rail" aria-label="页内导航" hidden>
+  <a class="rail-logo" href="#tear" aria-label="回到卷头">NOT</a>
+  <ol>
+    <li><a href="#tools"><i></i><b>01</b><span>工具</span></a></li>
+    <li><a href="#pro"><i></i><b>02</b><span>协作</span></a></li>
+    <li><a href="#mentor"><i></i><b>03</b><span>导师</span></a></li>
+    <li><a href="#firsts"><i></i><b>04</b><span>第一次</span></a></li>
+    <li><a href="#time"><i></i><b>05</b><span>时间</span></a></li>
+    <li><a href="#price"><i></i><b>06</b><span>学费</span></a></li>
+    <li><a href="#card"><i></i><b>交</b><span>答题卡</span></a></li>
+  </ol>
+</nav>
+
 <div class="bar" id="bar" hidden>
   <span>It's <b>NOT</b> School</span>
   <a class="btn solid" href="#card">加微信，先聊 30 分钟</a>
@@ -408,5 +556,6 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 <script type="module" src="/home-v2/main.js"></script>
+<script type="module" src="/home-v2/works.js"></script>
 </body>
 </html>

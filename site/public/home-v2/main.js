@@ -12,6 +12,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (a, b, v) => Math.min(b, Math.max(a, v));
 let W = innerWidth, H = innerHeight;
+// 桌面端（PC first）和手机是两套排版；跨过断点就重新载入，省得两套动效互相打架
+const mqDesk = matchMedia('(min-width:1000px)'), desk = mqDesk.matches;
+mqDesk.addEventListener('change', () => location.reload());
+const rip = { gone: 0 };   // 撕开以后，画在整张卷子上的笔触要收起来（两半张上用的是它们的快照）
 if (live) { document.documentElement.classList.add('js'); gsap.registerPlugin(ScrollTrigger); }
 
 /* ---------- 渲染器与笔触 ---------- */
@@ -43,7 +47,7 @@ class Mark {
   }
   update() {
     const r = this.el.getBoundingClientRect();
-    if (!r.width || r.bottom < -60 || r.top > H + 60) { this.group.visible = false; return; }
+    if (!r.width || r.bottom < -60 || r.top > H + 60 || (this.onSheet && rip.gone > .5 && !this.force)) { this.group.visible = false; return; }
     this.group.visible = true;
     const vb = this.def.vb, sx = r.width / vb[2], sy = r.height / vb[3];
     this.k = Math.sqrt(sx * sy);
@@ -56,14 +60,39 @@ class Mark {
   }
   play(delay = this.delay) {
     if (this.played) return; this.played = true;
-    if (!live) { this.strokes.forEach(s => s.rev = 1.06); return; }
-    const tl = gsap.timeline({ delay });
+    if (!live) { this.strokes.forEach(s => s.rev = 1.06); this.done = true; return; }
+    const tl = gsap.timeline({ delay, onComplete: () => { this.done = true; } });
     this.strokes.forEach(s => tl.to(s, { rev: 1.06, duration: clamp(.16, .5, s.len * this.k / 1500), ease: 'power2.inOut' }, '>-0.03'));
   }
 }
 const marks = $$('[data-brush]').map((el, i) => { const m = new Mark(el, i); el._mark = m; return m; });
 const markIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target._mark.play(); markIO.unobserve(e.target); } }), { threshold: .45 });
 marks.forEach(m => { if (!m.manual) markIO.observe(m.el); else if (!live) m.play(); });
+
+/* 画在整张卷子上的笔触（得分栏的 NOT、选项上的叉和圈）：WebGL 画布盖在全页最上层，没法跟着纸被撕成两半。
+   所以写完以后从画布上抠一张快照，贴到上下两半张对应的位置（[data-k] 相同的元素），撕的时候换成快照。 */
+const sheetMarks = [];
+function sheetMark(el, brush, delay = 0) {
+  el.dataset.brush = brush;
+  const m = new Mark(el, marks.length + 3); m.onSheet = true; el._mark = m; marks.push(m); sheetMarks.push(m); m.play(delay);
+  return m;
+}
+const snapCv = document.createElement('canvas'), snapCx = snapCv.getContext('2d');
+function snapMarks() {
+  const todo = sheetMarks.filter(m => !m.snapped && (m.done || rip.gone > .5));
+  if (!todo.length) return;
+  todo.forEach(m => { m.strokes.forEach(s => s.rev = 1.06); m.force = true; m.update(); });
+  renderer.clear(); renderer.render(scene, cam);
+  for (const m of todo) {
+    const r = m.el.getBoundingClientRect(), w = Math.round(r.width * DPR), h = Math.round(r.height * DPR);
+    m.force = false; m.snapped = true;
+    if (!w || !h) continue;
+    snapCv.width = w; snapCv.height = h;
+    snapCx.drawImage(canvas, Math.round(r.left * DPR), Math.round(r.top * DPR), w, h, 0, 0, w, h);
+    const url = `url(${snapCv.toDataURL()})`;
+    $$(`.half:not(.whole) .mk[data-k="${m.el.dataset.k}"]`).forEach(e => e.style.setProperty('--snap', url));
+  }
+}
 
 /* ---------- 纸飞机 ---------- */
 const pScene = new THREE.Scene();
@@ -154,6 +183,7 @@ function frame(time) {
       t.el.style.transform = `translate3d(${x}px,0,0) skewX(${skew * -t.dir}deg)`;
     }
   }
+  snapMarks();
   for (const m of marks) m.update();
   if (flight.on) {
     plane.position.copy(flight.curve.getPoint(flight.t));
@@ -210,6 +240,7 @@ if (live) {
   const B = half('b'), T = half('t');
   const whole = mk('half whole'), wf = mk('face paper'); wf.innerHTML = html; whole.append(wf);
   src.replaceWith(B, T, whole);
+  T.querySelector('.face').setAttribute('aria-hidden', 'true');
   const dash = $('.dash'), shade = $('.shade', T);
   $('path', dash).setAttribute('d', 'M' + xs.map((x, i) => `${x} ${f(base[i])}`).join('L'));
   gsap.set(dash, { clipPath: 'inset(0 100% 0 0)' });
@@ -233,6 +264,8 @@ if (live) {
     // 二、口子从左边裂开
     .addLabel('rip')
     .set(whole, { autoAlpha: 0 }, 'rip')
+    .set(rip, { gone: 1 }, 'rip')
+    .to('.desk-props', { autoAlpha: 0, y: 40, duration: .7, ease: 'power2.in' }, 'rip-=.5')
     .to(dash, { opacity: 0, duration: .3 }, 'rip')
     .to(T, { rotation: -3.5, rotationX: 4, yPercent: -.6, duration: 1.4, ease: 'power2.in' }, 'rip')
     .to(B, { rotation: .8, yPercent: .8, duration: 1.3, ease: 'power2.in' }, 'rip+=.15')
@@ -247,6 +280,7 @@ if (live) {
     .to({}, { duration: 1.2 });
   // 名字里的 NOT 跟着滚动一笔一笔写出来，往回滚会收回去（不然会盖在试卷上）
   { const m = $('.lockup-mk')._mark; m.played = true; tl.to(m.strokes, { rev: 1.06, duration: .5, stagger: .28, ease: 'power2.inOut' }, 'gone+=1.7'); }
+  stage._tl = tl;
   bits.forEach(({ b, dx, dy, rot, at }) => {
     tl.fromTo(b, { opacity: 0, x: 0, y: 0, rotation: 0 }, { opacity: 1, duration: .05 }, `rip+=${.5 + at * 1.2}`)
       .to(b, { x: dx, y: dy, rotation: rot, duration: 1.6, ease: 'power1.in' }, '<')
@@ -264,6 +298,46 @@ if (live) {
   gsap.from('.title-wave path', { strokeDashoffset: 1, duration: .9, ease: 'power2.inOut', delay: 1.05 });
   // NOT 写完，阅卷的红笔被随手搁到卷面上
   gsap.from('.pen', { x: 70, y: -28, rotation: 11, opacity: 0, duration: 1, ease: 'power3.out', delay: 2.5 });
+
+  /* ---------- 桌面端首屏：横版试卷落到桌上，文具跟着摆上来 ---------- */
+  if (desk) {
+    const whole = $('.half.whole');
+    gsap.from(sheet, { y: 46, opacity: 0, duration: 1.1, ease: 'power3.out' });
+    gsap.from('.p1 > :not(.seal):not(.title):not(.title-wave), .q1 > *', { y: 18, opacity: 0, duration: .8, ease: 'power3.out', stagger: { each: .05, from: 'start' }, delay: .35 });
+    sheetMark($('.p1 .score-mk', whole), 'not', 1.5);
+    $$('.p1 .score-note').forEach(el => { gsap.set(el, { clipPath: HIDE }); write(el, 2.7); });
+
+    // 文具：一件件落到桌上；鼠标移动时按远近错开一点（景深）；可以拿起来拖
+    const props = $$('.dp').map(el => ({ el, depth: +el.dataset.depth, dx: 0, dy: 0, qx: gsap.quickTo(el, 'x', { duration: .7, ease: 'power3' }), qy: gsap.quickTo(el, 'y', { duration: .7, ease: 'power3' }) }));
+    gsap.from('.dp', { y: -90, opacity: 0, scale: 1.12, duration: .9, ease: 'bounce.out', stagger: .14, delay: 2.2 });
+    let mx = 0, my = 0;
+    const place = () => props.forEach(p => { if (!p.held) { p.qx(p.dx + mx * p.depth); p.qy(p.dy + my * p.depth); } });
+    addEventListener('pointermove', e => { if (scrollY > H) return; mx = e.clientX / W - .5; my = e.clientY / H - .5; place(); }, { passive: true });
+    props.forEach(p => {
+      p.el.addEventListener('pointerdown', e => {
+        p.held = { x: e.clientX - p.dx, y: e.clientY - p.dy }; p.el.setPointerCapture(e.pointerId); p.el.classList.add('drag');
+        gsap.to(p.el, { scale: 1.06, duration: .18, ease: 'power2.out' });
+      });
+      p.el.addEventListener('pointermove', e => { if (!p.held) return; p.dx = e.clientX - p.held.x; p.dy = e.clientY - p.held.y; gsap.set(p.el, { x: p.dx + mx * p.depth, y: p.dy + my * p.depth }); });
+      const drop = () => { if (!p.held) return; p.held = null; p.el.classList.remove('drag'); gsap.to(p.el, { scale: 1, duration: .45, ease: 'bounce.out' }); };
+      p.el.addEventListener('pointerup', drop); p.el.addEventListener('pointercancel', drop);
+    });
+
+    // 第一题可以真的作答：选错，红笔打叉；选 D，红笔圈出来，卷子自己撕开
+    const NO = { a: '不是', b: '也不是', c: '还不是' };
+    $$('[data-opt]', whole).forEach(li => li.addEventListener('click', () => {
+      const k = li.dataset.opt; if (li._done) return; li._done = true;
+      if (k === 'd') {
+        sheetMark($('.opt-mk', li), 'circle');
+        const st = stage._tl.scrollTrigger;
+        if (lenis && scrollY < st.end - 10) gsap.delayedCall(.55, () => lenis.scrollTo(st.end, { duration: 4.2, easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 }));
+      } else {
+        sheetMark($('.opt-mk', li), 'cross');
+        $$(`[data-opt="${k}"]`).forEach(x => x.classList.add('no'));
+        gsap.fromTo(li, { x: 0 }, { x: 5, duration: .07, repeat: 5, yoyo: true, ease: 'power1.inOut', clearProps: 'x' });
+      }
+    }));
+  }
 
   $$('[data-reveal]').forEach(el => gsap.from(el, { y: 44, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   $$('[data-lines]').forEach(el => gsap.from($$('.ln>span', el), { yPercent: 115, rotate: 4, transformOrigin: '0 100%', duration: 1.1, ease: 'power4.out', stagger: .1, scrollTrigger: { trigger: el, start: 'top 84%' } }));
@@ -567,6 +641,34 @@ $('#copy').addEventListener('click', async e => {
     bar.classList.toggle('on', past && !(c.top < H * .8 && c.bottom > H * .3));
   };
   addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+}
+
+/* ---------- 桌面端侧栏：答题卡的填涂格，滚到哪一节涂到哪一格；点一下跳过去 ---------- */
+if (desk) {
+  const rail = $('#rail'); rail.hidden = false;
+  const items = $$('a[href^="#"]', rail).slice(1).map(a => ({ a, sec: $(a.getAttribute('href')), bar: $('i', a) }));
+  const first = $('#tools');
+  const sync = () => {
+    rail.classList.toggle('on', first.getBoundingClientRect().top < H * .6);
+    let cur = null;
+    for (const it of items) {
+      const r = it.sec.getBoundingClientRect(), p = clamp(0, 1, (H * .5 - r.top) / r.height);
+      it.bar.style.setProperty('--p', p.toFixed(3));
+      if (r.top < H * .5) cur = it;
+    }
+    items.forEach(it => it.a.classList.toggle('on', it === cur));
+    rail.classList.toggle('tight', !!cur && cur.sec.id === 'card');
+  };
+  if (gsap) gsap.ticker.add(sync); else { addEventListener('scroll', sync, { passive: true }); sync(); }
+
+  // 键盘：数字键 1–8 按下对应的键帽（工具那一屏在眼前的时候）
+  const keys = $$('#stack li');
+  addEventListener('keydown', e => {
+    const i = '12345678'.indexOf(e.key); if (i < 0 || e.repeat || e.metaKey || e.ctrlKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+    const r = keys[i].getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return;
+    keys[i].classList.add('on');
+  });
+  addEventListener('keyup', e => { const i = '12345678'.indexOf(e.key); if (i >= 0) keys[i].classList.remove('on'); });
 }
 
 addEventListener('load', () => { if (live) ScrollTrigger.refresh(); });
