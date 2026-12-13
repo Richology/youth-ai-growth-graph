@@ -20,7 +20,7 @@
 
 .tiers{display:grid;gap:14px;margin-top:clamp(32px,6vh,64px)}
 .tier{position:relative;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,32px);background:var(--bg2);display:flex;flex-direction:column}
-.tier.price{margin-top:0;max-width:none;background:linear-gradient(160deg,#17191D,#0E0F12 60%)}
+.tier.price{margin-top:0;max-width:none;background:linear-gradient(160deg,#FFFDF7,#FFF3CC 70%)}
 .tier h3{margin:6px 0 0;font-size:clamp(22px,2.2vw,28px);font-weight:900;line-height:1.3;letter-spacing:-.01em}
 .tier-k{margin:0;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim)}
 .tier-k b{color:var(--hot);font-family:var(--sans);font-weight:700}
@@ -29,12 +29,12 @@
 .tier-num span{font-size:clamp(50px,6vw,84px)}
 .tier .seg{align-self:flex-start;margin-top:14px}
 .tier .price-num{margin-top:14px}
-.tier-for{margin:12px 0 0;font-size:15px;line-height:1.6;color:#C9C6BD}
+.tier-for{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--soft)}
 .tier .price-list{margin-top:18px;padding-top:18px;font-size:15px}
 .nots{margin-top:clamp(28px,5vh,52px);display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px}
 .nots-k{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--dim)}
 .nots ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px clamp(18px,3vw,44px)}
-.nots li{position:relative;font-weight:900;font-size:clamp(22px,2.6vw,40px);line-height:1.3;letter-spacing:-.02em;color:#77756e}
+.nots li{position:relative;font-weight:900;font-size:clamp(22px,2.6vw,40px);line-height:1.3;letter-spacing:-.02em;color:#8A8272}
 .nots li::after{content:"";position:absolute;left:-6%;right:-6%;top:52%;height:.13em;border-radius:99px;background:var(--hot);rotate:-3deg;transform-origin:left;transition:transform .5s cubic-bezier(.6,0,.2,1)}
 .js .nots li::after{transform:scaleX(0)}
 .js .nots.on li::after{transform:scaleX(1)}
@@ -58,7 +58,7 @@
   .js .sheet{margin:0;inset:clamp(14px,2.6svh,28px) max(32px,calc((100vw - 1600px)/2))}
   .face{min-height:calc(100svh - 56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .half .face{min-height:0}
-  .half.whole{filter:drop-shadow(0 24px 40px rgba(0,0,0,.6))}
+  .half.whole{filter:drop-shadow(0 24px 40px rgba(70,52,20,.34))}
   /* 对折过的折痕：渲染出来的光影图正片叠底，中缝再压一条暗线 */
   .face::before{content:"";position:absolute;inset:0;z-index:3;background:url(img/3d/paper-light.webp) center/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
   .face::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px;z-index:3;background:linear-gradient(90deg,transparent,rgba(60,50,30,.09) 48%,rgba(255,255,255,.5) 50%,rgba(60,50,30,.06) 52%,transparent);pointer-events:none}
@@ -113,7 +113,7 @@
   /* ---------- 02 协作 ---------- */
   .duo{gap:28px}
   .dcard{padding:32px;transition:border-color .3s,transform .5s var(--spring)}
-  .dcard:hover{border-color:#44474d;transform:translateY(-4px)}
+  .dcard:hover{border-color:#1A1A1A;transform:translateY(-4px)}
   .dcard h3{font-size:34px}
 
   /* ---------- 03 导师：左边照片跟着走，右边履历 ---------- */
@@ -142,13 +142,13 @@
   .span .big{grid-row:auto;font-size:clamp(96px,9.6vw,168px)}
   .span .scn,.span .pts{grid-column:auto}
   .scn{padding:18px;transition:border-color .3s}
-  .span:hover .scn{border-color:#44474d}
+  .span:hover .scn{border-color:#1A1A1A}
   .pts li{font-size:15px}
 
   /* ---------- 06 学费：三档并排 ---------- */
   .tiers{grid-template-columns:minmax(0,.82fr) minmax(0,.9fr) minmax(0,1.28fr);gap:20px;align-items:stretch}
   .tier{padding:34px 32px;transition:transform .5s var(--spring),border-color .3s}
-  .tier:hover{transform:translateY(-6px);border-color:#44474d}
+  .tier:hover{transform:translateY(-6px);border-color:#1A1A1A}
   .tier .price-num span{font-size:clamp(64px,6.6vw,104px)}
   .tier .price-list{margin-top:auto;padding-top:22px}
   .tier .tier-for{margin-bottom:22px}
@@ -156,7 +156,7 @@
   .tier .price-list.extra.on{margin-top:20px}
 
   /* ---------- 答题卡：横过来，左边填涂，右边那句话 ---------- */
-  .card{margin:clamp(60px,10vh,120px) max(32px,calc((100vw - 1600px)/2)) 0;padding-bottom:56px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .card{margin:clamp(60px,10vh,120px) max(32px,calc((100vw - 1600px)/2)) 0;padding-bottom:56px;box-shadow:0 24px 60px -18px rgba(70,52,20,.4)}
   .card-in{max-width:none;padding:44px clamp(40px,4.6vw,80px) 0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(40px,4.6vw,80px);align-items:start}
   .card-top,.card-note{grid-column:1/-1}
   .card-h{grid-column:1;font-size:clamp(38px,3.6vw,56px)}
@@ -179,9 +179,9 @@
   .foot{padding:22px max(56px,5vw) 22px max(120px,8vw)}
 
   /* ---------- 侧栏：答题卡的填涂格当进度条，也是导航 ---------- */
-  .rail{display:flex;flex-direction:column;align-items:flex-start;gap:22px;position:fixed;z-index:40;left:clamp(18px,2vw,34px);top:50%;transform:translate(-90px,-50%);opacity:0;transition:transform .6s var(--spring),opacity .4s;mix-blend-mode:difference;color:#fff}
+  .rail{display:flex;flex-direction:column;align-items:flex-start;gap:22px;position:fixed;z-index:40;left:clamp(18px,2vw,34px);top:50%;transform:translate(-90px,-50%);opacity:0;transition:transform .6s var(--spring),opacity .4s;color:var(--fg)}
   .rail.on{transform:translate(0,-50%);opacity:1}
-  .rail-logo{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.04em;line-height:1;color:#fff;text-decoration:none;rotate:-6deg;transition:rotate .3s var(--spring),scale .3s var(--spring)}
+  .rail-logo{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:.04em;line-height:1;color:var(--fg);text-decoration:none;rotate:-6deg;transition:rotate .3s var(--spring),scale .3s var(--spring)}
   .rail-logo:hover{rotate:-2deg;scale:1.12}
   .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
   .rail a{display:flex;align-items:center;gap:9px;padding:5px 0;text-decoration:none;font-size:12px;line-height:1}
