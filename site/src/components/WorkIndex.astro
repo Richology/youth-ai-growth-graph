@@ -1,0 +1,425 @@
+---
+import works from '../data/works.json';
+import '../styles/work-viewer.css';
+
+interface Props { id?: string }
+const { id } = Astro.props;
+const categories = ['全部', '游戏', '工具', 'AI短剧', '播客'];
+---
+<work-index id={id} tabindex={id ? '-1' : undefined}>
+  <header class="index-head">
+    <div>
+      <h2>全部作品</h2>
+      <p class="index-note">游戏和工具的封面为 AI 生成宣传插画，非实机截图。</p>
+    </div>
+    <div class="index-tools">
+      <div class="index-filters" role="group" aria-label="按作品类型筛选">
+        {categories.map((category, index) => (
+          <button type="button" data-filter={category} aria-pressed={index === 0}>
+            {category}<span>{category === '全部' ? works.length : works.filter(work => work.category === category).length}</span>
+          </button>
+        ))}
+      </div>
+      <p class="work-count" role="status">共 {works.length} 项作品</p>
+    </div>
+  </header>
+
+  <section class="index-list" aria-label="作品列表">
+    {works.map(work => (
+      <a
+        class="work-row"
+        href={`/works/${work.slug}`}
+        data-work={work.slug}
+        data-category={work.category}
+        data-note={work.coverNote}
+        data-astro-reload
+        aria-haspopup="dialog"
+        aria-label={`全屏查看${work.title}`}
+      >
+        <span class="row-number">{work.number}</span>
+        <span class="row-title">{work.title}</span>
+        <span class="row-category">{work.category}</span>
+        <span class="row-author">{work.author ?? ''}</span>
+        <span class="row-cover" data-work-cover>
+          <img src={work.cover} alt="" width="1440" height="810" loading="lazy" />
+        </span>
+        <span class="row-note">{work.coverNote}</span>
+        <span class="row-arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </section>
+
+  <div class="index-preview" data-index-preview aria-hidden="true">
+    <img alt="" width="1440" height="810" />
+    <span data-index-preview-note></span>
+  </div>
+</work-index>
+
+<style>
+  work-index {
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ink: #1d323b;
+    --warm: #e8552d;
+    display: block;
+    padding-block: clamp(26px, 4vw, 56px) clamp(48px, 6vw, 96px);
+    scroll-margin-top: 12px;
+  }
+
+  work-index:focus { outline: none; }
+
+  .index-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 22px 32px;
+    margin-bottom: clamp(20px, 2.6vw, 34px);
+  }
+
+  .index-head h2 {
+    color: var(--ink);
+    font-size: clamp(34px, 4.6vw, 64px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+  }
+
+  .index-note { margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+  .index-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .index-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .index-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 8px 16px;
+    border: 1px solid #c9d4d0;
+    border-radius: 99px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .16s, border-color .16s, color .16s, transform .12s;
+  }
+
+  .index-filters button span {
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    opacity: .6;
+  }
+
+  .index-filters button:hover { border-color: var(--teal); }
+  .index-filters button:active { transform: scale(.96); }
+
+  .index-filters button[aria-pressed='true'] {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .index-filters button:focus-visible { outline-offset: 3px; }
+  .work-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- typographic index (default: wide screens) ---------- */
+  .index-list { border-bottom: 1px solid var(--line); }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 96px minmax(0, 150px) 112px 46px;
+    align-items: center;
+    column-gap: clamp(12px, 2vw, 28px);
+    padding-block: clamp(16px, 1.8vw, 24px);
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+    transition: opacity .2s ease-out;
+  }
+
+  .work-row[hidden] { display: none; }
+  .work-row:focus-visible { outline-offset: 2px; border-radius: 6px; }
+
+  .row-number {
+    color: var(--warm);
+    font-size: 14px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .04em;
+  }
+
+  .row-title {
+    overflow: hidden;
+    font-size: clamp(26px, 3.3vw, 46px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: transform .3s var(--ease-out), color .16s;
+  }
+
+  .row-category, .row-author { color: #53676d; font-size: 14px; font-weight: 500; }
+  .row-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row-note { display: none; }
+
+  .row-cover {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    background: #e9eeea;
+  }
+
+  .row-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+  .row-arrow {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border: 1px solid #c5d1cd;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: background .16s, border-color .16s, color .16s, transform .3s var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .index-list:has(.work-row:hover) .work-row:not(:hover) { opacity: .42; }
+    .work-row:hover .row-title { color: var(--teal); transform: translateX(12px); }
+
+    .work-row:hover .row-arrow {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+  }
+
+  .work-row:focus-visible .row-title { color: var(--teal); }
+
+  /* cursor-following cover */
+  .index-preview {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: clamp(260px, 26vw, 400px);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    will-change: transform;
+    transition: opacity .18s ease-out, visibility 0s .18s;
+  }
+
+  .index-preview[data-visible] { opacity: 1; visibility: visible; transition: opacity .18s ease-out; }
+
+  .index-preview img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #e9eeea;
+    box-shadow: 0 24px 50px -20px #1d323b66;
+  }
+
+  .index-preview span {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: #fff;
+    color: #53676d;
+    font-size: 11px;
+    box-shadow: 0 2px 10px #1d323b1a;
+  }
+
+  @media (max-width: 899.98px) {
+    .work-row { grid-template-columns: 40px minmax(0, 1fr) 72px 96px 42px; }
+    .row-author { display: none; }
+    .row-arrow { width: 42px; height: 42px; }
+  }
+
+  /* ---------- cards (phones) ---------- */
+  @media (max-width: 759.98px) {
+    .index-head { align-items: start; flex-direction: column; }
+    .index-filters { gap: 6px; }
+    .index-filters button { min-height: 40px; padding: 6px 13px; font-size: 13px; gap: 6px; }
+
+    .index-list { display: grid; gap: 30px; border-bottom: 0; }
+
+    .work-row {
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        'cover cover'
+        'number category'
+        'title title'
+        'author author'
+        'note note';
+      column-gap: 10px;
+      row-gap: 4px;
+      padding: 0;
+      border-top: 0;
+    }
+
+    .row-cover { grid-area: cover; margin-bottom: 10px; border-radius: 12px; }
+    .row-number { grid-area: number; }
+    .row-category { grid-area: category; font-size: 13px; }
+    .row-title { grid-area: title; font-size: 26px; white-space: normal; }
+    .row-author { display: block; grid-area: author; font-size: 13px; }
+    .row-author:empty { display: none; }
+    .row-note { display: block; grid-area: note; color: var(--muted); font-size: 11px; }
+    .row-arrow { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    work-index * { transition: none !important; }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let teardown: (() => void) | undefined;
+
+  function setupIndex() {
+    const index = document.querySelector<HTMLElement>('work-index');
+    if (!index) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    /* ---------- filter with FLIP ---------- */
+    const buttons = index.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const rows = [...index.querySelectorAll<HTMLAnchorElement>('.work-row')];
+    const count = index.querySelector<HTMLElement>('.work-count')!;
+    let filterAnimations: Animation[] = [];
+
+    buttons.forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const animate = !reducedMotion.matches && typeof index.animate === 'function';
+      const previousBounds = new Map<HTMLElement, DOMRect>();
+      if (animate) {
+        rows.filter(row => !row.hidden).forEach(row => previousBounds.set(row, row.getBoundingClientRect()));
+      }
+      filterAnimations.forEach(animation => animation.cancel());
+      filterAnimations = [];
+
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      rows.forEach(row => {
+        row.hidden = button.dataset.filter !== '全部' && row.dataset.category !== button.dataset.filter;
+      });
+      const visible = rows.filter(row => !row.hidden);
+      count.textContent = `共 ${visible.length} 项作品`;
+      hidePreview();
+      if (!animate) return;
+
+      visible.forEach(row => {
+        const previous = previousBounds.get(row);
+        if (!previous || previous.bottom <= 0 || previous.top >= window.innerHeight) {
+          filterAnimations.push(row.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], {
+            duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)',
+          }));
+          return;
+        }
+        const next = row.getBoundingClientRect();
+        const x = previous.left - next.left;
+        const y = previous.top - next.top;
+        if (x || y) {
+          filterAnimations.push(row.animate([
+            { transform: `translate(${x}px, ${y}px)` },
+            { transform: 'translate(0, 0)' },
+          ], { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' }));
+        }
+      });
+    }, { signal }));
+
+    /* ---------- cursor-following cover ---------- */
+    const list = index.querySelector<HTMLElement>('.index-list')!;
+    const preview = index.querySelector<HTMLElement>('[data-index-preview]')!;
+    const previewImage = preview.querySelector('img')!;
+    const previewNote = preview.querySelector<HTMLElement>('[data-index-preview-note]')!;
+    let frame = 0;
+    let shown = false;
+    let pointerX = 0, pointerY = 0, x = 0, y = 0, tilt = 0;
+
+    function place() {
+      const width = preview.offsetWidth;
+      const height = preview.offsetHeight;
+      const viewport = document.documentElement.clientWidth;
+      let left = pointerX + 28;
+      if (left + width > viewport - 12) left = pointerX - 28 - width;
+      const top = Math.max(12, Math.min(window.innerHeight - height - 12, pointerY - height * .55));
+      return { left: Math.max(12, left), top };
+    }
+
+    function follow() {
+      frame = 0;
+      if (!shown) return;
+      const goal = place();
+      const dx = goal.left - x;
+      const dy = goal.top - y;
+      x += dx * .2;
+      y += dy * .2;
+      tilt += (Math.max(-5, Math.min(5, dx * .05)) - tilt) * .2;
+      preview.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
+      if (Math.abs(dx) > .3 || Math.abs(dy) > .3 || Math.abs(tilt) > .05) frame = requestAnimationFrame(follow);
+    }
+
+    function hidePreview() {
+      shown = false;
+      preview.removeAttribute('data-visible');
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    function showPreview(row: HTMLAnchorElement, event: PointerEvent) {
+      if (!finePointer.matches || event.pointerType !== 'mouse' || document.querySelector('dialog[open]')) return;
+      const source = row.querySelector('img')!;
+      if (previewImage.getAttribute('src') !== source.getAttribute('src')) previewImage.src = source.src;
+      previewNote.textContent = row.dataset.note ?? '';
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!shown) {
+        shown = true;
+        const start = place();
+        x = start.left;
+        y = start.top;
+        tilt = 0;
+        preview.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        preview.setAttribute('data-visible', '');
+      }
+      if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(follow);
+    }
+
+    rows.forEach(row => {
+      row.addEventListener('pointerenter', event => showPreview(row, event), { signal });
+      row.addEventListener('click', hidePreview, { signal });
+    });
+    list.addEventListener('pointermove', event => {
+      if (!shown) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (reducedMotion.matches) {
+        const spot = place();
+        preview.style.transform = `translate3d(${spot.left}px, ${spot.top}px, 0)`;
+      } else if (!frame) frame = requestAnimationFrame(follow);
+    }, { signal });
+    list.addEventListener('pointerleave', hidePreview, { signal });
+    window.addEventListener('scroll', () => { if (shown) hidePreview(); }, { passive: true, signal });
+
+    teardown = () => {
+      controller.abort();
+      hidePreview();
+      filterAnimations.forEach(animation => animation.cancel());
+    };
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    teardown?.();
+    teardown = undefined;
+    setupIndex();
+  });
+  document.addEventListener('astro:before-swap', () => {
+    teardown?.();
+    teardown = undefined;
+  });
+</script>

@@ -47,7 +47,7 @@ test('tabs switch content without a document reload and keep separate addresses'
 
     if (path === '/works') {
       await page.getByRole('button', { name: /^工具/ }).click();
-      await expect(page.locator('.portfolio-card:visible')).toHaveCount(1);
+      await expect(page.locator('.work-row:visible')).toHaveCount(1);
       await page.getByRole('link', { name: '全屏查看Bili Tagger' }).click();
       await expect(page.getByRole('dialog', { name: 'Bili Tagger' })).toBeVisible();
       await page.keyboard.press('Escape');
@@ -94,9 +94,9 @@ test('home packages show current prices and open consultation in place', async (
 
 test('film expands to fill the page and returns to the filtered card', async ({ page }) => {
   await page.goto('/works');
-  await expect(page.locator('.portfolio-card:visible')).toHaveCount(7);
+  await expect(page.locator('.work-row:visible')).toHaveCount(7);
   await page.getByRole('button', { name: /^游戏/ }).click();
-  await expect(page.locator('.portfolio-card:visible')).toHaveCount(4);
+  await expect(page.locator('.work-row:visible')).toHaveCount(4);
   await page.getByRole('button', { name: /^AI短剧/ }).click();
   const card = page.getByRole('link', { name: '全屏查看水星来信' });
   await card.scrollIntoViewIfNeeded();
@@ -163,6 +163,7 @@ test('work posters open in place and the catalog is reachable on mobile', async 
   const wall = page.getByRole('region', { name: '学员作品' });
   await expect(wall.getByRole('link', { name: /^通过海报查看/ })).toHaveCount(7);
   const poster = wall.getByRole('link', { name: '通过海报查看Bili Tagger' });
+  await poster.scrollIntoViewIfNeeded();
   await expect(poster).toBeInViewport();
   await poster.click();
   await expect(page.getByRole('dialog', { name: 'Bili Tagger' })).toBeVisible();
@@ -184,7 +185,7 @@ test('work filters move visible cards and skip motion when requested', async ({ 
   const card = page.getByRole('link', { name: '全屏查看Bili Tagger' });
   const tool = page.getByRole('button', { name: /^工具/ });
   const movement = await tool.evaluate(button => {
-    const card = document.querySelector<HTMLElement>('.portfolio-card[data-work="bili-tagger"]')!;
+    const card = document.querySelector<HTMLElement>('.work-row[data-work="bili-tagger"]')!;
     const before = card.getBoundingClientRect().top;
     (button as HTMLButtonElement).click();
     const motion = card.getAnimations().find(animation => animation.effect instanceof KeyframeEffect);
@@ -202,7 +203,7 @@ test('work filters move visible cards and skip motion when requested', async ({ 
   await page.getByRole('button', { name: /^全部/ }).click();
   await tool.click();
   expect(await card.evaluate(element => element.getAnimations().length)).toBe(0);
-  await expect(page.locator('.portfolio-card:visible')).toHaveCount(1);
+  await expect(page.locator('.work-row:visible')).toHaveCount(1);
 });
 
 test('work details and gallery crossfade continuously during expansion and return', async ({ page }) => {
@@ -224,7 +225,7 @@ test('work details and gallery crossfade continuously during expansion and retur
         width: flight.getBoundingClientRect().width,
         opacity: Number(getComputedStyle(details).opacity),
         scrim: Number(getComputedStyle(scrim).opacity),
-        source: getComputedStyle(anchor.querySelector('.portfolio-image')!).visibility,
+        source: getComputedStyle(anchor.querySelector('[data-work-cover]')!).visibility,
       };
     });
     animations.forEach(animation => animation.play());
@@ -268,7 +269,7 @@ test('mobile fullscreen viewer opens and closes all seven cards on the same page
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/works');
-  for (const card of await page.locator('.portfolio-card').all()) {
+  for (const card of await page.locator('.work-row').all()) {
     await card.click();
     await expect(page.getByRole('dialog')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

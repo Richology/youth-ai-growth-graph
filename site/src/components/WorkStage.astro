@@ -1,0 +1,855 @@
+---
+import works from '../data/works.json';
+import '../styles/work-viewer.css';
+
+interface Props { catalog?: string }
+const { catalog = 'work-catalog' } = Astro.props;
+const total = String(works.length).padStart(2, '0');
+---
+
+<section class="works-hero" data-works-hero aria-labelledby="works-hero-title">
+  <header class="hero-head">
+    <h1 id="works-hero-title">学员作品</h1>
+    <a class="hero-catalog" href={`#${catalog}`}>浏览全部作品 <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <div class="stage" data-stage>
+    <div class="stage-glow" aria-hidden="true"></div>
+    <canvas class="stage-canvas" data-stage-canvas aria-hidden="true"></canvas>
+    <div class="stage-track" data-stage-track>
+      {works.map((work, index) => (
+        <a
+          class="slide"
+          href={`/works/${work.slug}`}
+          data-work={work.slug}
+          data-slide={index}
+          data-active={index === 0 ? '' : undefined}
+          data-astro-reload
+          draggable="false"
+          aria-haspopup="dialog"
+          aria-label={`通过海报查看${work.title}`}
+        >
+          <span class="slide-cover" data-work-cover>
+            <img
+              src={work.cover}
+              alt=""
+              width="1440"
+              height="810"
+              draggable="false"
+              loading="eager"
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+            />
+          </span>
+          <span class="slide-caption" aria-hidden="true">{work.title} · {work.coverNote}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="panel">
+    {works.map((work, index) => (
+      <article class="info" data-info={index} data-active={index === 0 ? '' : undefined}>
+        <div class="info-lead">
+          <p class="info-number"><b>{work.number}</b><span aria-hidden="true"> / </span><span class="sr-only">，共</span>{total}</p>
+          <h2 class="info-title" aria-label={work.title}>
+            {work.title.split(' ').map((word, wordIndex, words) => {
+              const before = words.slice(0, wordIndex).join('').length;
+              return (
+                <span class="word" aria-hidden="true">
+                  {[...word].map((char, charIndex) => (
+                    <span class="char" style={`--c:${before + charIndex}`}>{char}</span>
+                  ))}
+                </span>
+              );
+            })}
+          </h2>
+        </div>
+        <div class="info-body">
+          <p class="info-meta">
+            <span class="info-category">{work.category}</span>
+            {work.author && <span>{work.category === '播客' ? '主理人' : '作者'} · {work.author}</span>}
+          </p>
+          <p class="info-description">{work.description}</p>
+          <p class="info-note">{work.coverNote}</p>
+        </div>
+      </article>
+    ))}
+
+    <div class="stage-nav">
+      <button type="button" class="nav-button" data-stage-prev aria-label="上一个作品"><span aria-hidden="true">←</span></button>
+      <button type="button" class="nav-button" data-stage-next aria-label="下一个作品"><span aria-hidden="true">→</span></button>
+      <span class="ticks" aria-hidden="true">
+        {works.map((_, index) => <i data-tick={index} data-active={index === 0 ? '' : undefined}></i>)}
+      </span>
+    </div>
+    <button type="button" class="stage-open" data-stage-open aria-haspopup="dialog">
+      <span data-stage-open-label>查看作品</span>
+      <span class="stage-open-arrow" aria-hidden="true">↗</span>
+    </button>
+  </div>
+  <p class="sr-only" aria-live="polite" data-stage-live></p>
+  <noscript>
+    <style>
+      .works-hero .slide { opacity: 1 !important; }
+      .works-hero .slide-caption { display: block !important; }
+      .works-hero .panel { display: none !important; }
+    </style>
+  </noscript>
+</section>
+
+<style>
+  .works-hero {
+    --stage-h: clamp(260px, min(44vh, 40vw), 520px);
+    --slide-w: min(61.6cqw, calc(var(--stage-h) * 1.5253));
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ink: #1d323b;
+    --warm: #e8552d;
+    position: relative;
+    padding-block: clamp(18px, 2.4vw, 30px) clamp(40px, 5vw, 72px);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hero-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .hero-head h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(17px, 1.5vw, 21px);
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: .02em;
+  }
+
+  .hero-head h1::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--warm);
+  }
+
+  .hero-catalog {
+    padding: 8px 0;
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .hero-catalog span {
+    display: inline-block;
+    margin-left: 4px;
+    transition: transform .18s var(--ease-out);
+  }
+
+  .hero-catalog:hover span { transform: translateY(3px); }
+
+  /* ---------- stage ---------- */
+  .stage {
+    position: relative;
+    container-type: inline-size;
+    height: var(--stage-h);
+    margin-block: clamp(8px, 1.4vw, 18px) clamp(14px, 2vw, 26px);
+    margin-inline: calc(-1 * var(--bleed, 0px));
+  }
+
+  .stage-glow {
+    position: absolute;
+    inset: -8% 12%;
+    color: var(--glow, #ffcf94);
+    background: radial-gradient(closest-side, currentColor, transparent);
+    opacity: .55;
+    pointer-events: none;
+    transition: color .8s ease-out;
+  }
+
+  .stage-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .stage-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 34px);
+    height: 100%;
+    padding-inline: calc((100cqw - var(--slide-w)) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .stage-track::-webkit-scrollbar { display: none; }
+
+  .slide {
+    position: relative;
+    flex: none;
+    width: var(--slide-w);
+    border-radius: 14px;
+    scroll-snap-align: center;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  .slide:focus-visible { outline: 3px solid #39889a; outline-offset: 5px; }
+
+  .slide-cover {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    background: #e9eeea;
+    box-shadow: 0 18px 44px -18px #1d323b40;
+  }
+
+  .slide-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .slide-caption {
+    display: none;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Before WebGL takes over (and in the fallback), neighbours step back. */
+  .works-hero[data-mode] .slide {
+    transition: opacity .3s ease-out, transform .5s var(--ease-out);
+  }
+
+  .works-hero[data-mode='css'] .slide:not([data-active]) {
+    opacity: .62;
+    transform: scale(.93);
+  }
+
+  /* Where WebGL is expected, hold the covers back so the strip can sweep in. */
+  @media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .works-hero:not([data-mode]) .slide { opacity: 0; }
+  }
+
+  /* WebGL mode: the canvas draws the covers; the anchors become the centre frame. */
+  .works-hero[data-mode='gl'] .stage {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .works-hero[data-mode='gl'] .stage[data-dragging] { cursor: grabbing; }
+  .works-hero[data-mode='gl'] .stage-canvas { opacity: 1; }
+
+  .works-hero[data-mode='gl'] .stage-track {
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+
+  .works-hero[data-mode='gl'] .slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: none;
+    pointer-events: none;
+  }
+
+  .works-hero[data-mode='gl'] .slide[data-active] { pointer-events: auto; cursor: pointer; }
+  .works-hero[data-mode='gl'] .stage[data-dragging] .slide { cursor: grabbing; }
+  .works-hero[data-mode='gl'] .slide-cover { background: none; box-shadow: none; }
+  .works-hero[data-mode='gl'] .slide-cover img { opacity: 0; }
+
+  /* ---------- text panel ---------- */
+  .panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    column-gap: clamp(28px, 5vw, 84px);
+    row-gap: clamp(16px, 2vw, 26px);
+  }
+
+  .info {
+    display: grid;
+    grid-area: 1 / 1 / 2 / -1;
+    grid-template-columns: subgrid;
+    align-items: end;
+    visibility: hidden;
+  }
+
+  .info[data-active] { visibility: visible; }
+
+  .info-number {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .06em;
+  }
+
+  .info-number b { color: var(--warm); font-size: 20px; font-weight: 900; }
+
+  .info-title {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: .26em;
+    color: var(--ink);
+    font-size: clamp(44px, 7vw, 112px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+
+  .info-title .word { display: inline-flex; overflow: hidden; padding-block: .06em; white-space: nowrap; }
+  .info-title .char { display: inline-block; }
+
+  .info-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .info-category {
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: #ffe6a8;
+    color: #5b3d00;
+    font-size: 13px;
+  }
+
+  .info-description {
+    max-width: 34em;
+    margin-top: 14px;
+    color: #45595f;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.85;
+  }
+
+  .info-note {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .02em;
+  }
+
+  .stage-nav {
+    display: flex;
+    grid-area: 2 / 1;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-button {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid #c5d1cd;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 18px;
+    transition: background .16s, border-color .16s, color .16s, transform .16s;
+  }
+
+  @media (hover: hover) {
+    .nav-button:hover { border-color: var(--teal); background: var(--teal); color: #fff; }
+  }
+  .nav-button:active { transform: scale(.94); }
+
+  .ticks { display: flex; align-items: center; gap: 6px; margin-left: 14px; }
+
+  .ticks i {
+    width: 14px;
+    height: 3px;
+    border-radius: 3px;
+    background: #cfd9d5;
+    transition: width .4s var(--ease-out), background .2s;
+  }
+
+  .ticks i[data-active] { width: 38px; background: var(--warm); }
+
+  .stage-open {
+    display: inline-flex;
+    grid-area: 2 / 2;
+    align-items: center;
+    justify-self: start;
+    gap: 16px;
+    min-height: 56px;
+    padding: 6px 8px 6px 26px;
+    border-radius: 99px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background .16s, transform .16s;
+  }
+
+  .stage-open:hover { background: #104a55; }
+  .stage-open:active { transform: scale(.97); }
+
+  .stage-open-arrow {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffd76a;
+    color: var(--ink);
+    font-size: 19px;
+    transition: transform .2s var(--ease-out);
+  }
+
+  .stage-open:hover .stage-open-arrow { transform: rotate(45deg); }
+
+  @media (max-width: 759.98px) {
+    .works-hero {
+      --stage-h: auto;
+      /* vw, not cqw: the height must not depend on the measured bleed */
+      --slide-w: 84vw;
+    }
+
+    .stage-track { padding-block: 10px 22px; }
+    .stage-glow { inset: 0 0 6%; }
+    .slide-cover { border-radius: 12px; }
+
+    .panel { grid-template-columns: minmax(0, 1fr); }
+    .info { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start; }
+    .info-title { font-size: clamp(38px, 12.5vw, 60px); }
+    .stage-open { grid-area: 2 / 1; }
+    .stage-nav { grid-area: 3 / 1; }
+    .ticks { margin-left: auto; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes hero-char-in { from { transform: translateY(105%); } }
+    @keyframes hero-rise-in { from { opacity: 0; transform: translateY(14px); } }
+    @keyframes hero-stage-in { from { opacity: 0; transform: translateY(20px); } }
+
+    .info[data-active] .char {
+      animation: hero-char-in .62s var(--ease-out) backwards;
+      animation-delay: calc(var(--c) * 26ms);
+    }
+
+    .info[data-active] .info-number,
+    .info[data-active] .info-body > * {
+      animation: hero-rise-in .5s var(--ease-out) backwards;
+    }
+
+    .info[data-active] .info-body > :nth-child(1) { animation-delay: 60ms; }
+    .info[data-active] .info-body > :nth-child(2) { animation-delay: 110ms; }
+    .info[data-active] .info-body > :nth-child(3) { animation-delay: 160ms; }
+
+    .works-hero:not([data-mode='gl']) .stage-track { animation: hero-stage-in .7s var(--ease-out) backwards; }
+    .stage-nav, .stage-open { animation: hero-rise-in .6s var(--ease-out) .2s backwards; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .works-hero *, .works-hero *::before { transition: none !important; }
+  }
+</style>
+
+<script>
+  import type { StageGL } from '../scripts/works-stage-gl';
+
+  let teardown: (() => void) | undefined;
+
+  function setupHero() {
+    const hero = document.querySelector<HTMLElement>('[data-works-hero]');
+    if (!hero) return;
+
+    const stage = hero.querySelector<HTMLElement>('[data-stage]')!;
+    const track = hero.querySelector<HTMLElement>('[data-stage-track]')!;
+    const slides = [...hero.querySelectorAll<HTMLAnchorElement>('[data-slide]')];
+    const infos = [...hero.querySelectorAll<HTMLElement>('[data-info]')];
+    const ticks = [...hero.querySelectorAll<HTMLElement>('[data-tick]')];
+    const live = hero.querySelector<HTMLElement>('[data-stage-live]')!;
+    const openButton = hero.querySelector<HTMLButtonElement>('[data-stage-open]')!;
+    const count = slides.length;
+    const titles = infos.map(info => info.querySelector('.info-title')?.getAttribute('aria-label') ?? '');
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = window.matchMedia('(min-width: 760px)');
+    const wrap = (value: number) => ((value % count) + count) % count;
+
+    let disposed = false;
+    let mode: 'css' | 'gl' = 'css';
+    let glFailed = false;
+    let gl: StageGL | undefined;
+    let generation = 0;
+    let active = 0;
+    let frame = 0;
+    let lastTime = 0;
+    let position = 0;
+    let target = 0;
+    let velocity = 0;
+    let alpha = 0;
+    let dragging = false;
+    let wheeling = false;
+    let wheelTimer = 0;
+    let scrollFrame = 0;
+    let onScreen = true;
+    let suppressClick = false;
+    const glows: (string | undefined)[] = [];
+
+    function setActive(index: number, announce = true) {
+      if (index === active) return;
+      active = index;
+      const toggle = (element: HTMLElement, on: boolean) => element.toggleAttribute('data-active', on);
+      slides.forEach((slide, i) => toggle(slide, i === index));
+      infos.forEach((info, i) => toggle(info, i === index));
+      ticks.forEach((tick, i) => toggle(tick, i === index));
+      openButton.setAttribute('aria-label', `查看作品：${titles[index]}`);
+      if (glows[index]) hero!.style.setProperty('--glow', glows[index]!);
+      if (announce) live.textContent = `第 ${index + 1} 项，共 ${count} 项：${titles[index]}`;
+    }
+
+    /* Ambient colour: the average colour of each cover, lifted towards a light tint. */
+    function readGlow(index: number) {
+      const image = slides[index].querySelector('img')!;
+      const sample = () => {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 6;
+          const context = canvas.getContext('2d', { willReadFrequently: true })!;
+          context.drawImage(image, 0, 0, 6, 6);
+          const data = context.getImageData(0, 0, 6, 6).data;
+          let r = 0, g = 0, b = 0;
+          for (let i = 0; i < data.length; i += 4) { r += data[i]; g += data[i + 1]; b += data[i + 2]; }
+          const pixels = data.length / 4;
+          r /= pixels * 255; g /= pixels * 255; b /= pixels * 255;
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          let hue = 35;
+          if (max - min > .02) {
+            if (max === r) hue = ((g - b) / (max - min)) * 60;
+            else if (max === g) hue = ((b - r) / (max - min)) * 60 + 120;
+            else hue = ((r - g) / (max - min)) * 60 + 240;
+          }
+          // Keep the cover's hue, but always as a bright, clear tint.
+          glows[index] = `hsl(${Math.round((hue + 360) % 360)} 88% 76%)`;
+          if (index === active && !disposed) hero!.style.setProperty('--glow', glows[index]!);
+        } catch { /* keep the default warm glow */ }
+      };
+      if (image.complete && image.naturalWidth) sample();
+      else image.addEventListener('load', sample, { once: true, signal });
+    }
+    slides.forEach((_, index) => readGlow(index));
+    openButton.setAttribute('aria-label', `查看作品：${titles[0]}`);
+
+    /* The stage bleeds to the viewport edges; measured so it never causes overflow. */
+    function measureBleed() {
+      const rect = hero!.getBoundingClientRect();
+      const viewport = document.documentElement.clientWidth;
+      const bleed = Math.max(0, Math.min(rect.left, viewport - rect.right));
+      hero!.style.setProperty('--bleed', `${Math.floor(bleed)}px`);
+    }
+    measureBleed();
+
+    /* ---------- fallback: native scroll-snap ---------- */
+    function nearestSlide() {
+      const centre = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDistance = Infinity;
+      slides.forEach((slide, index) => {
+        const distance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - centre);
+        if (distance < bestDistance) { bestDistance = distance; best = index; }
+      });
+      return best;
+    }
+
+    function scrollToSlide(index: number, instant = false) {
+      const slide = slides[index];
+      track.scrollTo({
+        left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
+        behavior: instant || reducedMotion.matches ? 'instant' : 'smooth',
+      });
+    }
+
+    track.addEventListener('scroll', () => {
+      if (mode === 'gl') { track.scrollLeft = 0; return; }
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (mode !== 'gl') setActive(nearestSlide());
+      });
+    }, { passive: true, signal });
+
+    /* ---------- WebGL strip ---------- */
+    function tick(time: number) {
+      frame = 0;
+      if (!gl || disposed) return;
+      const delta = Math.min(.05, Math.max(.001, (time - lastTime) / 1000));
+      lastTime = time;
+      const previous = position;
+      if (!dragging && !wheeling) position += (target - position) * (1 - Math.exp(-delta * 7.5));
+      const measured = (position - previous) / delta;
+      velocity += (measured - velocity) * (1 - Math.exp(-delta * 14));
+      alpha = Math.min(1, alpha + delta / .6);
+
+      const settled = !dragging && !wheeling && alpha >= 1
+        && Math.abs(target - position) < .0006 && Math.abs(velocity) < .004;
+      if (settled) { position = target; velocity = 0; }
+      gl.render(position, velocity, 1 - (1 - alpha) ** 3);
+      setActive(wrap(Math.round(dragging || wheeling ? position : target)));
+      if (!settled) invalidate();
+    }
+
+    function invalidate() {
+      if (frame || !gl || disposed || !onScreen || document.hidden) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function release() {
+      target = Math.round(position + Math.max(-1.4, Math.min(1.4, velocity * .22)));
+      invalidate();
+    }
+
+    function goTo(index: number) {
+      if (mode !== 'gl') { scrollToSlide(index); return; }
+      const base = Math.round(target);
+      let step = wrap(index) - wrap(base);
+      if (step > count / 2) step -= count;
+      if (step < -count / 2) step += count;
+      target = base + step;
+      invalidate();
+    }
+
+    function stepBy(direction: number) {
+      if (mode !== 'gl') { scrollToSlide(wrap(active + direction)); return; }
+      target = Math.round(target) + direction;
+      invalidate();
+    }
+
+    function resizeStage() {
+      measureBleed();
+      if (!gl) return;
+      const width = stage.clientWidth;
+      const height = stage.clientHeight;
+      if (!width || !height) return;
+      gl.resize(width, height);
+      if (frame) return;
+      gl.render(position, velocity, 1 - (1 - alpha) ** 3);
+    }
+
+    function stopGL() {
+      generation += 1;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      window.clearTimeout(wheelTimer);
+      dragging = wheeling = false;
+      stage.removeAttribute('data-dragging');
+      if (gl) {
+        gl.dispose();
+        gl = undefined;
+        // A disposed context cannot be revived, so hand the next run a fresh canvas.
+        const canvas = hero!.querySelector<HTMLCanvasElement>('[data-stage-canvas]')!;
+        canvas.replaceWith(canvas.cloneNode(false));
+      }
+    }
+
+    function useFallback() {
+      mode = 'css';
+      stopGL();
+      hero!.dataset.mode = 'css';
+      requestAnimationFrame(() => { if (!disposed && mode === 'css') scrollToSlide(active, true); });
+    }
+
+    async function chooseMode() {
+      if (disposed) return;
+      if (!wide.matches || reducedMotion.matches || glFailed) { useFallback(); return; }
+      if (gl || mode === 'gl') return;
+      const run = ++generation;
+      // On a slow connection, show the plain carousel rather than an empty stage while textures load.
+      window.setTimeout(() => {
+        if (!disposed && run === generation && mode !== 'gl') hero!.dataset.mode = 'css';
+      }, 1400);
+      try {
+        const { createStageGL } = await import('../scripts/works-stage-gl');
+        const canvas = hero!.querySelector<HTMLCanvasElement>('[data-stage-canvas]')!;
+        canvas.addEventListener('webglcontextlost', () => {
+          if (disposed || mode !== 'gl' || !canvas.isConnected) return;
+          glFailed = true;
+          useFallback();
+        }, { signal });
+        const created = await createStageGL(canvas, slides.map(slide => slide.querySelector('img')!.src));
+        if (disposed || run !== generation || !wide.matches || reducedMotion.matches) { created.dispose(); return; }
+        gl = created;
+        mode = 'gl';
+        position = active - 1.15;
+        target = active;
+        velocity = 0;
+        alpha = 0;
+        track.scrollLeft = 0;
+        hero!.dataset.mode = 'gl';
+        resizeStage();
+        invalidate();
+      } catch {
+        if (disposed || run !== generation) return;
+        glFailed = true;
+        useFallback();
+      }
+    }
+
+    /* drag */
+    let pointerId = -1;
+    let startX = 0;
+    let startPosition = 0;
+    stage.addEventListener('pointerdown', event => {
+      if (mode !== 'gl' || !gl || event.button !== 0 || pointerId !== -1) return;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startPosition = position;
+      suppressClick = false;
+    }, { signal });
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerId !== pointerId || !gl) return;
+      const moved = event.clientX - startX;
+      if (!dragging) {
+        if (Math.abs(moved) < 6) return;
+        dragging = true;
+        suppressClick = true;
+        stage.setAttribute('data-dragging', '');
+        try { stage.setPointerCapture(pointerId); } catch { /* pointer already gone */ }
+      }
+      position = startPosition - moved / gl.spacing;
+      invalidate();
+    }, { signal });
+    const endDrag = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
+      pointerId = -1;
+      if (!dragging) return;
+      dragging = false;
+      stage.removeAttribute('data-dragging');
+      release();
+    };
+    stage.addEventListener('pointerup', endDrag, { signal });
+    stage.addEventListener('pointercancel', endDrag, { signal });
+    stage.addEventListener('dragstart', event => event.preventDefault(), { signal });
+
+    stage.addEventListener('click', event => {
+      if (mode !== 'gl' || !gl) return;
+      if (suppressClick) {
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      if ((event.target as HTMLElement).closest('[data-slide]')) return;
+      // A click beside the centre brings that neighbour to the centre.
+      const rect = stage.getBoundingClientRect();
+      const offset = (event.clientX - (rect.left + rect.width / 2)) / gl.spacing;
+      const steps = Math.max(-2, Math.min(2, Math.round(offset)));
+      if (steps) stepBy(steps);
+    }, { capture: true, signal });
+
+    /* wheel: only a predominantly horizontal gesture is ours */
+    stage.addEventListener('wheel', event => {
+      if (mode !== 'gl' || !gl || event.ctrlKey) return;
+      if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) * 1.2) return;
+      event.preventDefault();
+      const unit = event.deltaMode === 1 ? 32 : 1;
+      position += event.deltaX * unit / gl.spacing;
+      wheeling = true;
+      window.clearTimeout(wheelTimer);
+      wheelTimer = window.setTimeout(() => { wheeling = false; release(); }, 110);
+      invalidate();
+    }, { passive: false, signal });
+
+    /* keyboard, buttons, focus */
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (document.querySelector('dialog[open]')) return;
+      const focused = document.activeElement;
+      const inside = !!focused && hero!.contains(focused);
+      if (!inside && focused && focused !== document.body) return;
+      const rect = stage.getBoundingClientRect();
+      if (!inside && (rect.bottom < 80 || rect.top > window.innerHeight - 80)) return;
+      event.preventDefault();
+      stepBy(event.key === 'ArrowRight' ? 1 : -1);
+    }, { signal });
+
+    hero.querySelector('[data-stage-prev]')!.addEventListener('click', () => stepBy(-1), { signal });
+    hero.querySelector('[data-stage-next]')!.addEventListener('click', () => stepBy(1), { signal });
+    openButton.addEventListener('click', () => slides[active].click(), { signal });
+    slides.forEach((slide, index) => {
+      slide.addEventListener('focus', () => {
+        if (index === active) return;
+        if (mode === 'gl') goTo(index);
+        else if (slide.matches(':focus-visible')) scrollToSlide(index);
+      }, { signal });
+    });
+
+    /* lifecycle */
+    const resizeObserver = new ResizeObserver(resizeStage);
+    resizeObserver.observe(stage);
+    const visibility = new IntersectionObserver(entries => {
+      onScreen = entries[entries.length - 1].isIntersecting;
+      if (onScreen) invalidate();
+      else { cancelAnimationFrame(frame); frame = 0; }
+    });
+    visibility.observe(stage);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
+      else invalidate();
+    }, { signal });
+    window.addEventListener('resize', measureBleed, { signal });
+    const onModeChange = () => {
+      if (!wide.matches || reducedMotion.matches) useFallback();
+      else { mode = 'css'; void chooseMode(); }
+    };
+    wide.addEventListener('change', onModeChange, { signal });
+    reducedMotion.addEventListener('change', onModeChange, { signal });
+
+    if (!wide.matches || reducedMotion.matches) hero.dataset.mode = 'css';
+    void chooseMode();
+
+    teardown = () => {
+      disposed = true;
+      controller.abort();
+      resizeObserver.disconnect();
+      visibility.disconnect();
+      cancelAnimationFrame(scrollFrame);
+      stopGL();
+    };
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    teardown?.();
+    teardown = undefined;
+    setupHero();
+  });
+  document.addEventListener('astro:before-swap', () => {
+    teardown?.();
+    teardown = undefined;
+  });
+</script>
