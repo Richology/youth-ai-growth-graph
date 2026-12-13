@@ -99,7 +99,7 @@ const total = String(works.length).padStart(2, '0');
 
 <style>
   .works-hero {
-    --stage-h: clamp(260px, min(44vh, 40vw), 520px);
+    --stage-h: clamp(340px, min(52vh, 46vw), 600px);
     --slide-w: min(61.6cqw, calc(var(--stage-h) * 1.5253));
     --ease-out: cubic-bezier(.22, 1, .36, 1);
     --ink: #1d323b;
@@ -278,7 +278,8 @@ const total = String(works.length).padStart(2, '0');
 
   .works-hero[data-mode='gl'] .slide[data-active] { pointer-events: auto; cursor: pointer; }
   .works-hero[data-mode='gl'] .stage[data-dragging] .slide { cursor: grabbing; }
-  .works-hero[data-mode='gl'] .slide-cover { background: none; box-shadow: none; }
+  .works-hero[data-mode='gl'] .slide { width: calc(var(--stage-h) * .56); }
+  .works-hero[data-mode='gl'] .slide-cover { aspect-ratio: 2 / 3; background: none; box-shadow: none; }
   .works-hero[data-mode='gl'] .slide-cover img { opacity: 0; }
 
   /* ---------- text panel ---------- */
@@ -476,6 +477,7 @@ const total = String(works.length).padStart(2, '0');
 
 <script>
   import type { StageGL } from '../scripts/works-stage-gl';
+  import works from '../data/works.json';
 
   let teardown: (() => void) | undefined;
 
@@ -617,9 +619,9 @@ const total = String(works.length).padStart(2, '0');
       const settled = !dragging && !wheeling && alpha >= 1
         && Math.abs(target - position) < .0006 && Math.abs(velocity) < .004;
       if (settled) { position = target; velocity = 0; }
-      gl.render(position, velocity, 1 - (1 - alpha) ** 3);
+      const easing = gl.render(position, velocity, 1 - (1 - alpha) ** 3);
       setActive(wrap(Math.round(dragging || wheeling ? position : target)));
-      if (!settled) invalidate();
+      if (!settled || easing) invalidate();
     }
 
     function invalidate() {
@@ -700,7 +702,14 @@ const total = String(works.length).padStart(2, '0');
           glFailed = true;
           useFallback();
         }, { signal });
-        const created = await createStageGL(canvas, slides.map(slide => slide.querySelector('img')!.src));
+        const created = await createStageGL(canvas, works.map(work => ({
+          cover: work.cover,
+          title: work.title,
+          number: work.number,
+          category: work.category,
+          author: work.author ?? undefined,
+          byline: work.author ? `${work.category === '播客' ? '主理人' : '作者'} · ${work.author}` : undefined,
+        })));
         if (disposed || run !== generation || !wide.matches || reducedMotion.matches) { created.dispose(); return; }
         gl = created;
         mode = 'gl';
@@ -730,6 +739,14 @@ const total = String(works.length).padStart(2, '0');
       startPosition = position;
       suppressClick = false;
     }, { signal });
+    /* the open book turns a little toward the pointer, so the foil catches the light */
+    stage.addEventListener('pointermove', event => {
+      if (mode !== 'gl' || !gl || event.pointerType === 'touch') return;
+      const rect = stage.getBoundingClientRect();
+      gl.pointer((event.clientX - rect.left) / rect.width * 2 - 1, (event.clientY - rect.top) / rect.height * 2 - 1);
+      invalidate();
+    }, { signal });
+    stage.addEventListener('pointerleave', () => { gl?.pointer(0, 0); invalidate(); }, { signal });
     stage.addEventListener('pointermove', event => {
       if (event.pointerId !== pointerId || !gl) return;
       const moved = event.clientX - startX;
@@ -766,8 +783,7 @@ const total = String(works.length).padStart(2, '0');
       if ((event.target as HTMLElement).closest('[data-slide]')) return;
       // A click beside the centre brings that neighbour to the centre.
       const rect = stage.getBoundingClientRect();
-      const offset = (event.clientX - (rect.left + rect.width / 2)) / gl.spacing;
-      const steps = Math.max(-2, Math.min(2, Math.round(offset)));
+      const steps = gl.stepsAt(event.clientX - (rect.left + rect.width / 2));
       if (steps) stepBy(steps);
     }, { capture: true, signal });
 

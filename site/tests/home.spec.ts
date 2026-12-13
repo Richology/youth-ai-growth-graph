@@ -100,7 +100,14 @@ test('film expands to fill the page and returns to the filtered card', async ({ 
   await page.getByRole('button', { name: /^AI短剧/ }).click();
   const card = page.getByRole('link', { name: '全屏查看水星来信' });
   await card.scrollIntoViewIfNeeded();
-  const original = await card.boundingBox();
+  // The filter moves the row into place; measure once it has stopped.
+  let original = await card.boundingBox();
+  await expect.poll(async () => {
+    const next = await card.boundingBox();
+    const still = JSON.stringify(next) === JSON.stringify(original);
+    original = next;
+    return still;
+  }).toBe(true);
   await card.click();
   const dialog = page.getByRole('dialog', { name: '水星来信' });
   await expect(dialog).toBeVisible();
@@ -122,7 +129,7 @@ test('film expands to fill the page and returns to the filtered card', async ({ 
   await expect(dialog).toBeHidden();
   expect(await player!.evaluate(el => (el as HTMLVideoElement).paused)).toBe(true);
   await expect(card).toBeFocused();
-  expect(await card.boundingBox()).toEqual(original);
+  await expect.poll(() => card.boundingBox()).toEqual(original);
   await expect(page.getByRole('button', { name: /^AI短剧/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/\/works\/?$/);
 });
