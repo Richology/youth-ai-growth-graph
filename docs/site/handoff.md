@@ -56,3 +56,14 @@ Lucas 实证集中在 [growth-stories.ts](../../site/src/data/growth-stories.ts)
 | `a8f72eb`、`9e5f03e` | 详情与封面同步淡入，初版滚动雪道。 |
 | `36b0329`、`8c72cc4` | 放慢作品转场，Lucas 改为左侧贯穿页面的竖向雪道。 |
 | `5ea6009`、`d840ae4` | 修复作品和栏目切换的闪屏交接，Lucas 成长路线默认显示。 |
+
+## 2026-12-13 至 12-14：作品页书架、`/mentor` 换配色、首页导览卡
+
+这几轮是从另一个项目目录发起的，完整交接记录在那边：`/Users/hehuo/clauddy/build/itsnot-school/HANDOFF.md` 的“2026-12-14 · 作品页书架”一节（GitHub 上是 itsnot-school 仓库的 `blender-r1` 分支）。这里只记要点。
+
+- `/works` 上半屏是立体书架：`site/src/scripts/works-book-covers.ts` 画 7 本封面和书脊，`site/src/scripts/works-stage-gl.ts` 是 three.js 场景，`site/src/components/WorkStage.astro` 管 DOM 和交互。760px 以下、关闭动效或没有 WebGL 时显示平面书封。原来的 `WorkShowcase.astro` 已删除。
+- `/mentor` 现在是 `site/public/mentor/index.html` 静态页，配套资源在 `site/public/home-v2/`，由 itsnot-school 仓库的 `tools/sync_site.py` 同步过来；`src/pages/mentor.astro` 已删除。
+- 首页在参与计划下面加了四张导览卡（`index.astro` 的 `.explore-four`，样式在 `home.css` 末尾）。
+- 提交：`52ee6a6`、`04bd46b`、`f5f1ccf`、`dfd7f66`、`747d064`。
+- 已知未修：测试“tabs switch content”在 `/mentor` 的网址断言上失败。
+
