@@ -500,6 +500,8 @@ const total = String(works.length).padStart(2, '0');
   import works from '../data/works.json';
 
   let teardown: (() => void) | undefined;
+  /* Stiffness of the shelf's spring, per second. */
+  const SPRING = 9;
 
   function setupHero() {
     const hero = document.querySelector<HTMLElement>('[data-works-hero]');
@@ -541,6 +543,7 @@ const total = String(works.length).padStart(2, '0');
     let position = 0;
     let target = 0;
     let velocity = 0;
+    let spring = 0;
     let alpha = 0;
     let dragging = false;
     let wheeling = false;
@@ -640,14 +643,18 @@ const total = String(works.length).padStart(2, '0');
       const delta = Math.min(.05, Math.max(.001, (time - lastTime) / 1000));
       lastTime = time;
       const previous = position;
-      if (!dragging && !wheeling) position += (target - position) * (1 - Math.exp(-delta * 7.5));
+      if (!dragging && !wheeling) {
+        // A critically damped spring: the shelf gathers speed and settles, instead of starting at full speed.
+        spring += (SPRING * SPRING * (target - position) - 2 * SPRING * spring) * delta;
+        position += spring * delta;
+      }
       const measured = (position - previous) / delta;
       velocity += (measured - velocity) * (1 - Math.exp(-delta * 14));
       alpha = Math.min(1, alpha + delta / .6);
 
       const settled = !dragging && !wheeling && alpha >= 1
         && Math.abs(target - position) < .0006 && Math.abs(velocity) < .004;
-      if (settled) { position = target; velocity = 0; }
+      if (settled) { position = target; velocity = 0; spring = 0; }
       const easing = gl.render(position, velocity, 1 - (1 - alpha) ** 3);
       setActive(wrap(Math.round(dragging || wheeling ? position : target)));
       if (!settled || easing) invalidate();
@@ -660,6 +667,7 @@ const total = String(works.length).padStart(2, '0');
     }
 
     function release() {
+      spring = Math.max(-8, Math.min(8, velocity));
       target = Math.round(position + Math.max(-1.4, Math.min(1.4, velocity * .22)));
       invalidate();
     }
@@ -769,6 +777,7 @@ const total = String(works.length).padStart(2, '0');
         position = active - 1.15;
         target = active;
         velocity = 0;
+        spring = 0;
         alpha = 0;
         track.scrollLeft = 0;
         hero!.dataset.mode = 'gl';

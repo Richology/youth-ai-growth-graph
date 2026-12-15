@@ -12,6 +12,7 @@ import {
   PMREMGenerator,
   Scene,
   SRGBColorSpace,
+  Vector3,
   WebGLRenderer,
   type Material,
 } from 'three';
@@ -188,7 +189,7 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
     outer.add(shadow);
 
     scene.add(outer);
-    return { outer, inner, shadow, shadowMaterial, thickness, pull: 0 };
+    return { outer, inner, shadow, shadowMaterial, thickness, pull: 0, steps: 0, left: 0, right: 0, shown: false };
   });
 
   const count = books.length;
@@ -200,10 +201,38 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
   let lastTime = 0;
   let hovered = 0;
 
+  let stageWidth = 1;
+  const corner = new Vector3();
+  const UP = new Vector3(0, 1, 0);
+
+  /* Where a book lands on screen, in CSS pixels from the stage centre. Measured after
+     projection: the spines stand nearer the camera than the shelf line, so they are drawn wider apart. */
+  function measure(entry: typeof entries[number], scale: number) {
+    let left = Infinity;
+    let right = -Infinity;
+    for (let i = 0; i < 4; i += 1) {
+      corner.set((i & 1 ? .5 : -.5) * BOOK_W * scale, 0, (i & 2 ? .5 : -.5) * entry.thickness * scale)
+        .applyAxisAngle(UP, entry.outer.rotation.y)
+        .add(entry.outer.position)
+        .project(camera);
+      const x = corner.x * stageWidth / 2;
+      if (x < left) left = x;
+      if (x > right) right = x;
+    }
+    entry.left = left;
+    entry.right = right;
+  }
+
   const stepsAt = (dx: number) => {
-    const distanceIn = Math.abs(dx) / bookHeight;
-    if (distanceIn < OPEN_GAP + SHELF_STEP * .4) return 0;
-    return Math.sign(dx) * clamp(Math.round((distanceIn - OPEN_GAP) / SHELF_STEP), 1, 3);
+    let best = 0;
+    let bestGap = Infinity;
+    for (const entry of entries) {
+      if (!entry.shown) continue;
+      const gap = Math.max(entry.left - dx, dx - entry.right, 0);
+      // Seen from the middle, each book hides the near side of the one beyond it, so the nearer book wins.
+      if (gap < bestGap || (gap === bestGap && Math.abs(entry.steps) < Math.abs(best))) { bestGap = gap; best = entry.steps; }
+    }
+    return bestGap <= bookHeight * .04 ? best : 0;
   };
 
   return {
@@ -215,6 +244,8 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
       camera.position.set(0, distance * .085, distance);
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      stageWidth = width;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(width, height, false);
     },
@@ -242,18 +273,20 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
         const offset = ((index - position) % count + count * 1.5) % count - count / 2;
         const away = Math.abs(offset);
         const open = smooth(Math.max(0, 1 - away));
-        const edge = smooth(clamp((count / 2 - away) / .6, 0, 1));
+        // The book going round the back tucks behind the last one on its side, and comes out from behind the last one on the other.
+        const edge = smooth(clamp((count / 2 - away) / .5, 0, 1));
+        const tuck = 1 - edge;
         const side = Math.sign(offset);
-        const x = (offset * SHELF_STEP + side * OPEN_GAP * smooth(Math.min(away, 1))) * bookHeight;
+        const x = side * ((away - tuck) * SHELF_STEP + OPEN_GAP * smooth(Math.min(away, 1))) * bookHeight;
         const intro = (1 - alpha) * (1 - alpha);
-        const scale = bookHeight * (1 + .07 * open) * edge * (1 - .08 * intro);
+        const scale = bookHeight * (1 + .07 * open) * (1 - .08 * intro);
 
         const wanted = hovered !== 0 && Math.round(offset) === hovered && Math.abs(velocity) < .6 ? 1 : 0;
         entry.pull += (wanted - entry.pull) * (1 - Math.exp(-delta * 12));
         if (Math.abs(wanted - entry.pull) > .004) busy = true; else entry.pull = wanted;
 
         entry.outer.visible = edge > .001;
-        entry.outer.position.set(x, floor, open * bookHeight * .16 + entry.pull * bookHeight * .07);
+        entry.outer.position.set(x, floor, (open * .16 + entry.pull * .07 - tuck * .78) * bookHeight);
         entry.outer.rotation.y = HALF_PI + (OPEN_YAW - HALF_PI) * open + tiltX * .34 * open + intro * (1.1 + index * .12);
         entry.inner.scale.setScalar(scale);
         entry.inner.position.y = scale * .5 + (open * .02 + entry.pull * .018) * bookHeight;
@@ -262,6 +295,9 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
         entry.shadow.scale.set(scale * (BOOK_W + .16), 1, scale * (entry.thickness + .2));
         entry.shadow.position.y = 1;
         entry.shadowMaterial.opacity = .34 * edge * alpha;
+        entry.shown = edge > .5;
+        entry.steps = Math.round(offset);
+        measure(entry, scale);
       }
       if (!busy) lastTime = 0;
       renderer.render(scene, camera);
