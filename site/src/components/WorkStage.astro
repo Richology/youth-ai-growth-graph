@@ -100,7 +100,8 @@ const total = String(works.length).padStart(2, '0');
 <style>
   .works-hero {
     --stage-h: clamp(340px, min(52vh, 46vw), 600px);
-    --slide-w: min(61.6cqw, calc(var(--stage-h) * 1.5253));
+    /* slides are portrait book covers, 2:3 */
+    --slide-w: calc(var(--stage-h) * .58);
     --ease-out: cubic-bezier(.22, 1, .36, 1);
     --ink: #1d323b;
     --warm: #e8552d;
@@ -217,10 +218,28 @@ const total = String(works.length).padStart(2, '0');
   .slide-cover {
     display: block;
     overflow: hidden;
-    aspect-ratio: 16 / 9;
-    border-radius: 14px;
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border-radius: 3px 10px 10px 3px;
     background: #e9eeea;
     box-shadow: 0 18px 44px -18px #1d323b40;
+  }
+
+  /* The painted book cover replaces the poster once it is ready. */
+  .slide-cover :global(.slide-book) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* hinge shadow and a little light along the spine edge */
+  .slide-cover::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0003, #fff3 2.5%, #0000 6%, #0000 96%, #0001);
+    content: '';
+    pointer-events: none;
   }
 
   .slide-cover img {
@@ -279,7 +298,9 @@ const total = String(works.length).padStart(2, '0');
   .works-hero[data-mode='gl'] .slide[data-active] { pointer-events: auto; cursor: pointer; }
   .works-hero[data-mode='gl'] .stage[data-dragging] .slide { cursor: grabbing; }
   .works-hero[data-mode='gl'] .slide { width: calc(var(--stage-h) * .56); }
-  .works-hero[data-mode='gl'] .slide-cover { aspect-ratio: 2 / 3; background: none; box-shadow: none; }
+  .works-hero[data-mode='gl'] .slide-cover { background: none; box-shadow: none; }
+  .works-hero[data-mode='gl'] :global(.slide-book),
+  .works-hero[data-mode='gl'] .slide-cover::after { display: none; }
   .works-hero[data-mode='gl'] .slide-cover img { opacity: 0; }
 
   /* ---------- text panel ---------- */
@@ -432,12 +453,11 @@ const total = String(works.length).padStart(2, '0');
     .works-hero {
       --stage-h: auto;
       /* vw, not cqw: the height must not depend on the measured bleed */
-      --slide-w: 84vw;
+      --slide-w: 60vw;
     }
 
     .stage-track { padding-block: 10px 22px; }
     .stage-glow { inset: 0 0 6%; }
-    .slide-cover { border-radius: 12px; }
 
     .panel { grid-template-columns: minmax(0, 1fr); }
     .info { grid-area: 1 / 1; grid-template-columns: minmax(0, 1fr); row-gap: 14px; align-items: start; }
@@ -500,6 +520,15 @@ const total = String(works.length).padStart(2, '0');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const wide = window.matchMedia('(min-width: 760px)');
     const wrap = (value: number) => ((value % count) + count) % count;
+    const books = works.map(work => ({
+      slug: work.slug,
+      cover: work.cover,
+      title: work.title,
+      number: work.number,
+      category: work.category,
+      author: work.author ?? undefined,
+      byline: work.author ? `${work.category === '播客' ? '主理人' : '作者'} · ${work.author}` : undefined,
+    }));
 
     let disposed = false;
     let mode: 'css' | 'gl' = 'css';
@@ -678,7 +707,38 @@ const total = String(works.length).padStart(2, '0');
       }
     }
 
+    /* Outside WebGL the same cover designs are shown flat. */
+    let flatCovers: Promise<void> | undefined;
+    function paintFlatCovers() {
+      flatCovers ??= (async () => {
+        const { CW, CH, loadCoverFonts, paintCover } = await import('../scripts/works-book-covers');
+        await loadCoverFonts(books);
+        const scratch = document.createElement('canvas');
+        scratch.width = CW;
+        scratch.height = CH;
+        const pen = scratch.getContext('2d')!;
+        for (const [index, slide] of slides.entries()) {
+          if (disposed) return;
+          const image = slide.querySelector('img')!;
+          try { await image.decode(); } catch { continue; }
+          pen.clearRect(0, 0, CW, CH);
+          paintCover(pen, 'color', books[index], image);
+          const flat = document.createElement('canvas');
+          flat.className = 'slide-book';
+          flat.width = CW * .625;
+          flat.height = CH * .625;
+          const out = flat.getContext('2d')!;
+          out.imageSmoothingQuality = 'high';
+          out.drawImage(scratch, 0, 0, flat.width, flat.height);
+          flat.setAttribute('aria-hidden', 'true');
+          slide.querySelector('.slide-cover')!.append(flat);
+          await new Promise(resolve => setTimeout(resolve));
+        }
+      })().catch(() => { /* the poster stays */ });
+    }
+
     function useFallback() {
+      paintFlatCovers();
       mode = 'css';
       stopGL();
       hero!.dataset.mode = 'css';
@@ -702,15 +762,7 @@ const total = String(works.length).padStart(2, '0');
           glFailed = true;
           useFallback();
         }, { signal });
-        const created = await createStageGL(canvas, works.map(work => ({
-          slug: work.slug,
-          cover: work.cover,
-          title: work.title,
-          number: work.number,
-          category: work.category,
-          author: work.author ?? undefined,
-          byline: work.author ? `${work.category === '播客' ? '主理人' : '作者'} · ${work.author}` : undefined,
-        })));
+        const created = await createStageGL(canvas, books);
         if (disposed || run !== generation || !wide.matches || reducedMotion.matches) { created.dispose(); return; }
         gl = created;
         mode = 'gl';
@@ -745,9 +797,10 @@ const total = String(works.length).padStart(2, '0');
       if (mode !== 'gl' || !gl || event.pointerType === 'touch') return;
       const rect = stage.getBoundingClientRect();
       gl.pointer((event.clientX - rect.left) / rect.width * 2 - 1, (event.clientY - rect.top) / rect.height * 2 - 1);
+      gl.hover(dragging ? null : event.clientX - (rect.left + rect.width / 2));
       invalidate();
     }, { signal });
-    stage.addEventListener('pointerleave', () => { gl?.pointer(0, 0); invalidate(); }, { signal });
+    stage.addEventListener('pointerleave', () => { gl?.pointer(0, 0); gl?.hover(null); invalidate(); }, { signal });
     stage.addEventListener('pointermove', event => {
       if (event.pointerId !== pointerId || !gl) return;
       const moved = event.clientX - startX;

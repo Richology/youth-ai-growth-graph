@@ -33,6 +33,22 @@ const SERIF = `'Noto Serif SC','Songti SC','STSong','SimSun',Georgia,serif`;
 /** Families the canvases need loaded before painting. */
 export const COVER_FONTS = [`900 64px 'Noto Sans SC'`, `800 64px 'Noto Sans SC'`, `600 64px 'Noto Sans SC'`];
 
+/** Every character the covers draw: the web font arrives in per-glyph subsets, so they must be asked for by text. */
+export function coverLettering(books: BookInfo[]) {
+  return books.map(book => `${book.title}${book.author ?? ''}${book.category}`).join('')
+    + "No.0123456789It's NOT School作者主理人·神宝藏二刷几句本事，心ABC";
+}
+
+export async function loadCoverFonts(books: BookInfo[], timeout = 2500) {
+  const lettering = coverLettering(books);
+  try {
+    await Promise.race([
+      Promise.all(COVER_FONTS.map(font => document.fonts.load(font, lettering))),
+      new Promise(resolve => setTimeout(resolve, timeout)),
+    ]);
+  } catch { /* draw with what we have */ }
+}
+
 const ROUGH: Record<Finish, number> = { matte: .84, satin: .52, gloss: .1, foil: .2 };
 const HEIGHT: Record<Finish, number> = { matte: 128, satin: 128, gloss: 152, foil: 106 };
 const LEFT = 96;
@@ -195,7 +211,7 @@ function lostStar(pen: Pen, book: BookInfo) {
 
   blockTitle(pen, book.title, LEFT, 1270, 204, WIDE, '#fff', '#150c9e');
   pen.ink('gloss', '#ffd23f');
-  ctx.fillRect(LEFT, 1312, 210, 16);
+  ctx.fillRect(LEFT, 1338, 210, 16);
   furniture(pen, book, '#fff');
 }
 
@@ -397,7 +413,7 @@ function biliTagger(pen: Pen, book: BookInfo) {
   ctx.save();
   rounded(ctx, -382, -240, 764, 480, 30);
   ctx.clip();
-  pen.picture([.4, .1, .6, .9], -382, -168, 764, 408);
+  pen.picture([.43, .1, .5, .5], -382, -168, 764, 408);
   pen.ink('satin', '#ffdce8');
   ctx.fillRect(-382, -240, 764, 72);
   ['#ff6b6b', '#ffc83d', '#3ddc84'].forEach((colour, index) => {
@@ -468,18 +484,6 @@ function mercuryLetter(pen: Pen, book: BookInfo) {
   }
   ctx.restore();
 
-  ctx.lineCap = 'round';
-  ctx.lineWidth = 9;
-  pen.ink('matte', blue);
-  for (let line = 0; line < 5; line += 1) {
-    ctx.beginPath();
-    for (let x = 300; x <= 700; x += 10) {
-      const y = 700 + line * 30 + Math.sin(x / 26) * 9;
-      if (x === 300) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-  }
-
   ctx.save();
   ctx.translate(620, 520);
   ctx.rotate(.07);
@@ -493,7 +497,27 @@ function mercuryLetter(pen: Pen, book: BookInfo) {
     [-270, 270].forEach(x => { ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill(); });
   }
   pen.picture([.14, .02, .72, .7], -226, -266, 452, 532);
+  pen.tint(() => {
+    // The frame is a dim interior shot; lift it so it reads at stamp size.
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = 'rgba(255,214,170,.3)';
+    ctx.fillRect(-226, -266, 452, 532);
+    ctx.globalCompositeOperation = 'source-over';
+  });
   ctx.restore();
+
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 9;
+  pen.ink('matte', blue);
+  for (let line = 0; line < 5; line += 1) {
+    ctx.beginPath();
+    for (let x = 330; x <= 640; x += 10) {
+      const y = 700 + line * 30 + Math.sin(x / 26) * 9;
+      if (x === 330) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
 
   ctx.lineWidth = 9;
   pen.ink('matte', blue);

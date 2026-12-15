@@ -16,7 +16,7 @@ import {
   type Material,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { boardColour, CH, COVER_FONTS, CW, paintCover, paintSpine, type BookInfo, type Pass } from './works-book-covers';
+import { boardColour, CH, CW, loadCoverFonts, paintCover, paintSpine, type BookInfo, type Pass } from './works-book-covers';
 
 export type { BookInfo };
 
@@ -36,6 +36,8 @@ export interface StageGL {
   pointer(x: number, y: number): void;
   /** How many books away a click at dx pixels from the stage centre lands. */
   stepsAt(dx: number): number;
+  /** The shelved book under the pointer leans out; pass null when the pointer leaves. */
+  hover(dx: number | null): void;
   dispose(): void;
 }
 
@@ -94,14 +96,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 
 export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]): Promise<StageGL> {
   const images = await Promise.all(books.map(book => loadImage(book.cover)));
-  // The web font arrives in per-glyph subsets, so ask for exactly the text the covers will draw.
-  const lettering = books.map(book => `${book.title}${book.author ?? ''}${book.category}`).join('') + 'No.0123456789It’s NOT School作者主理人·神宝藏二刷几句本事，心ABC';
-  try {
-    await Promise.race([
-      Promise.all(COVER_FONTS.map(font => document.fonts.load(font, lettering))),
-      new Promise(resolve => setTimeout(resolve, 2500)),
-    ]);
-  } catch { /* draw with what we have */ }
+  await loadCoverFonts(books);
 
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
@@ -193,7 +188,7 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
     outer.add(shadow);
 
     scene.add(outer);
-    return { outer, inner, shadow, shadowMaterial, thickness };
+    return { outer, inner, shadow, shadowMaterial, thickness, pull: 0 };
   });
 
   const count = books.length;
@@ -203,6 +198,13 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
   let tiltX = 0;
   let tiltY = 0;
   let lastTime = 0;
+  let hovered = 0;
+
+  const stepsAt = (dx: number) => {
+    const distanceIn = Math.abs(dx) / bookHeight;
+    if (distanceIn < OPEN_GAP + SHELF_STEP * .4) return 0;
+    return Math.sign(dx) * clamp(Math.round((distanceIn - OPEN_GAP) / SHELF_STEP), 1, 3);
+  };
 
   return {
     get spacing() { return bookHeight * .42; },
@@ -220,11 +222,8 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
       pointerX = clamp(x, -1, 1);
       pointerY = clamp(y, -1, 1);
     },
-    stepsAt(dx) {
-      const distanceIn = Math.abs(dx) / bookHeight;
-      if (distanceIn < OPEN_GAP + SHELF_STEP * .4) return 0;
-      return Math.sign(dx) * clamp(Math.round((distanceIn - OPEN_GAP) / SHELF_STEP), 1, 3);
-    },
+    stepsAt,
+    hover(dx) { hovered = dx === null ? 0 : stepsAt(dx); },
     render(position, velocity, alpha) {
       const now = performance.now();
       const delta = lastTime ? Math.min(.05, (now - lastTime) / 1000) : .016;
@@ -232,8 +231,7 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
       const ease = 1 - Math.exp(-delta * 6);
       tiltX += (pointerX - tiltX) * ease;
       tiltY += (pointerY - tiltY) * ease;
-      const busy = Math.abs(pointerX - tiltX) + Math.abs(pointerY - tiltY) > .002;
-      if (!busy) lastTime = 0;
+      let busy = Math.abs(pointerX - tiltX) + Math.abs(pointerY - tiltY) > .002;
 
       const lean = clamp(-velocity * .03, -.1, .1);
       const floor = -bookHeight * .5;
@@ -250,17 +248,22 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
         const intro = (1 - alpha) * (1 - alpha);
         const scale = bookHeight * (1 + .07 * open) * edge * (1 - .08 * intro);
 
+        const wanted = hovered !== 0 && Math.round(offset) === hovered && Math.abs(velocity) < .6 ? 1 : 0;
+        entry.pull += (wanted - entry.pull) * (1 - Math.exp(-delta * 12));
+        if (Math.abs(wanted - entry.pull) > .004) busy = true; else entry.pull = wanted;
+
         entry.outer.visible = edge > .001;
-        entry.outer.position.set(x, floor, open * bookHeight * .16);
+        entry.outer.position.set(x, floor, open * bookHeight * .16 + entry.pull * bookHeight * .07);
         entry.outer.rotation.y = HALF_PI + (OPEN_YAW - HALF_PI) * open + tiltX * .34 * open + intro * (1.1 + index * .12);
         entry.inner.scale.setScalar(scale);
-        entry.inner.position.y = scale * .5 + open * bookHeight * .02;
+        entry.inner.position.y = scale * .5 + (open * .02 + entry.pull * .018) * bookHeight;
         entry.inner.rotation.x = tiltY * .1 * open;
         entry.inner.rotation.z = lean * (1 - open * .6);
         entry.shadow.scale.set(scale * (BOOK_W + .16), 1, scale * (entry.thickness + .2));
         entry.shadow.position.y = 1;
         entry.shadowMaterial.opacity = .34 * edge * alpha;
       }
+      if (!busy) lastTime = 0;
       renderer.render(scene, camera);
       return busy;
     },
