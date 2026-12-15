@@ -10,29 +10,21 @@ import {
   PerspectiveCamera,
   PlaneGeometry,
   PMREMGenerator,
-  RepeatWrapping,
   Scene,
   SRGBColorSpace,
   WebGLRenderer,
   type Material,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { boardColour, CH, COVER_FONTS, CW, paintCover, paintSpine, type BookInfo, type Pass } from './works-book-covers';
+
+export type { BookInfo };
 
 /**
- * The works shelf: every work is a cloth-bound portrait book. The landscape
- * artwork is a glossy plate tipped onto the matte cloth, the lettering is foil.
- * Books stand spine-out; the selected one turns to show its cover.
+ * The works shelf: every work is a portrait hardback with its own cover design
+ * (see works-book-covers.ts). Covers are matte paper with raised spot gloss and
+ * small foil details. Books stand spine-out; the selected one turns to show its cover.
  */
-
-export interface BookInfo {
-  cover: string;
-  title: string;
-  number: string;
-  category: string;
-  /** Already includes the role, e.g. "作者 · 某某". */
-  byline?: string;
-  author?: string;
-}
 
 export interface StageGL {
   /** Drag distance, in CSS pixels, that moves the shelf by one book. */
@@ -59,33 +51,6 @@ const OPEN_GAP = .31;
 const OPEN_YAW = .56;
 const HALF_PI = Math.PI / 2;
 
-const CW = 1024;
-const CH = 1536;
-const SERIF = `'Noto Serif SC','Songti SC','STSong','Source Han Serif SC','SimSun',Georgia,serif`;
-const SANS = `'Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif`;
-const FOIL = '#e3c485';
-
-type Pass = 'color' | 'orm' | 'bump';
-type Ink = 'cloth' | 'ink' | 'foil' | 'plate';
-interface Palette { cloth: string; ink: string }
-
-/* roughness lives in G, metalness in B */
-const ORM: Record<Ink, string> = {
-  cloth: 'rgb(255,236,0)',
-  ink: 'rgb(255,205,0)',
-  foil: 'rgb(255,62,255)',
-  plate: 'rgb(255,78,0)',
-};
-const BUMP: Record<Ink, string> = { cloth: '#808080', ink: '#878787', foil: '#676767', plate: '#727272' };
-
-function tone(pass: Pass, ink: Ink, palette: Palette) {
-  if (pass === 'orm') return ORM[ink];
-  if (pass === 'bump') return BUMP[ink];
-  if (ink === 'foil') return FOIL;
-  if (ink === 'ink') return palette.ink;
-  return palette.cloth;
-}
-
 function loadImage(url: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const image = new Image();
@@ -94,203 +59,6 @@ function loadImage(url: string) {
     image.onerror = () => reject(new Error(`cover failed: ${url}`));
     image.src = url;
   });
-}
-
-/** Cloth colour follows the artwork's dominant hue, held to one saturation and lightness so the set reads as a series. */
-function paletteOf(image: HTMLImageElement): Palette {
-  const size = 24;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  ctx.drawImage(image, 0, 0, size, size);
-  const data = ctx.getImageData(0, 0, size, size).data;
-  let x = 0;
-  let y = 0;
-  let weight = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i] / 255;
-    const g = data[i + 1] / 255;
-    const b = data[i + 2] / 255;
-    const max = Math.max(r, g, b);
-    const min = Math.min(r, g, b);
-    const chroma = max - min;
-    if (chroma < .08) continue;
-    let hue = max === r ? ((g - b) / chroma) % 6 : max === g ? (b - r) / chroma + 2 : (r - g) / chroma + 4;
-    hue *= Math.PI / 3;
-    x += Math.cos(hue) * chroma;
-    y += Math.sin(hue) * chroma;
-    weight += chroma;
-  }
-  const hue = weight > 4 ? (Math.atan2(y, x) * 180 / Math.PI + 360) % 360 : 190;
-  return { cloth: `hsl(${hue.toFixed(0)} 40% 29%)`, ink: `hsl(${hue.toFixed(0)} 34% 82%)` };
-}
-
-function weaveTile() {
-  const size = 64;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext('2d')!;
-  const pixels = ctx.createImageData(size, size);
-  for (let y = 0; y < size; y += 1) {
-    for (let x = 0; x < size; x += 1) {
-      const over = (x % 4 < 2) !== (y % 4 < 2);
-      const value = (over ? 150 : 104) + (Math.random() - .5) * 56;
-      const i = (y * size + x) * 4;
-      pixels.data[i] = pixels.data[i + 1] = pixels.data[i + 2] = value;
-      pixels.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(pixels, 0, 0);
-  return canvas;
-}
-
-function ground(ctx: CanvasRenderingContext2D, pass: Pass, palette: Palette, weave: HTMLCanvasElement, width: number, height: number) {
-  ctx.fillStyle = tone(pass, 'cloth', palette);
-  ctx.fillRect(0, 0, width, height);
-  if (pass === 'orm') return;
-  ctx.save();
-  ctx.globalAlpha = pass === 'bump' ? .6 : .11;
-  if (pass === 'color') ctx.globalCompositeOperation = 'overlay';
-  ctx.fillStyle = ctx.createPattern(weave, 'repeat')!;
-  ctx.fillRect(0, 0, width, height);
-  ctx.restore();
-}
-
-function fitFont(ctx: CanvasRenderingContext2D, text: string, weight: number, family: string, size: number, max: number) {
-  let px = size;
-  ctx.font = `${weight} ${px}px ${family}`;
-  while (px > 24 && ctx.measureText(text).width > max) {
-    px -= 4;
-    ctx.font = `${weight} ${px}px ${family}`;
-  }
-  return px;
-}
-
-function spaced(ctx: CanvasRenderingContext2D, value: string) {
-  (ctx as unknown as { letterSpacing: string }).letterSpacing = value;
-}
-
-function drawCover(ctx: CanvasRenderingContext2D, pass: Pass, book: BookInfo, image: HTMLImageElement, palette: Palette, weave: HTMLCanvasElement) {
-  const left = 96;
-  const right = CW - 96;
-  ground(ctx, pass, palette, weave, CW, CH);
-
-  /* blind-stamped frame: pressed into the cloth, no colour */
-  ctx.lineWidth = 6;
-  ctx.strokeStyle = pass === 'bump' ? '#5c5c5c' : pass === 'orm' ? ORM.cloth : 'rgba(0,0,0,.14)';
-  ctx.strokeRect(44, 44, CW - 88, CH - 88);
-
-  ctx.textBaseline = 'alphabetic';
-  ctx.textAlign = 'left';
-  ctx.fillStyle = tone(pass, 'foil', palette);
-  ctx.font = `600 46px ${SERIF}`;
-  spaced(ctx, '4px');
-  ctx.fillText(`No. ${book.number}`, left, 156);
-  ctx.textAlign = 'right';
-  ctx.fillStyle = tone(pass, 'ink', palette);
-  ctx.font = `500 32px ${SANS}`;
-  spaced(ctx, '6px');
-  ctx.fillText(book.category, right, 154);
-  spaced(ctx, '0px');
-  ctx.fillStyle = tone(pass, 'foil', palette);
-  ctx.fillRect(left, 186, right - left, 3);
-
-  /* the plate: the whole 16:9 artwork, uncropped */
-  const plateW = right - left;
-  const plateH = Math.round(plateW * 9 / 16);
-  const plateY = 250;
-  if (pass === 'color') {
-    const ratio = image.naturalWidth / image.naturalHeight;
-    const target = 16 / 9;
-    let sw = image.naturalWidth;
-    let sh = image.naturalHeight;
-    if (ratio > target) sw = sh * target; else sh = sw / target;
-    ctx.drawImage(image, (image.naturalWidth - sw) / 2, (image.naturalHeight - sh) / 2, sw, sh, left, plateY, plateW, plateH);
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(0,0,0,.4)';
-    ctx.strokeRect(left + 1, plateY + 1, plateW - 2, plateH - 2);
-  } else {
-    ctx.fillStyle = tone(pass, 'plate', palette);
-    ctx.fillRect(left, plateY, plateW, plateH);
-  }
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = tone(pass, 'foil', palette);
-  ctx.strokeRect(left - 14, plateY - 14, plateW + 28, plateH + 28);
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = tone(pass, 'foil', palette);
-  const titleSize = fitFont(ctx, book.title, 700, SERIF, 136, plateW);
-  const titleY = plateY + plateH + 150 + titleSize * .5;
-  ctx.fillText(book.title, left, titleY);
-  if (book.byline) {
-    ctx.fillStyle = tone(pass, 'ink', palette);
-    ctx.font = `500 38px ${SANS}`;
-    spaced(ctx, '3px');
-    ctx.fillText(book.byline, left, titleY + 92);
-    spaced(ctx, '0px');
-  }
-
-  ctx.fillStyle = tone(pass, 'foil', palette);
-  ctx.fillRect(left, CH - 172, right - left, 3);
-  ctx.font = `italic 600 40px ${SERIF}`;
-  ctx.fillText('It’s NOT School', left, CH - 104);
-  ctx.textAlign = 'right';
-  ctx.fillStyle = tone(pass, 'ink', palette);
-  ctx.font = `500 30px ${SANS}`;
-  spaced(ctx, '6px');
-  ctx.fillText('学员作品', right, CH - 106);
-  spaced(ctx, '0px');
-}
-
-function vertical(ctx: CanvasRenderingContext2D, text: string, weight: number, family: string, size: number, x: number, top: number, room: number) {
-  ctx.textBaseline = 'middle';
-  if (/^[\x20-\x7e]+$/.test(text)) {
-    ctx.save();
-    ctx.translate(x, top);
-    ctx.rotate(HALF_PI);
-    ctx.textAlign = 'left';
-    fitFont(ctx, text, weight, family, size, room);
-    ctx.fillText(text, 0, 0);
-    ctx.restore();
-    return;
-  }
-  const chars = [...text];
-  const step = Math.min(size * 1.14, room / chars.length);
-  const px = Math.min(size, step / 1.08);
-  ctx.font = `${weight} ${px}px ${family}`;
-  ctx.textAlign = 'center';
-  chars.forEach((char, index) => ctx.fillText(char, x, top + step * (index + .5)));
-}
-
-function drawSpine(ctx: CanvasRenderingContext2D, pass: Pass, book: BookInfo, palette: Palette, weave: HTMLCanvasElement, width: number) {
-  const centre = width / 2;
-  ground(ctx, pass, palette, weave, width, CH);
-  const foil = tone(pass, 'foil', palette);
-
-  ctx.fillStyle = foil;
-  ctx.fillRect(0, 84, width, 4);
-  ctx.fillRect(0, 96, width, 2);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `600 ${Math.round(width * .34)}px ${SERIF}`;
-  ctx.fillText(book.number, centre, 160);
-  ctx.fillRect(width * .22, 214, width * .56, 3);
-
-  vertical(ctx, book.title, 700, SERIF, Math.min(width * .54, 92), centre, 270, 640);
-
-  if (book.author) {
-    ctx.fillStyle = tone(pass, 'ink', palette);
-    vertical(ctx, book.author, 500, SANS, Math.min(width * .28, 44), centre, 1010, 300);
-  }
-
-  ctx.fillStyle = foil;
-  ctx.fillRect(0, CH - 190, width, 2);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `italic 700 ${Math.round(width * .3)}px ${SERIF}`;
-  ctx.fillText('NOT', centre, CH - 136);
-  ctx.fillRect(0, CH - 96, width, 2);
-  ctx.fillRect(0, CH - 86, width, 4);
 }
 
 function paperTexture() {
@@ -326,7 +94,14 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 
 export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]): Promise<StageGL> {
   const images = await Promise.all(books.map(book => loadImage(book.cover)));
-  try { await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1500))]); } catch { /* draw with what we have */ }
+  // The web font arrives in per-glyph subsets, so ask for exactly the text the covers will draw.
+  const lettering = books.map(book => `${book.title}${book.author ?? ''}${book.category}`).join('') + 'No.0123456789It’s NOT School作者主理人·神宝藏二刷几句本事，心ABC';
+  try {
+    await Promise.race([
+      Promise.all(COVER_FONTS.map(font => document.fonts.load(font, lettering))),
+      new Promise(resolve => setTimeout(resolve, 2500)),
+    ]);
+  } catch { /* draw with what we have */ }
 
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
@@ -353,10 +128,6 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
   const camera = new PerspectiveCamera(30, 1, 10, 8000);
   const distance = 1700;
 
-  const weave = weaveTile();
-  const weaveBump = keep(new CanvasTexture(weave));
-  weaveBump.wrapS = weaveBump.wrapT = RepeatWrapping;
-  weaveBump.repeat.set(10, 14);
   const paperMap = keep(new CanvasTexture(paperTexture()));
   paperMap.colorSpace = SRGBColorSpace;
   paperMap.anisotropy = anisotropy;
@@ -388,17 +159,16 @@ export async function createStageGL(canvas: HTMLCanvasElement, books: BookInfo[]
       roughness: 1,
       metalness: 1,
       bumpMap: maps[2],
-      bumpScale: 2.2,
+      bumpScale: 3,
     }));
   }
 
   const entries = books.map((book, index) => {
     const thickness = thicknessOf(index);
-    const palette = paletteOf(images[index]);
-    const cloth = keep(new MeshStandardMaterial({ color: palette.cloth, roughness: .93, bumpMap: weaveBump, bumpScale: 1.4 }));
-    const cover = printed(CW, (ctx, pass) => drawCover(ctx, pass, book, images[index], palette, weave));
+    const cloth = keep(new MeshStandardMaterial({ color: boardColour(book), roughness: .84 }));
+    const cover = printed(CW, (ctx, pass) => paintCover(ctx, pass, book, images[index]));
     const spineWidth = Math.round(thickness * CH);
-    const spine = printed(spineWidth, (ctx, pass) => drawSpine(ctx, pass, book, palette, weave, spineWidth));
+    const spine = printed(spineWidth, (ctx, pass) => paintSpine(ctx, pass, book, spineWidth));
 
     const outer = new Group();
     const inner = new Group();

@@ -703,6 +703,7 @@ const total = String(works.length).padStart(2, '0');
           useFallback();
         }, { signal });
         const created = await createStageGL(canvas, works.map(work => ({
+          slug: work.slug,
           cover: work.cover,
           title: work.title,
           number: work.number,

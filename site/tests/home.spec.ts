@@ -100,9 +100,10 @@ test('film expands to fill the page and returns to the filtered card', async ({ 
   await page.getByRole('button', { name: /^AI短剧/ }).click();
   const card = page.getByRole('link', { name: '全屏查看水星来信' });
   await card.scrollIntoViewIfNeeded();
-  // The filter moves the row into place; measure once it has stopped.
+  // The filter moves the row into place; measure once it has held still for a moment.
   let original = await card.boundingBox();
   await expect.poll(async () => {
+    await page.waitForTimeout(300);
     const next = await card.boundingBox();
     const still = JSON.stringify(next) === JSON.stringify(original);
     original = next;
