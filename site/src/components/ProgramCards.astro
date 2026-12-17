@@ -9,7 +9,6 @@ const plans = [
     audience: '想知道该从哪里开始的家庭。',
     price: '49',
     period: '单次',
-    context: '30 分钟线上沟通',
     action: '预约成长诊断',
     contact: '扫码联系安瑟，备注「成长诊断」。可以先说说孩子的兴趣或遇到的卡点。',
     includes: ['两份问卷，了解兴趣与现状', '和导师做 30 分钟线上沟通'],
@@ -20,7 +19,6 @@ const plans = [
     audience: '有一个想法，想和同伴一起做出第一版。',
     price: '199',
     period: '六周',
-    context: '第 000 期',
     action: '咨询本期小组',
     contact: '扫码联系安瑟，备注「Awakening 六周小组」，了解本期时间与申请方式。',
     includes: ['围绕自己的兴趣做一个项目', '每周一次线上周会', '同伴交流进展，互相给反馈', '把反馈用到下一版作品里'],
@@ -53,7 +51,7 @@ const plans = [
               <label><input type="radio" name="mentor-billing" value="monthly" checked /><span>月付</span></label>
               <label><input type="radio" name="mentor-billing" value="annual" /><span>年付</span></label>
             </fieldset>
-          ) : <span>{plan.context}</span>}
+          ) : null}
         </div>
         <div class="pricing-amount" aria-live="polite">
           <p data-billing="monthly"><span>¥</span><strong>{plan.price}</strong><span class="pricing-unit">/ {plan.period}</span></p>

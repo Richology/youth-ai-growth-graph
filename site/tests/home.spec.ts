@@ -63,8 +63,8 @@ test('tabs switch content without a document reload and keep separate addresses'
   await expect(page.getByRole('heading', { level: 1 })).toContainText('学校不考');
 });
 
-test('home packages show current prices and open consultation in place', async ({ page }) => {
-  await page.goto('/');
+test('packages show current prices and open consultation in place', async ({ page }) => {
+  await page.goto('/programs');
   const diagnosis = page.locator('#diagnosis');
   const group = page.locator('#awakening');
   const mentor = page.locator('#one-to-one');
@@ -78,18 +78,20 @@ test('home packages show current prices and open consultation in place', async (
   await expect(mentor.getByText('每月一本实体书')).toBeHidden();
   await group.locator('summary').click();
   await expect(group.getByAltText('导师安瑟的微信二维码')).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveURL(/\/programs\/?$/);
   await group.getByRole('button', { name: '收起咨询方式' }).click();
   await expect(group.locator('details')).not.toHaveAttribute('open');
 
-  await page.locator('#home-works summary').click();
-  await expect(page.getByRole('region', { name: '作品列表' }).locator('.portfolio-card:visible')).toHaveCount(7);
+  await page.goto('/');
+  await expect(page.locator('.product-row')).toHaveCount(3);
   const work = page.getByRole('link', { name: '全屏查看音律世界' });
   await work.click();
   await expect(page.getByRole('dialog', { name: '音律世界' })).toBeVisible();
   await page.getByRole('button', { name: '返回查看更多作品' }).click();
   await expect(work).toBeFocused();
   await expect(page).toHaveURL(/\/$/);
+  await page.locator('.product-row').nth(1).click();
+  await expect(page).toHaveURL(/\/programs\/?#awakening$/);
 });
 
 test('film expands to fill the page and returns to the filtered card', async ({ page }) => {
@@ -180,10 +182,6 @@ test('work posters open in place and the catalog is reachable on mobile', async 
   await expect(poster).toBeFocused();
   await expect(page).toHaveURL(/\/works\/?$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-
-  await wall.getByRole('link', { name: '浏览全部作品' }).click();
-  await expect(page).toHaveURL(/#work-catalog$/);
-  await expect(page.getByRole('group', { name: '按作品类型筛选' })).toBeInViewport();
 });
 
 test('work filters move visible cards and skip motion when requested', async ({ page }) => {
@@ -205,7 +203,6 @@ test('work filters move visible cards and skip motion when requested', async ({ 
   });
   expect(movement?.start).toBeCloseTo(movement!.before, 0);
   expect(movement?.end).toBeLessThan(movement!.start);
-  await expect(page.getByRole('status')).toHaveText('共 1 项作品');
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.getByRole('button', { name: /^全部/ }).click();
@@ -290,12 +287,8 @@ test('mobile fullscreen viewer opens and closes all seven cards on the same page
 
 test('Lucas shows his route by default and follows the scroll and station links', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
   const story = page.getByRole('article', { name: 'Lucas', exact: true });
   const map = page.getByRole('navigation', { name: '雪道地图' });
-  await expect(story.getByRole('heading', { name: '给滑雪者绑上骨骼' })).toBeVisible();
-  await expect(story.locator('summary')).toHaveCount(0);
-  await expect(map.getByRole('link')).toHaveCount(4);
 
   await page.goto('/stories');
   await expect(story.getByRole('heading', { name: '给滑雪者绑上骨骼' })).toBeVisible();

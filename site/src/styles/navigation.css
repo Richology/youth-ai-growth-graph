@@ -32,33 +32,32 @@
 
   ::view-transition-group(primary-nav-marker) {
     z-index: 3;
-    animation-duration: 440ms;
-    animation-timing-function: cubic-bezier(.22, .78, .23, 1);
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(.22, 1, .36, 1);
   }
 
-  ::view-transition-old(primary-nav-marker) { animation-duration: 130ms; }
-  ::view-transition-new(primary-nav-marker) { animation-duration: 180ms; }
+  ::view-transition-old(primary-nav-marker) { animation-duration: 100ms; }
+  ::view-transition-new(primary-nav-marker) { animation-duration: 140ms; }
 
   ::view-transition-group(site-content) {
     z-index: 1;
-    animation-duration: 440ms;
+    animation-duration: 0s;
   }
 
+  /* The old page leaves first, then the new one rises: never both on screen. */
   ::view-transition-old(site-content) {
-    animation: 440ms cubic-bezier(.36, 0, .2, 1) both content-submerge;
+    animation: 110ms ease-in both content-leave;
   }
 
   ::view-transition-new(site-content) {
-    animation: 440ms cubic-bezier(.36, 0, .2, 1) both content-resurface;
+    animation: 260ms cubic-bezier(.22, 1, .36, 1) 90ms both content-arrive;
   }
 }
 
-@keyframes content-submerge {
-  from { opacity: 1; transform: translateY(0); filter: blur(0); }
-  to { opacity: 0; transform: translateY(13px); filter: blur(2px); }
+@keyframes content-leave {
+  to { opacity: 0; }
 }
 
-@keyframes content-resurface {
-  from { opacity: 0; transform: translateY(13px); filter: blur(2px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+@keyframes content-arrive {
+  from { opacity: 0; transform: translateY(8px); }
 }

@@ -2,16 +2,10 @@
 import works from '../data/works.json';
 import '../styles/work-viewer.css';
 
-interface Props { catalog?: string }
-const { catalog = 'work-catalog' } = Astro.props;
-const total = String(works.length).padStart(2, '0');
 ---
 
 <section class="works-hero" data-works-hero aria-labelledby="works-hero-title">
-  <header class="hero-head">
-    <h1 id="works-hero-title">学员作品</h1>
-    <a class="hero-catalog" href={`#${catalog}`}>浏览全部作品 <span aria-hidden="true">↓</span></a>
-  </header>
+  <h1 class="sr-only" id="works-hero-title">学员作品</h1>
 
   <div class="stage" data-stage>
     <div class="stage-glow" aria-hidden="true"></div>
@@ -40,7 +34,7 @@ const total = String(works.length).padStart(2, '0');
               fetchpriority={index === 0 ? 'high' : 'auto'}
             />
           </span>
-          <span class="slide-caption" aria-hidden="true">{work.title} · {work.coverNote}</span>
+          <span class="slide-caption" aria-hidden="true">{work.title}</span>
         </a>
       ))}
     </div>
@@ -50,7 +44,6 @@ const total = String(works.length).padStart(2, '0');
     {works.map((work, index) => (
       <article class="info" data-info={index} data-active={index === 0 ? '' : undefined}>
         <div class="info-lead">
-          <p class="info-number"><b>{work.number}</b><span aria-hidden="true"> / </span><span class="sr-only">，共</span>{total}</p>
           <h2 class="info-title" aria-label={work.title}>
             {work.title.split(' ').map((word, wordIndex, words) => {
               const before = words.slice(0, wordIndex).join('').length;
@@ -70,7 +63,6 @@ const total = String(works.length).padStart(2, '0');
             {work.author && <span>{work.category === '播客' ? '主理人' : '作者'} · {work.author}</span>}
           </p>
           <p class="info-description">{work.description}</p>
-          <p class="info-note">{work.coverNote}</p>
         </div>
       </article>
     ))}
@@ -117,47 +109,6 @@ const total = String(works.length).padStart(2, '0');
     clip-path: inset(50%);
     white-space: nowrap;
   }
-
-  .hero-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 20px;
-  }
-
-  .hero-head h1 {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: clamp(17px, 1.5vw, 21px);
-    font-weight: 800;
-    line-height: 1.4;
-    letter-spacing: .02em;
-  }
-
-  .hero-head h1::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--warm);
-  }
-
-  .hero-catalog {
-    padding: 8px 0;
-    color: var(--teal);
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .hero-catalog span {
-    display: inline-block;
-    margin-left: 4px;
-    transition: transform .18s var(--ease-out);
-  }
-
-  .hero-catalog:hover span { transform: translateY(3px); }
 
   /* ---------- stage ---------- */
   .stage {
@@ -322,17 +273,6 @@ const total = String(works.length).padStart(2, '0');
 
   .info[data-active] { visibility: visible; }
 
-  .info-number {
-    margin-bottom: 4px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: .06em;
-  }
-
-  .info-number b { color: var(--warm); font-size: 20px; font-weight: 900; }
-
   .info-title {
     display: flex;
     flex-wrap: wrap;
@@ -371,13 +311,6 @@ const total = String(works.length).padStart(2, '0');
     color: #45595f;
     font-size: clamp(15px, 1.15vw, 17px);
     line-height: 1.85;
-  }
-
-  .info-note {
-    margin-top: 10px;
-    color: var(--muted);
-    font-size: 12px;
-    letter-spacing: .02em;
   }
 
   .stage-nav {
@@ -477,7 +410,6 @@ const total = String(works.length).padStart(2, '0');
       animation-delay: calc(var(--c) * 26ms);
     }
 
-    .info[data-active] .info-number,
     .info[data-active] .info-body > * {
       animation: hero-rise-in .5s var(--ease-out) backwards;
     }
@@ -500,6 +432,7 @@ const total = String(works.length).padStart(2, '0');
   import works from '../data/works.json';
 
   let teardown: (() => void) | undefined;
+  let settled: Promise<void> = Promise.resolve();
   /* Stiffness of the shelf's spring, per second. */
   const SPRING = 9;
 
@@ -910,7 +843,8 @@ const total = String(works.length).padStart(2, '0');
     reducedMotion.addEventListener('change', onModeChange, { signal });
 
     if (!wide.matches || reducedMotion.matches) hero.dataset.mode = 'css';
-    void chooseMode();
+    /* Building the shelf is heavy: wait until the page transition has finished. */
+    void settled.then(() => { if (!disposed) void chooseMode(); });
 
     teardown = () => {
       disposed = true;
@@ -927,8 +861,12 @@ const total = String(works.length).padStart(2, '0');
     teardown = undefined;
     setupHero();
   });
-  document.addEventListener('astro:before-swap', () => {
+  document.addEventListener('astro:before-swap', event => {
     teardown?.();
     teardown = undefined;
+    const finished = (event as Event & { viewTransition?: { finished?: Promise<unknown> } }).viewTransition?.finished;
+    /* A hidden tab never finishes its transition: don't wait on it for ever. */
+    const limit = new Promise<void>(resolve => window.setTimeout(resolve, 700));
+    settled = finished ? Promise.race([finished.then(() => {}, () => {}), limit]) : Promise.resolve();
   });
 </script>

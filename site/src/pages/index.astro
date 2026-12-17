@@ -1,59 +1,71 @@
 ---
 import WorkViewer from '../components/WorkViewer.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import RevealCard from '../components/RevealCard.astro';
 import WorkCard from '../components/WorkCard.astro';
-import WorkGallery from '../components/WorkGallery.astro';
-import ProgramCards from '../components/ProgramCards.astro';
-import StoryCard from '../components/StoryCard.astro';
 import works from '../data/works.json';
 import { growthStories } from '../data/growth-stories';
+
+const products = [
+  { id: 'diagnosis', name: '成长诊断', line: '不知道从哪里开始，先和导师聊 30 分钟。', price: '49', unit: '单次' },
+  { id: 'awakening', name: 'Awakening 六周小组', line: '带着一个想法，和同伴一起做出第一版。', price: '199', unit: '六周' },
+  { id: 'one-to-one', name: '一对一导师计划', line: '围绕自己的项目，每周一对一，持续做下去。', price: '4,980', unit: '月' },
+];
+const picks = ['rhythm-world', 'mercury-letter', 'island-talks'].map(slug => works.find(work => work.slug === slug)!);
+const story = growthStories[0];
 ---
 <SiteLayout title="把想做的作品，真的做出来">
   <section class="home-hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow"><span aria-hidden="true"></span>用 AI 做真实项目的青少年创造者计划</p>
       <h1 id="hero-title">把你想做的作品，<br />真的<span class="underline">做出来。</span></h1>
       <p class="hero-description">带着想法或半成品来。自己动手做一版，<br class="desktop-break" />找真实用户试用，再根据反馈改一版。</p>
       <div class="hero-actions">
-        <a class="button" href="#participation">探索参与计划 <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="#home-works">先看学员作品 <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#participation">看看怎么参与 <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-note">游戏、工具、影像、播客。做什么，从自己的兴趣出发。</p>
     </div>
     <WorkCard work={works[0]} featured />
   </section>
 
-  <section class="programs" id="participation" aria-labelledby="program-title">
-    <div class="section-heading"><h2 id="program-title">选一条适合你的成长路线</h2></div>
-    <ProgramCards />
+  <section class="hub" id="participation" aria-labelledby="hub-programs">
+    <h2 class="hub-title" id="hub-programs">三种参与方式</h2>
+    <div class="product-list">
+      {products.map(product => (
+        <a class="product-row" href={`/programs#${product.id}`}>
+          <h3>{product.name}</h3>
+          <p>{product.line}</p>
+          <span class="product-price"><small>¥</small>{product.price}<small> / {product.unit}</small></span>
+          <span class="hub-arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
   </section>
 
-  <nav class="explore-grid explore-four" aria-label="站内导览">
-    <a href="/works"><div><h2>学员作品合集</h2><span aria-hidden="true">↗</span></div><p>7 项游戏、工具、影像与声音作品</p></a>
-    <a href="/about"><div><h2>导师安瑟</h2><span aria-hidden="true">↗</span></div><p>认识一对一带项目的导师</p></a>
-    <a href="/stories"><div><h2>成长案例</h2><span aria-hidden="true">↗</span></div><p>看一次卡点、反馈和改版</p></a>
-    <a href="/approach"><div><h2>我们怎么做</h2><span aria-hidden="true">↗</span></div><p>了解周会、导师支持和原则</p></a>
-  </nav>
-
-  <section class="home-catalog" id="home-works" aria-label="学员作品">
-    <RevealCard class="catalog-reveal" closeLabel="收起作品集">
-      <Fragment slot="summary">
-        <span class="catalog-heading">
-          <span><span class="catalog-title">学员作品</span><span class="catalog-subtitle">7 项游戏、工具、影像与声音作品</span></span>
-          <span class="reveal-action">
-            <span class="reveal-label-open">展开作品集</span><span class="reveal-label-close">收起作品集</span>
-            <span class="reveal-icon" aria-hidden="true"></span>
-          </span>
-        </span>
-      </Fragment>
-      <div class="catalog-gallery"><WorkGallery /></div>
-    </RevealCard>
+  <section class="hub" aria-labelledby="hub-works">
+    <div class="hub-head">
+      <h2 class="hub-title" id="hub-works">学员作品</h2>
+      <a class="text-link" href="/works">全部作品 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="pick-grid">
+      {picks.map(work => <WorkCard work={work} />)}
+    </div>
   </section>
 
-  <section class="home-catalog" aria-labelledby="home-stories-title">
-    <div class="section-heading"><h2 id="home-stories-title">成长案例</h2></div>
-    <StoryCard story={growthStories[0]} compact />
+  <section class="hub duo">
+    <a class="duo-card" href={`/stories/${story.slug}`}>
+      <img src={story.cover} alt={story.coverAlt} width="1600" height="900" loading="lazy" />
+      <div>
+        <h2>成长案例 · {story.name}</h2>
+        <p>{story.intro}</p>
+      </div>
+      <span class="hub-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="duo-card" href="https://richology.cn/" target="_blank" rel="noopener">
+      <img class="portrait" src="/home-v2/img/anse/a11berich-unlocked-portrait.webp" alt="导师安瑟" width="1122" height="1402" loading="lazy" />
+      <div>
+        <h2>导师安瑟</h2>
+        <p>15 年互联网增长运营与管理经验，一对一带项目。</p>
+      </div>
+      <span class="hub-arrow" aria-hidden="true">↗</span>
+    </a>
   </section>
 
   <aside class="graph-strip">
@@ -62,3 +74,127 @@ import { growthStories } from '../data/growth-stories';
   </aside>
   <WorkViewer slot="overlay" />
 </SiteLayout>
+
+<style>
+  .hub {
+    --ink: #1d323b;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    padding-block: clamp(34px, 4.4vw, 60px);
+    border-top: 1px solid var(--line);
+  }
+
+  .hub-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+
+  .hub-title {
+    color: var(--ink);
+    font-size: clamp(30px, 3.6vw, 50px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+  }
+
+  .hub-arrow {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #c9d4d0;
+    border-radius: 50%;
+    color: var(--teal);
+    font-size: 18px;
+    transition: background .16s, border-color .16s, color .16s, transform .3s var(--ease-out);
+  }
+
+  a:hover > .hub-arrow { border-color: var(--teal); background: var(--teal); color: #fff; transform: rotate(45deg); }
+
+  /* ---------- products ---------- */
+  .product-list { margin-top: clamp(18px, 2.4vw, 30px); border-bottom: 1px solid var(--line); }
+
+  .product-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) auto 46px;
+    align-items: center;
+    gap: 14px 32px;
+    padding: clamp(20px, 2.3vw, 30px) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .product-row h3 {
+    color: var(--ink);
+    font-size: clamp(24px, 2.7vw, 38px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.03em;
+    transition: transform .3s var(--ease-out), color .16s;
+  }
+
+  .product-row:hover h3 { color: var(--teal); transform: translateX(10px); }
+  .product-row p { color: #53676d; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.7; }
+
+  .product-price {
+    color: var(--ink);
+    font-size: clamp(20px, 1.9vw, 26px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .product-price small { color: var(--muted); font-size: 13px; font-weight: 500; }
+
+  /* ---------- works ---------- */
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 24px);
+    margin-top: clamp(18px, 2.4vw, 30px);
+  }
+
+  /* ---------- story + mentor ---------- */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); }
+
+  .duo-card {
+    display: grid;
+    grid-template-columns: clamp(96px, 11vw, 150px) minmax(0, 1fr) 46px;
+    align-items: center;
+    gap: clamp(16px, 2vw, 26px);
+    padding: clamp(16px, 1.8vw, 24px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    transition: border-color .16s;
+  }
+
+  .duo-card:hover { border-color: #a7beb6; }
+  .duo-card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+  .duo-card img.portrait { object-position: 50% 18%; }
+
+  .duo-card h2 {
+    color: var(--ink);
+    font-size: clamp(20px, 1.9vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
+
+  .duo-card p { margin-top: 8px; color: #53676d; font-size: 15px; line-height: 1.7; }
+
+  @media (max-width: 899.98px) {
+    .product-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .product-row h3 { grid-column: 1; }
+    .product-row p { grid-column: 1 / -1; grid-row: 2; }
+    .product-row .product-price { grid-column: 2; grid-row: 1; }
+    .product-row .hub-arrow { display: none; }
+    .duo { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  @media (max-width: 759.98px) {
+    .pick-grid { grid-template-columns: minmax(0, 1fr); }
+    .product-row h3 { font-size: 22px; }
+    .duo-card { grid-template-columns: 84px minmax(0, 1fr); }
+    .duo-card .hub-arrow { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub * { transition: none !important; }
+  }
+</style>

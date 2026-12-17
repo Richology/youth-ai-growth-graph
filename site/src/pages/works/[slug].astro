@@ -16,7 +16,6 @@ const related=works.filter(item=>item.slug!==work.slug).slice(0,3);
     </div>
     <figure>
       <img src={work.cover} alt={`${work.title}封面`} width="1440" height="810" />
-      <figcaption>{work.coverNote}</figcaption>
     </figure>
   </section>
   <WorkDetails work={work} />
