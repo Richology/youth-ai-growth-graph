@@ -1,5 +1,7 @@
 # Design System
 
+官网首页、计划、作品和成长案例使用[海岛设计系统](docs/site/island/DESIGN.md)。下文适用于 [成长图谱](https://www.itsnot.school/graph)。
+
 ## Direction
 
 Richology 能力图谱采用“双重能力世界”方向，两种视图共享数据、状态和交互语义：

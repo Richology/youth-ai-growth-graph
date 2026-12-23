@@ -1,8 +1,10 @@
-# itsnot.school 网站交接
+# itsnot.school 旧版网站交接
+
+> 当前官网请从[海岛版交接](island/README.md)开始。下文保留旧版实现和发布记录，价格、页面交互与代码入口均以新版为准。
 
 更新于 2026 年 12 月 10 日。生产站由 [Richology/youth-ai-growth-graph](https://github.com/Richology/youth-ai-growth-graph) 的 `main` 分支触发 Vercel 部署。网站代码在仓库的 `site/`，本地开发见 [网站 README](../../site/README.md)。线上从 [itsnot.school](https://www.itsnot.school/) 访问。
 
-## 当前页面和交互
+## 旧版页面和交互
 
 | 入口 | 当前行为 |
 | --- | --- |

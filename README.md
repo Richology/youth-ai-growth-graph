@@ -2,7 +2,7 @@
 
 > 面向青少年 AI 创造与商业化教育的开放框架、能力图谱与实践方法论。
 
-[English](README_EN.md) · [项目总纲](docs/project-charter.md) · [图谱规范](specification/graph-specification.md) · [参与贡献](CONTRIBUTING.md)
+[English](README_EN.md) · [项目总纲](docs/project-charter.md) · [图谱规范](specification/graph-specification.md) · [参与贡献](CONTRIBUTING.md) · [官网开发交接](docs/site/island/README.md) · [海岛设计系统](docs/site/island/DESIGN.md)
 
 ## 为什么做这个项目
 
