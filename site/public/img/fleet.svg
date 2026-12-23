@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#8cd8e5"/><stop offset="1" stop-color="#2499a6"/></linearGradient>
+<g id="ship" stroke="#572f24" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M4 108l123-10-28 31-69 4Z" fill="#b96436"/><path d="M12 117l101-7M61 103L57 7" fill="none"/>
+<path d="M57 7Q41 1 23 16l35 6Z" fill="#ed5938"/>
+<path d="M52 27Q30 45 9 100Q34 90 56 95Z" fill="#fff0c6"/><path d="M66 18Q109 46 118 89Q91 83 69 95Q80 52 66 18Z" fill="currentColor"/>
+<path d="M76 50L103 68M78 65L109 80" stroke="#fff1cc" stroke-width="7"/>
+<path d="M3 133q14 9 28 0t27 0t27 0t28 0t26 0" fill="none" stroke="#fff2c9"/>
+</g></defs>
+<path fill="#ffdda2" d="M0 0h320v240H0z"/><circle cx="175" cy="85" r="58" fill="#ffb254"/>
+<path d="M0 103Q150 90 320 101V240H0Z" fill="url(#sea)"/>
+<path d="M0 155l37-2m200 48 39-1m-266 19 76-5m169-54 64-4M47 180l25-2m196 43h24" stroke="#fdedbf" stroke-width="4" fill="none" stroke-linecap="round"/>
+<use href="#ship" transform="translate(211 33) scale(.79)" color="#4e9a7c"/><use href="#ship" transform="translate(7 39) scale(.78)" color="#326e91"/><use href="#ship" transform="translate(80 50) scale(1.2)" color="#e36738"/>
+<path d="M92 33q10-3 16 8 5-12 15-11m73 17q8-3 13 5 5-10 12-10" stroke="#693d2b" stroke-width="4" fill="none" stroke-linecap="round"/></svg>

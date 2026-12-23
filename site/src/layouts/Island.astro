@@ -1,0 +1,19 @@
+---
+interface Props {title: string}
+const {title} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2daba" />
+    <meta name="description" content="It's Not School 青少年 AI 创造者计划。跟着安瑟做游戏、做工具，把自己的想法做成能交给别人用的作品。" />
+    <title>{title} · It's Not School</title>
+    <link rel="icon" href="/boat.svg" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>import '../island/main.js';</script>
+  </body>
+</html>

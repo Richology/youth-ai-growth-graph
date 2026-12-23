@@ -1,14 +1,4 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import StoryCard from '../../components/StoryCard.astro';
-import { growthStories } from '../../data/growth-stories';
+import Island from '../../layouts/Island.astro';
 ---
-<SiteLayout title="成长案例" description="沿着每位学员的成长路线，查看做过的项目和他们留下的里程碑。">
-  <header class="page-heading">
-    <h1>成长案例</h1>
-    <p>每位学员都有自己的路线。沿着里程碑，看看他们做了什么，又学会了什么。</p>
-  </header>
-  <section class="growth-directory" aria-label="学员成长路线">
-    {growthStories.map(story => <StoryCard story={story} />)}
-  </section>
-</SiteLayout>
+<Island title="成长案例" />
