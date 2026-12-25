@@ -6,6 +6,7 @@ const nav = [
   ["/approach", "我们怎么做"],
   ["/works", "学生作品"],
   ["/stories", "成长案例"],
+  ["/graph", "成长图谱"],
 ];
 const route = location.pathname.replace(/\/$/, "") || "/";
 const page = route === "/how" ? "/approach" : route;

@@ -7,7 +7,7 @@ for (const width of [390, 1440]) {
     test('home, navigation, QR and legacy links', async ({ page }) => {
       await page.goto('/');
       await expect(page.locator('.intro h2')).toContainText('青少年 AI');
-      await expect(page.locator('a[href="/graph"]')).toBeAttached();
+      await expect(page.locator('footer a[href="/graph"]')).toBeAttached();
       await page.locator('.contact').click();
       await expect(page.locator('#contact')).toBeInViewport();
       await expect(page.locator('#contact img')).toHaveJSProperty('complete', true);
@@ -23,6 +23,15 @@ for (const width of [390, 1440]) {
       await expect(page.locator('a[href="/mentor"]')).toBeVisible();
       await page.locator('#solo .btn').click();
       await expect(page.locator('#contact')).toBeInViewport();
+    });
+    test('opens the growth graph from the main navigation', async ({page}) => {
+      await page.goto('/');
+      if (width < 760) await page.getByRole('button', {name: '导航菜单'}).click();
+      const graph = page.getByRole('navigation').getByRole('link', {name: '成长图谱'});
+      await expect(graph).toHaveAttribute('href', '/graph');
+      await graph.click();
+      await expect(page).toHaveURL(/\/graph\/?(?:\?.*)?$/);
+      await expect(page.getByRole('heading', {name: '青少年 AI 时代成长图谱'})).toBeVisible();
     });
     test('all seven works open and close in sequence', async ({ page }) => {
       await page.goto('/works');
